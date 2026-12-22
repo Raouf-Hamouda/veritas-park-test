@@ -978,7 +978,7 @@ fieldset.q>legend{float:left;width:100%}fieldset.q>legend+*{clear:both}
 .nlv-ok b{font-weight:600;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.nlv-ok line{stroke-dashoffset:0;transition:none!important}.nlv-ok.go svg{animation:none}.nlv-ok-h,.nlv-ok .t-body{opacity:1;transform:none;transition:none!important}}
 
-html,body{overscroll-behavior-y:none}
+@supports not (font:-apple-system-body){html{overscroll-behavior-y:none}}   /* no bounce at the ends of the page; not in Safari, where it stopped the wheel over the model, the plans, the pictures and the map */
 
 /* ================= ROUND 21 (22 Dec 2026): one order and one scale of text for the whole site =================
    His words: "for the hierarchy of text". A block opens with its title, and the title is the largest thing in it; the sentence stands beside it at half that size;
@@ -1157,10 +1157,11 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
 .region{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--h-pastel);color:var(--h-dark)}
 .region .vmap{position:absolute;inset:0;height:auto;margin:0;background:none;box-shadow:none;overflow:hidden}
 .region .vmap-c{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}.region .vmap.ready .vmap-c{opacity:1}
-.region .vmap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 88% at 0 38%,var(--h-pastel) 0,var(--h-pastel) 58%,color-mix(in srgb,var(--h-pastel) 0%,transparent) 100%),linear-gradient(180deg,var(--h-pastel) 0,color-mix(in srgb,var(--h-pastel) 0%,transparent) 14%)}
-.vm-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
-.vm-line path{fill:none;stroke-linejoin:round;stroke-linecap:butt;visibility:hidden}.vm-line .b{stroke:var(--h-dark);stroke-width:3.2}.vm-line .r{stroke:var(--h-bright);stroke-width:3.2}
-.vm-line .t{fill:var(--h-bright);stroke:var(--h-pastel);stroke-width:2;visibility:hidden}
+.region .vmap::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--h-pastel) 100%,transparent) 30.0%,color-mix(in srgb,var(--h-pastel) 96%,transparent) 32.6%,color-mix(in srgb,var(--h-pastel) 84%,transparent) 35.2%,color-mix(in srgb,var(--h-pastel) 68%,transparent) 37.9%,color-mix(in srgb,var(--h-pastel) 50%,transparent) 40.5%,color-mix(in srgb,var(--h-pastel) 32%,transparent) 43.1%,color-mix(in srgb,var(--h-pastel) 16%,transparent) 45.8%,color-mix(in srgb,var(--h-pastel) 4%,transparent) 48.4%,color-mix(in srgb,var(--h-pastel) 0%,transparent) 51.0%),linear-gradient(0deg,color-mix(in srgb,var(--h-pastel) 100%,transparent) 30px,color-mix(in srgb,var(--h-pastel) 93%,transparent) 40px,color-mix(in srgb,var(--h-pastel) 74%,transparent) 51px,color-mix(in srgb,var(--h-pastel) 50%,transparent) 61px,color-mix(in srgb,var(--h-pastel) 26%,transparent) 71px,color-mix(in srgb,var(--h-pastel) 7%,transparent) 82px,color-mix(in srgb,var(--h-pastel) 0%,transparent) 92px)}
+.vm-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.vmap-g{position:absolute;inset:0;overflow:hidden}.vmap-g img{position:absolute;display:block;max-width:none}
+.vm-line path{fill:none;stroke-linejoin:round;stroke-linecap:butt;visibility:hidden}
+.vm-line .k{stroke:var(--h-pastel);stroke-width:9}.vm-line .b{stroke:var(--h-dark);stroke-width:5}.vm-line .r{stroke:var(--h-bright);stroke-width:5}.vm-line .m{stroke:#fff;stroke-width:2.2}.vm-line .h{stroke:#fff;stroke-width:11}.vm-line .t{stroke:var(--h-bright);stroke-width:7.4}
 .vm-names{list-style:none;margin:0;padding:0;pointer-events:none}
 .vm-names li{position:absolute;z-index:1;left:0;top:0;width:0;height:0}
 .vm-names li::before{content:"";position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;background:var(--h-dark);opacity:.6}
@@ -1170,7 +1171,7 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
 .vm-names .big span{font-size:var(--s-name);letter-spacing:.04em;color:var(--h-dark);-webkit-text-stroke:.012em currentColor}
 .vm-names .up span{left:0;translate:-50% 0;top:auto;bottom:16px}.vm-names .dn span{left:0;translate:-50% 0;top:18px}
 .vm-names .wi::before{content:none}.vm-names .wi span{left:0;translate:-50% 0;top:52px}
-.vm-names .hr::before{content:none}.vm-names .hr span{font-size:var(--s-lead);letter-spacing:0;text-transform:none;color:var(--h-dark);left:0;translate:-6px -100%;opacity:0;transition:opacity .7s ease}.drawn .vm-names .hr span{opacity:1}
+.vm-names .hr::before{content:none}.vm-names .hr span{font:400 var(--s-name)/1 var(--head);letter-spacing:.02em;text-transform:none;-webkit-text-stroke:.012em currentColor;color:var(--h-dark);left:0;translate:-50% -50%;opacity:0;transition:opacity .7s ease}.drawn .vm-names .hr span{opacity:1}
 .region .vmap-pin{position:absolute;left:0;top:0;z-index:2;width:0;height:0;border-radius:0;background:none;box-shadow:none;display:block}
 .region .vmap-pin::after{content:none}
 .vmap-pin b{position:absolute;left:-39px;top:-39px;width:78px;height:78px;border-radius:50%;background:#fff;color:var(--h-dark);display:grid;place-items:center;box-shadow:0 0 0 1px var(--h-dark),0 10px 26px -6px color-mix(in srgb,var(--h-dark) 42%,transparent);transition:scale .32s var(--out)}
@@ -1181,7 +1182,7 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
 .region .vmap-ctl{right:var(--m);top:auto;bottom:calc(var(--row)*.5);display:flex;gap:0;z-index:3}
 .region .vmap-ctl .round{width:46px;height:46px;margin:0 0 0 -1px;background:var(--h-pastel);color:var(--h-dark);box-shadow:inset 0 0 0 1px var(--h-dark)}
 @media(hover:hover){.region .vmap-ctl .round:hover{background:var(--h-dark);color:var(--h-pastel)}}.region .vmap-ctl .round:active{scale:1;background:var(--h-dark);color:var(--h-pastel)}
-.vm-src{position:absolute;z-index:3;right:var(--m);bottom:12px;font:400 11.5px/1.3 var(--text);color:color-mix(in srgb,var(--h-dark) 76%,var(--h-pastel))}.vm-src a{color:inherit;text-decoration:none}.vm-src a:hover{text-decoration:underline}
+.vm-src{position:absolute;z-index:3;right:var(--m);bottom:12px;text-shadow:0 0 2px var(--h-pastel),0 0 3px var(--h-pastel),0 0 5px var(--h-pastel);font:400 11.5px/1.3 var(--text);color:color-mix(in srgb,var(--h-dark) 76%,var(--h-pastel))}.vm-src a{color:inherit;text-decoration:none}.vm-src a:hover{text-decoration:underline}
 .rg-txt{position:relative;z-index:3;pointer-events:none;width:calc(5*var(--row) - var(--g));margin-left:var(--m);padding-top:calc(68px + var(--row)*.36)}.rg-txt a{pointer-events:auto}
 .rg-txt>*+*{margin-top:calc(var(--row)*.24)}.rg-txt>.sbtns{margin-top:calc(var(--row)*.4)}
 .region .vmap-x{left:auto;right:14px;top:14px;background:var(--h-dark);color:var(--h-pastel)}
@@ -1189,9 +1190,9 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
   .region{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
   .rg-txt{order:-1;width:auto;margin:0 var(--m);padding-top:calc(var(--row)*.8)}.rg-txt>*+*{margin-top:18px}.rg-txt>.sbtns{margin-top:28px}
   .region .vmap{position:relative;inset:auto;height:min(76svh,620px);margin-top:12px}
-  .region .vmap::after{background:linear-gradient(180deg,var(--h-pastel) 0,color-mix(in srgb,var(--h-pastel) 0%,transparent) 12%)}
+  .region .vmap::after{background:linear-gradient(180deg,color-mix(in srgb,var(--h-pastel) 100%,transparent) 0.0%,color-mix(in srgb,var(--h-pastel) 93%,transparent) 2.2%,color-mix(in srgb,var(--h-pastel) 74%,transparent) 4.3%,color-mix(in srgb,var(--h-pastel) 50%,transparent) 6.5%,color-mix(in srgb,var(--h-pastel) 26%,transparent) 8.7%,color-mix(in srgb,var(--h-pastel) 7%,transparent) 10.8%,color-mix(in srgb,var(--h-pastel) 0%,transparent) 13.0%),linear-gradient(0deg,color-mix(in srgb,var(--h-pastel) 100%,transparent) 30px,color-mix(in srgb,var(--h-pastel) 93%,transparent) 40px,color-mix(in srgb,var(--h-pastel) 74%,transparent) 51px,color-mix(in srgb,var(--h-pastel) 50%,transparent) 61px,color-mix(in srgb,var(--h-pastel) 26%,transparent) 71px,color-mix(in srgb,var(--h-pastel) 7%,transparent) 82px,color-mix(in srgb,var(--h-pastel) 0%,transparent) 92px)}
   .vmap-pin b{left:-31px;top:-31px;width:62px;height:62px}.vm-names .wi span{top:42px}.vm-names span{font-size:11.5px}.vm-names .big::before{left:-5px;top:-5px;width:10px;height:10px}
-  .region .vmap-ctl{bottom:44px}.vm-src{left:var(--m);right:var(--m);bottom:14px;text-align:right}
+  .region .vmap-ctl{bottom:66px}.vm-src{left:var(--m);right:var(--m);bottom:14px;text-align:right;text-wrap:balance}
 }
 
 /* ================= ROUND 22, Rent and Invest ================= */
@@ -1414,7 +1415,7 @@ body.v{--s-big:clamp(58px,7.2vw,138px);--s-title:clamp(34px,5vw,96px);--s-line:c
 /* lead: the sentence under or beside a title */
 .t-lead,.t-lead.line,.t-serif,.t-serif.m,.quote,.qsec .quote,.nlv-ok-h{font:400 var(--s-lead)/1.28 var(--text);letter-spacing:-.014em;word-spacing:0;text-transform:none;text-wrap:balance;-webkit-text-stroke:0}
 .t-lead.line{line-height:1.4}
-.years h3,.trow h3,.offers .col-pic h3,.legal-txt h2,.hero .place b,.lb figcaption b,.nl-head b,.vm-names .hr span{font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;-webkit-text-stroke:0}
+.years h3,.trow h3,.offers .col-pic h3,.legal-txt h2,.hero .place b,.lb figcaption b,.nl-head b{font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;-webkit-text-stroke:0}
 .years h3{text-transform:uppercase}
 
 /* name: a tile, a card, a piece of news */
