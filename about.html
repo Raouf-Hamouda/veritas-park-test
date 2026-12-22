@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="light only">
 <title>About, VERITAS</title>
 <link rel="icon" href="img/favicon.svg">
-<link rel="stylesheet" href="veritas.css?v=120">
-<script>try{if(sessionStorage.getItem('v-bar')==='b')document.documentElement.classList.add('scrolled')}catch(e){}</script>
+<link rel="stylesheet" href="veritas.css?v=122">
+<script>try{var s=sessionStorage,r=document.documentElement,f=(s.getItem('v-from')||'').split(',').map(Number);s.removeItem('v-from');if(s.getItem('v-bar')==='b')r.classList.add('scrolled');if(f.length>1){var y=r.style;y.setProperty('--vx',f[0]+'px');y.setProperty('--vy',f[1]+'px');y.setProperty('--vr',Math.ceil(Math.hypot(Math.max(f[0],innerWidth-f[0]),Math.max(f[1],innerHeight-f[1])))+'px')}}catch(e){}</script>
 </head>
 <!-- VERITAS, the About page. Written by hand, 22 Nov 2026 (round 3). Words and pictures: veritas-park.eu/about. Look: the brand book. -->
 <body class="v" data-hue="blue">
@@ -35,9 +35,10 @@
 <main>
 
 <!-- the opening (client remark 14): photographs of the place follow each other, slowly moving, and the round logo turns on them, as on the posters of the brand book.
+     22 Dec 2026: each photograph shows another side of the place (the river, the red ivy, a hall, the whole works), and none carries lettering or a clock of its own under the logo.
      The words are those of the live page. -->
 <section class="top2 turn" data-ground="dark">
-  <div class="pics"><img src="img/place/b4roof_038.jpg" srcset="img/place/m/b4roof_038.jpg 1280w, img/place/b4roof_038.jpg 2000w" alt="The factory seen from the roof of building 4" fetchpriority="high"><img src="img/place/epp_9195.jpg" srcset="img/place/m/epp_9195.jpg 1280w, img/place/epp_9195.jpg 2000w" alt="The letters VERITAS on the roof of the factory" loading="lazy"><img src="img/place/b13_031.jpg" srcset="img/place/m/b13_031.jpg 1280w, img/place/b13_031.jpg 2000w" alt="The clock tower" loading="lazy"><img src="img/place/around_081.jpg" srcset="img/place/m/around_081.jpg 1280w, img/place/around_081.jpg 2000w" alt="The river beside the factory" loading="lazy"></div>
+  <div class="pics"><img src="img/place/around_081.jpg" srcset="img/place/m/around_081.jpg 1280w, img/place/around_081.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="The river beside the factory" fetchpriority="high"><img src="img/place/epp_9121.jpg" srcset="img/place/m/epp_9121.jpg 1280w, img/place/epp_9121.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="Red ivy on a building of the factory" loading="lazy"><img src="img/place/b13_219.jpg" srcset="img/place/m/b13_219.jpg 1280w, img/place/b13_219.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="A hall of building 13" loading="lazy"><img src="img/place/aerial_0.jpg" srcset="img/place/m/aerial_0.jpg 1280w, img/place/aerial_0.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="The factory and its quarter seen from the air" loading="lazy"></div>
   <i class="mk spin" aria-hidden="true"></i>
   <div>
     <span class="t-brush reveal">About us</span>
@@ -46,59 +47,94 @@
   </div>
 </section>
 
-<!-- client remarks 15 and 16: the quotation of Buckminster Fuller stood here ("boring and oldschool"); in its place the poster of the brand book,
-     "Veritas kommt zurück!": the word, the clock tower in two orange fields, the small line between them. German = the words of the poster; the English is mine. -->
-<section class="kz white" data-ground="light">
-  <p class="kz-w reveal">Veritas</p>
-  <div class="kz-mid">
-    <i class="kz-t up reveal" style="--d:120ms"></i>
-    <p class="kz-s reveal" style="--d:260ms">From 2025 Veritas produces again: but this time, the future.</p>
-    <i class="kz-t dn reveal" style="--d:200ms"></i>
+<!-- client remarks 15 and 16: the poster of the brand book, "Veritas kommt zurück!": the words, the clock tower, the orange, the small line. German = the words of the poster; the English is mine.
+     22 Dec 2026, his capture ("the hierarchy of text"): the giant letters under two orange tiles are gone. The title, then the sentence; the client's own cut-out tower (brand book p42) stands in
+     the lithograph of the works from the 1900s, under the orange of the poster. The lithograph: Eckert & Pflug, Leipzig, public domain (Wikimedia Commons, "Wittenberge Singer-Nähmaschinenfabrik.jpg"). -->
+<section class="comeback" data-ground="light">
+  <div class="sheet" aria-hidden="true">
+    <img class="litho far" src="img/archive/singer_works.jpg" srcset="img/archive/m/singer_works.jpg 1500w, img/archive/singer_works.jpg 2600w" sizes="(max-width:820px) 160vw, 116vw" width="2600" height="930" alt="" loading="lazy">
+    <img class="uhr" src="img/tower.webp" width="620" height="1541" alt="" loading="lazy">
+    <img class="litho front" src="img/archive/singer_works.jpg" srcset="img/archive/m/singer_works.jpg 1500w, img/archive/singer_works.jpg 2600w" sizes="(max-width:820px) 160vw, 116vw" width="2600" height="930" alt="" loading="lazy">
   </div>
-  <p class="kz-w b reveal" style="--d:320ms">is coming back!</p>
-</section>
-
-<!-- Narrative: the page of the book (p6): FOREVER EVOLVING, and the text in a narrow column (the square between the two words was taken out on 23 Nov) -->
-<section class="pg white" data-ground="light" style="--rows:7">
-  <p class="t-label">Narrative</p>
-  <h2 class="t-caps reveal" style="grid-column:1/8;font-size:clamp(48px,8.4vw,150px)">Forever<br>evolving</h2>
-  <!-- client remark 18: the wall of clocks of the brand book (one clock per colour of the book, each at its own time, all running) -->
-  <div class="clocks reveal" style="--d:160ms" aria-hidden="true"><i class="ck" data-hue="brown" style="--sh:0;--a:0deg;--b:20deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:0;--a:53deg;--b:151deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:0;--a:106deg;--b:282deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="purple" style="--sh:0;--a:159deg;--b:53deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:0;--a:212deg;--b:184deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:0;--a:265deg;--b:315deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="brown" style="--sh:1;--a:97deg;--b:61deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:1;--a:150deg;--b:192deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:1;--a:203deg;--b:323deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="purple" style="--sh:1;--a:256deg;--b:94deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:1;--a:309deg;--b:225deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:1;--a:2deg;--b:356deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="brown" style="--sh:2;--a:194deg;--b:102deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:2;--a:247deg;--b:233deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:2;--a:300deg;--b:4deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="purple" style="--sh:2;--a:353deg;--b:135deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:2;--a:46deg;--b:266deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:2;--a:99deg;--b:37deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="brown" style="--sh:3;--a:291deg;--b:143deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:3;--a:344deg;--b:274deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:3;--a:37deg;--b:45deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="purple" style="--sh:3;--a:90deg;--b:176deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:3;--a:143deg;--b:307deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:3;--a:196deg;--b:78deg"><b class="mk"></b><u></u><s></s></i></div>
-  <div class="t-body reveal" style="grid-column:8/12;grid-row:2/4;--d:90ms">
-    <p>VERITAS is not just a location. It’s a way of living and working. Of thinking. Of acting. Here, we create spaces that invite people to challenge the way we live and work. We host, house, and hone creative thinkers from diverse disciplines: the arts, sciences, technology, and business.</p>
-    <p>In doing so, we foster transformative ideas for urban living and working in the future. Together, we don’t just plan these spaces, we create them. Test them. Live and work in them. In real life and real time. So communities worldwide can adopt them.</p>
-    <p>Our spirit was born in our hometown, Wittenberge. Inspired by the town’s legacy of innovation and making things that last. We carry this legacy forward. But in times of rapid change, we dare to be slow. Because we believe true progress comes from slowing down.</p>
-    <p>That’s the VERITAS way: forever evolving.</p>
+  <div class="bt">
+    <h2 class="t-title reveal">Veritas is coming back!</h2>
+    <p class="t-lead reveal" style="--d:90ms">From 2025 Veritas produces again: but this time, the future.</p>
   </div>
 </section>
 
-<!-- Vision, with the ring of photographs that took the place of the drawn cycle on 26 Nov 2026 -->
-<section class="pg white" data-ground="light" style="--rows:7">
-  <p class="t-label">Vision</p>
-  <h2 class="t-serif reveal" style="grid-column:1/7">We are looking for a way of living and working that lasts, and that everyone gains from.</h2>
-  <div class="t-body reveal" style="grid-column:1/6;grid-row:3;--d:90ms;margin-top:calc(var(--row)*.1)"><p>At VERITAS new ideas are tested on site, in real buildings, with the people who live and work in them. We keep what works and change the rest. Other cities can then take it up.</p></div>
-  <!-- client remarks 20 and 21: the drawn cycle stood here ("We need to remove this", "simplify it ... write 'art', 'economy' and so on on each photo, and animate them
-       so they move in a circle"). The eight words are the words of that cycle, in its order round the circle; which photograph carries which word is my choice.
-       The photographs travel round the logo and stay upright; the ring stops under the pointer. --n on a photograph = the letters of its longer word (English or German), which sets the size of the word. -->
-  <div class="ring8 reveal" style="grid-column:7/13;grid-row:2/4;align-self:center" role="img" aria-label="Inspiration, Science, Innovation, Technology, Implementation, Economy, Iteration, Art"><i class="mk" aria-hidden="true"></i><div class="turn8" aria-hidden="true"><figure style="--k:0;--n:11"><img src="img/place/m/b13_219.jpg" alt="" loading="lazy"><figcaption>Inspiration</figcaption></figure><figure style="--k:1;--n:12"><img src="img/place/m/b13f2_23.jpg" alt="" loading="lazy"><figcaption>Science</figcaption></figure><figure style="--k:2;--n:10"><img src="img/place/m/b7_140.jpg" alt="" loading="lazy"><figcaption>Innovation</figcaption></figure><figure style="--k:3;--n:11"><img src="img/place/m/b110_14.jpg" alt="" loading="lazy"><figcaption>Technology</figcaption></figure><figure style="--k:4;--n:14"><img src="img/place/m/b14_01.jpg" alt="" loading="lazy"><figcaption>Implementation</figcaption></figure><figure style="--k:5;--n:10"><img src="img/place/m/b13f2_38.jpg" alt="" loading="lazy"><figcaption>Economy</figcaption></figure><figure style="--k:6;--n:9"><img src="img/place/m/b2_101.jpg" alt="" loading="lazy"><figcaption>Iteration</figcaption></figure><figure style="--k:7;--n:5"><img src="img/place/m/b7_487.jpg" alt="" loading="lazy"><figcaption>Art</figcaption></figure></div></div>
+<!-- client remark 17 (the history was missing, archive pictures wanted) and the working document of 14 Dec 2026, whose words these are, shortened. My German, to be read by the client.
+     The archive pictures are free to use with their credit (the line under them): never without it. -->
+<section class="years white" data-ground="light">
+  <ol>
+    <li class="reveal" style="--s:5"><h3>1904</h3><figure style="--p:50% 60%"><img src="img/archive/singer_gate.jpg" width="1360" height="800" alt="The gate of the Singer works in the 1900s, lithograph" loading="lazy"></figure><p class="t-body">The Singer Manufacturing Company began producing sewing machines in Wittenberge. The town offered good rail connections and direct access to the Elbe, where Singer had its own harbour.</p></li>
+    <li class="reveal" style="--s:3;--d:80ms"><h3>1929</h3><figure style="--p:76% 40%"><img src="img/place/b13_031.jpg" srcset="img/place/m/b13_031.jpg 1280w, img/place/b13_031.jpg 1707w" sizes="(max-width:820px) 100vw, 50vw" width="1707" height="1225" alt="The clock tower" loading="lazy"></figure><p class="t-body">The clock tower was completed. It remains one of the most recognisable features of the town’s skyline.</p></li>
+    <li class="reveal" style="--s:4;--d:160ms"><h3>After 1945</h3><figure style="--p:50% 78%"><img src="img/archive/veritas_1959.jpg" width="502" height="760" alt="Finished sewing machines with the name VERITAS in the Wittenberge works, April 1959" loading="lazy"></figure><p class="t-body">The Singer works were dismantled. Production resumed in the GDR under the state-owned enterprise, and the machines became known under the Veritas name.</p></li>
+    <li class="reveal" style="--s:4"><h3>Early 1990s</h3><figure style="--p:36% 40%"><img src="img/archive/works_1984.jpg" width="1400" height="1013" alt="The works with building 13 and its towers, 1984" loading="lazy"></figure><p class="t-body">Production ended. The buildings continued to serve as a business park.</p></li>
+    <li class="reveal" style="--s:5;--d:80ms"><h3>2024</h3><figure><img src="img/place/b110_14.jpg" srcset="img/place/m/b110_14.jpg 1280w, img/place/b110_14.jpg 2000w" sizes="(max-width:820px) 100vw, 45vw" width="2000" height="1334" alt="The shed of building 110" loading="lazy"></figure><p class="t-body">The former sewing machine works were recognised as a Historic Landmark of Engineering in Germany.</p></li>
+    <li class="reveal" style="--s:3;--d:160ms"><h3>2027</h3><figure style="--p:40% 50%"><img src="img/place/around_081.jpg" srcset="img/place/m/around_081.jpg 1280w, img/place/around_081.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" width="2000" height="1334" alt="The river beside the factory" loading="lazy"></figure><p class="t-body">VERITAS is part of the State Garden Show in Wittenberge, which opens on 21 April 2027. The whole site is due by 2030.</p></li>
+  </ol>
+  <p class="t-small src"><span>Archive pictures:</span> <span>lithograph by Eckert &amp; Pflug, Leipzig, 1900s;</span> <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-63843-002,_N%C3%A4hmaschinenwerk_Wittenberge.jpg" target="_blank" rel="noopener">Bundesarchiv, Bild 183-63843-002 / Weiß</a> <span>(1959),</span> <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a>; <a href="https://commons.wikimedia.org/wiki/File:Naehmaschinenwerk_Wittenberge.jpg" target="_blank" rel="noopener">DEWAG Berlin</a> <span>(1984),</span> <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. <span>Details of the originals.</span></p>
+</section>
+
+<!-- Narrative (client remark 18: the wall of clocks of the brand book, "or this exact design, as a background"). 22 Dec 2026, his capture ("they have nothing there"): the wall itself is here now,
+     the client's concrete, with the twenty-four clocks hanging on it: six hues, one to a row, in their four shades. The hands turn to the pointer or the finger, then go back to their own time (veritas.js). -->
+<section class="wall" data-ground="dark">
+  <img class="bg" src="img/wall.jpg" srcset="img/m/wall.jpg 1500w, img/wall.jpg 2400w" sizes="100vw" alt="" loading="lazy">
+  <div>
+    <h2 class="t-title reveal">Forever evolving</h2>
+    <p class="t-run reveal" style="--d:70ms">Narrative</p>
+    <div class="t-body reveal" style="--d:90ms">
+      <p>VERITAS is not just a location. It’s a way of living and working. Of thinking. Of acting. Here, we create spaces that invite people to challenge the way we live and work. We host, house, and hone creative thinkers from diverse disciplines: the arts, sciences, technology, and business.</p>
+      <p>In doing so, we foster transformative ideas for urban living and working in the future. Together, we don’t just plan these spaces, we create them. Test them. Live and work in them. In real life and real time. So communities worldwide can adopt them.</p>
+      <p>Our spirit was born in our hometown, Wittenberge. Inspired by the town’s legacy of innovation and making things that last. We carry this legacy forward. But in times of rapid change, we dare to be slow. Because we believe true progress comes from slowing down.</p>
+      <p>That’s the VERITAS way: forever evolving.</p>
+    </div>
+  </div>
+  <div class="clocks reveal" style="--d:160ms" aria-hidden="true">
+    <i class="ck" data-hue="ocher" style="--sh:0;--a:20deg;--b:200deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="ocher" style="--sh:1;--a:73deg;--b:297deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="ocher" style="--sh:2;--a:126deg;--b:34deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="ocher" style="--sh:3;--a:179deg;--b:131deg"><b class="mk"></b><u></u><s></s></i>
+    <i class="ck" data-hue="brown" style="--sh:0;--a:157deg;--b:261deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="brown" style="--sh:1;--a:210deg;--b:358deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="brown" style="--sh:2;--a:263deg;--b:95deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="brown" style="--sh:3;--a:316deg;--b:192deg"><b class="mk"></b><u></u><s></s></i>
+    <i class="ck" data-hue="red" style="--sh:0;--a:294deg;--b:322deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:1;--a:347deg;--b:59deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:2;--a:40deg;--b:156deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="red" style="--sh:3;--a:93deg;--b:253deg"><b class="mk"></b><u></u><s></s></i>
+    <i class="ck" data-hue="violet" style="--sh:0;--a:71deg;--b:23deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:1;--a:124deg;--b:120deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:2;--a:177deg;--b:217deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="violet" style="--sh:3;--a:230deg;--b:314deg"><b class="mk"></b><u></u><s></s></i>
+    <i class="ck" data-hue="blue" style="--sh:0;--a:208deg;--b:84deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:1;--a:261deg;--b:181deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:2;--a:314deg;--b:278deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="blue" style="--sh:3;--a:7deg;--b:15deg"><b class="mk"></b><u></u><s></s></i>
+    <i class="ck" data-hue="green" style="--sh:0;--a:345deg;--b:145deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:1;--a:38deg;--b:242deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:2;--a:91deg;--b:339deg"><b class="mk"></b><u></u><s></s></i><i class="ck" data-hue="green" style="--sh:3;--a:144deg;--b:76deg"><b class="mk"></b><u></u><s></s></i>
+  </div>
+</section>
+
+<!-- Vision, with the ring of photographs (client remarks 20 and 21: "write 'art', 'economy' and so on on each photo, and animate them so they move in a circle"). The eight words are those of the
+     drawn cycle that stood here, in its order; which photograph carries which word is my choice. 22 Dec 2026: eight pictures that differ from each other (there were eight pale halls), set close, as in the
+     brand book. They stay upright; the ring stops under the pointer. --n = the letters of the longer word (English or German), which sets the size of the word. -->
+<section class="pg duo white" data-ground="light">
+  <h2 class="t-title reveal">Vision</h2>
+  <div class="tx reveal" style="--d:90ms">
+    <p class="t-lead">We are looking for a way of living and working that lasts, and that everyone gains from.</p>
+    <div class="t-body"><p>At VERITAS new ideas are tested on site, in real buildings, with the people who live and work in them. We keep what works and change the rest. Other cities can then take it up.</p></div>
+  </div>
+  <div class="ring8 pic2 reveal" role="img" aria-label="Inspiration, Science, Innovation, Technology, Implementation, Economy, Iteration, Art"><i class="mk" aria-hidden="true"></i><div class="turn8" aria-hidden="true"><figure style="--k:0"><img src="img/place/m/epp_0945.jpg" alt="" style="object-position:58% 50%" loading="lazy"></figure><figure style="--k:1"><img src="img/place/m/b110_14.jpg" alt="" loading="lazy"></figure><figure style="--k:2"><img src="img/place/m/b7f4_016.jpg" alt="" style="object-position:22% 50%" loading="lazy"></figure><figure style="--k:3"><img src="img/place/m/b13_031.jpg" alt="" style="object-position:82% 50%" loading="lazy"></figure><figure style="--k:4"><img src="img/place/m/b2_101.jpg" alt="" style="object-position:46% 50%" loading="lazy"></figure><figure style="--k:5"><img src="img/place/m/aerial_0.jpg" alt="" style="object-position:62% 50%" loading="lazy"></figure><figure style="--k:6"><img src="img/place/m/epp_9121.jpg" alt="" style="object-position:66% 50%" loading="lazy"></figure><figure style="--k:7"><img src="img/place/m/epp_9020.jpg" alt="" style="object-position:46% 50%" loading="lazy"></figure><b style="--k:0">Inspiration</b><b style="--k:1">Science</b><b style="--k:2">Innovation</b><b style="--k:3">Technology</b><b style="--k:4">Implementation</b><b style="--k:5">Economy</b><b style="--k:6">Iteration</b><b style="--k:7">Art</b></div></div>
 </section>
 
 <!-- Mission -->
-<section class="pg pastel" data-ground="light" style="--rows:6">
-  <p class="t-label">Mission</p>
-  <h2 class="t-serif m reveal" style="grid-column:1/8">Our mission: to give new ideas the room and the support they need to grow.</h2>
-  <div class="t-body reveal" style="grid-column:8/12;--d:90ms">
-    <p>VERITAS is a full-scale test ground. Here you can try out new answers for mobility, food, energy and the way a place is run, and see how they hold up in daily life. We provide the spaces, the means and the support.</p>
+<section class="pg pastel" data-ground="light">
+  <h2 class="t-title reveal">Mission</h2>
+  <div class="tx reveal" style="--d:90ms">
+    <p class="t-lead">Our mission: to give new ideas the room and the support they need to grow.</p>
+    <div class="t-body"><p>VERITAS is a full-scale test ground. Here you can try out new answers for mobility, food, energy and the way a place is run, and see how they hold up in daily life. We provide the spaces, the means and the support.</p></div>
   </div>
 </section>
-<section class="white" data-ground="light" style="padding-bottom:calc(var(--row)*.7)">
-  <div class="pg" style="--rows:2;border-top:0"><p class="t-serif m reveal" style="grid-column:1/-1">Here are a few ways we’re making that mission real:</p></div>
+<section class="white" data-ground="light">
+  <div class="pg wide lead"><p class="t-lead reveal">Here are a few ways we’re making that mission real:</p></div>
   <div class="tiles three">
-    <article class="tile2 reveal"><svg class="ico draw" viewBox="0 0 100 100" aria-hidden="true"><path d="M22.5 77.5V20a12.5 12.5 0 0 1 12.5 -12.5H65a12.5 12.5 0 0 1 12.5 12.5V77.5Z"/><path d="M32.5 20H67.5V45H32.5Z"/><path d="M32.5 62.5H42.5"/><path d="M57.5 62.5H67.5"/><path d="M32.5 85L25 98"/><path d="M67.5 85L75 98"/></svg><h3>15-Minute City</h3><p>Imagine living in a place where everything you need is just a 15-minute walk or bike ride away: work, play, and everything in between.</p></article>
-    <article class="tile2 reveal" style="--d:80ms"><svg class="ico draw" viewBox="0 0 100 100" aria-hidden="true"><path d="M2.5 97.5H97.5"/><path d="M15 90V65"/><path d="M37.5 90V47.5"/><path d="M60 90V30"/><path d="M82.5 90V12.5"/></svg><h3>Circular and Shared Economy</h3><p>We’re big on minimizing waste. In the Urbanotop, residents and visitors reuse, repurpose, and share resources and ideas, making sustainability a way of life.</p></article>
-    <article class="tile2 reveal" style="--d:160ms"><svg class="ico draw" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5L74.44 52.39A27.5 27.5 0 1 1 25.56 52.39Z"/><path d="M35 65A15 15 0 0 0 50 80"/></svg><h3>Water and Energy Innovation</h3><p>Renewable energy and smart water systems power the Urbanotop, showing how cities of the future can be resilient and self-sufficient.</p></article>
+    <article class="tile2 reveal"><svg class="ico draw" style="--l:0.192" viewBox="0 0 100 100" aria-hidden="true"><path d="M22.5 77.5V20a12.5 12.5 0 0 1 12.5 -12.5H65a12.5 12.5 0 0 1 12.5 12.5V77.5Z"/><path d="M32.5 20H67.5V45H32.5Z"/><path d="M32.5 62.5H42.5"/><path d="M57.5 62.5H67.5"/><path d="M32.5 85L25 98"/><path d="M67.5 85L75 98"/></svg><h3>15-Minute City</h3><p>Imagine living in a place where everything you need is just a 15-minute walk or bike ride away: work, play, and everything in between.</p></article>
+    <article class="tile2 reveal" style="--d:80ms"><svg class="ico draw" style="--l:0.041" viewBox="0 0 100 100" aria-hidden="true"><path d="M2.5 97.5H97.5"/><path d="M15 90V65"/><path d="M37.5 90V47.5"/><path d="M60 90V30"/><path d="M82.5 90V12.5"/></svg><h3>Circular and Shared Economy</h3><p>We’re big on minimizing waste. In the Urbanotop, residents and visitors reuse, repurpose, and share resources and ideas, making sustainability a way of life.</p></article>
+    <article class="tile2 reveal" style="--d:160ms"><svg class="ico draw" style="--l:0.205" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5L74.44 52.39A27.5 27.5 0 1 1 25.56 52.39Z"/><path d="M35 65A15 15 0 0 0 50 80"/></svg><h3>Water and Energy Innovation</h3><p>Renewable energy and smart water systems power the Urbanotop, showing how cities of the future can be resilient and self-sufficient.</p></article>
   </div>
-  <div class="pg" style="--rows:3;border-top:0"><div class="t-body reveal" style="grid-column:7/12"><p>But that’s not all. The Urbanotop is also a community. Like the former Veritas Park, this modern city will build upon global connections: people from all walks of life who are eager to exchange ideas and make a difference. Grounded in local knowledge but with a global outlook, VERITAS will set the blueprint for sustainable cities across the world.</p></div></div>
+  <!-- the last paragraph of the live page: its first two sentences are the lead, the rest the text. Beside it the "former Veritas Park" it speaks of: the shift on its way to the works, 1986 -->
+  <div class="pg">
+    <figure class="ph reveal"><img src="img/archive/street_1986.jpg" width="788" height="530" alt="The people of the sewing machine works on foot, on bicycles and by bus in front of the gate, August 1986" loading="lazy"><figcaption class="t-small"><span>On the way to work, August 1986.</span> <a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1986-0827-302,_Wittenberge,_Blick_vors_N%C3%A4hmaschinenwerk.jpg" target="_blank" rel="noopener">Bundesarchiv, Bild 183-1986-0827-302 / Pätzold</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener">CC BY-SA 3.0 DE</a></figcaption></figure>
+    <div class="tx reveal" style="--d:90ms">
+      <p class="t-lead">But that’s not all.<br>The Urbanotop is also a community.</p>
+      <div class="t-body"><p>Like the former Veritas Park, this modern city will build upon global connections: people from all walks of life who are eager to exchange ideas and make a difference. Grounded in local knowledge but with a global outlook, VERITAS will set the blueprint for sustainable cities across the world.</p></div>
+    </div>
+  </div>
 </section>
 
 <!-- the plan of the site. On the live page it is a flat picture; here it is the model itself, seen from above with the numbers of the buildings. It turns and opens like the one of the home page. -->
@@ -107,10 +143,14 @@
 </section>
 
 <!-- Story: Chaussee36 with its four pictures, then the initiator -->
-<section class="pg white" data-ground="light" style="--rows:6;border-top:0">
-  <p class="t-label">Story</p>
-  <h2 class="t-caps reveal" style="grid-column:1/8">Chaussee36</h2>
-  <div class="t-body reveal" style="grid-column:8/12;--d:90ms"><p>It all started with Chaussee36, a sustainable renovation project that transformed a former Prussian officers’ residence into a creative hub for experimentation and innovation. Each of the 100 rooms was individually restored in a sustainable way, preserving and ‘upcycling’ as many original features as possible. Chaussee36 is more than just a building: it’s a symbol of how residents, workers, and innovators can blend the past with the future, turning history into something fresh, vibrant, and full of potential.</p><!-- client remark 24: the websites of Chaussee 36 and of its photography gallery --><div class="sbtns" style="margin-top:calc(var(--row)*.3)"><a class="sbtn s" href="https://www.chaussee36.com/" target="_blank" rel="noopener"><span>chaussee36.com</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn s" href="https://www.chaussee36.photography/" target="_blank" rel="noopener"><span>chaussee36.photography</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div></div>
+<section class="pg white" data-ground="light">
+  <h2 class="t-title reveal">Chaussee36</h2>
+  <div class="tx reveal" style="--d:90ms">
+    <p class="t-run">Story</p>
+    <div class="t-body"><p>It all started with Chaussee36, a sustainable renovation project that transformed a former Prussian officers’ residence into a creative hub for experimentation and innovation. Each of the 100 rooms was individually restored in a sustainable way, preserving and ‘upcycling’ as many original features as possible. Chaussee36 is more than just a building: it’s a symbol of how residents, workers, and innovators can blend the past with the future, turning history into something fresh, vibrant, and full of potential.</p></div>
+    <!-- client remark 24: the websites of Chaussee 36 and of its photography gallery -->
+    <div class="sbtns"><a class="sbtn s" href="https://www.chaussee36.com/" target="_blank" rel="noopener"><span>chaussee36.com</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn s" href="https://www.chaussee36.photography/" target="_blank" rel="noopener"><span>chaussee36.photography</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+  </div>
 </section>
 <section class="white" data-ground="light">
   <div class="mosaic">
@@ -124,30 +164,28 @@
 <!-- client remark 23 ("This should be moved. It should be about the Veritas team. We need to show who is behind Veritas"): the words on the initiator, moved here
      from above Chaussee36, open the block of the team; the invitation of the live page follows it. Names and roles: the press read on 20 Nov (../sources/NOTES.md).
      No portrait was given: the team is a list of names, each on its line with its role. -->
-<section class="pg white" data-ground="light" style="--rows:6">
-  <p class="t-label">Team</p>
-  <h2 class="t-caps reveal" style="grid-column:1/8">The Initiator</h2>
-  <div class="t-body reveal" style="grid-column:8/12;--d:90ms">
-    <p>The driving force behind VERITAS is its initiator, whose vision was simple: bring people together and use their creativity to create something extraordinary. Something that might change the course of action and our current paradigm. Inspired by Wittenberge’s legacy of craftsmanship and its history of making things that last, he set out to create a space where bold ideas could not only exist but thrive.</p>
-    <p>His belief that the world needs to balance art and commerce, nature and technology first led him to develop the Chaussee36 project, which acts as the prototype for the Urbanotop that VERITAS will become. VERITAS is a testament to his early success and the enduring power of that vision: a place where the future is being built, brick by brick, idea by idea.</p>
+<section class="pg white" data-ground="light">
+  <h2 class="t-title reveal">The Initiator</h2>
+  <div class="tx reveal" style="--d:90ms">
+    <p class="t-run">Team</p>
+    <div class="t-body">
+      <p>The driving force behind VERITAS is its initiator, whose vision was simple: bring people together and use their creativity to create something extraordinary. Something that might change the course of action and our current paradigm. Inspired by Wittenberge’s legacy of craftsmanship and its history of making things that last, he set out to create a space where bold ideas could not only exist but thrive.</p>
+      <p>His belief that the world needs to balance art and commerce, nature and technology first led him to develop the Chaussee36 project, which acts as the prototype for the Urbanotop that VERITAS will become. VERITAS is a testament to his early success and the enduring power of that vision: a place where the future is being built, brick by brick, idea by idea.</p>
+    </div>
   </div>
 </section>
 <section class="white" data-ground="light" style="padding-bottom:calc(var(--row)*.8)">
   <div class="team"><div class="trow reveal" style="--d:0ms"><h3>Renaud Vercouter</h3><p>Initiator</p></div><div class="trow reveal" style="--d:60ms"><h3>Andra Schumann</h3><p>Chief architect</p></div><div class="trow reveal" style="--d:120ms"><h3>Shilpanjali Sunita Rao</h3><p>Head of research</p></div><div class="trow reveal" style="--d:180ms"><h3>Florian Uthoff</h3><p>Spokesperson</p></div><div class="trow reveal" style="--d:240ms"><h3>Tekla Lobjanidze</h3><p>Property management</p></div><div class="trow reveal" style="--d:300ms"><h3>Vanesa Guerrero</h3><p>Property management</p></div></div>
 </section>
 
-<!-- the height of this block is the screen divided by the golden number (61.8 %), the sentence stands on the golden line of the block and takes 61.8 % of its width -->
-<section class="call2 gold" data-ground="dark" style="margin-bottom:calc(var(--row)*.7)">
-  <img src="img/place/b7_213.jpg" srcset="img/place/m/b7_213.jpg 1280w, img/place/b7_213.jpg 2000w" alt="The clock tower seen through a window of building 7" loading="lazy">
-  <div><h2 class="t-line reveal">Every step forward starts with a vision. <span class="pill">What’s yours?</span></h2></div>
-</section>
-
-<!-- the invitation of the live page -->
-<section class="call2" data-ground="dark">
-  <img src="img/place/epp_0945.jpg" srcset="img/place/m/epp_0945.jpg 1280w, img/place/epp_0945.jpg 2000w" alt="" loading="lazy">
+<!-- the two last blocks of the live page in one (22 Dec 2026, his capture: "this part is poorly designed"): the sentence with its highlighted word, then the invitation.
+     The tower stands free in its window; the words are on the black of the wall beside it. -->
+<section class="call2 pane" data-ground="dark">
+  <img src="img/place/b7_213.jpg" srcset="img/place/m/b7_213.jpg 1280w, img/place/b7_213.jpg 2000w" sizes="(max-width:820px) 110vw, 84vw" width="2000" height="1502" alt="The clock tower seen through a window of building 7" loading="lazy">
   <div>
-    <h2 class="t-caps m reveal">Ready to shape the future with us?</h2>
-    <p class="t-body reveal" style="--d:90ms;margin-top:calc(var(--row)*.26);font-size:clamp(18px,1.5vw,24px);max-width:32em;color:var(--on-dark)">Whether you’re a creator, thinker, or dreamer, or doer, VERITAS is for you, always open for new bold ideas. So step into the Urbanotop and make your mark, because the future doesn’t just happen. We make it happen. Together.</p>
+    <h2 class="t-line reveal">Every step forward starts with a vision. <span class="pill">What’s yours?</span></h2>
+    <p class="t-run reveal" style="--d:70ms">Ready to shape the future with us?</p>
+    <p class="t-body reveal" style="--d:90ms">Whether you’re a creator, thinker, or dreamer, or doer, VERITAS is for you, always open for new bold ideas. So step into the Urbanotop and make your mark, because the future doesn’t just happen. We make it happen. Together.</p>
     <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="mailto:contact@veritas-park.eu"><span>Contact us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
@@ -163,10 +201,10 @@
   </div>
 </footer>
 
-<script src="veritas.js?v=74"></script>
+<script src="veritas.js?v=76"></script>
 <script src="symbol.js?v=43"></script>
 <script src="de.js?v=31"></script>
-<script src="i18n.js?v=57" defer></script>
-<script src="later.js?v=1" data-near="[data-urbanotop],.stack .view" data-load="lib/three.min.js,site_map.js?v=34,urb_kit.js?v=37,urb_water.js?v=37,urb_ground.js?v=37,urb_rail.js?v=37,urb_roofs.js?v=37,urb_trees.js?v=53,urb_sign.js?v=37,urbanotop.js?v=54"></script>
+<script src="i18n.js?v=59" defer></script>
+<script src="later.js?v=1" data-near="[data-urbanotop],.stack .view" data-load="lib/three.min.js,site_map.js?v=3,urb_kit.js?v=37,urb_water.js?v=37,urb_ground.js?v=37,urb_rail.js?v=37,urb_roofs.js?v=37,urb_trees.js?v=53,urb_sign.js?v=37,urbanotop.js?v=54"></script>
 </body>
 </html>

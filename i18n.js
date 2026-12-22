@@ -5,7 +5,7 @@
 (() => {
   const DE = window.VERITAS_DE || {}, key = t => t.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '');
   const MINE = {
-    'See the spaces': 'Räume ansehen', 'Thank you.': 'Danke.', 'You are on the list. The next newsletter goes to': 'Sie stehen auf der Liste. Der nächste Newsletter geht an', 'Newsletter': 'Newsletter', 'Contact us': 'Kontakt', 'Write to us': 'Schreiben Sie uns', 'is coming back!': 'kommt zurück!', 'From 2025 Veritas produces again: but this time, the future.': 'Ab 2025 produziert Veritas wieder: Aber diesmal die Zukunft.',
+    'See the spaces': 'Räume ansehen', 'Thank you.': 'Danke.', 'Your e-mail programme opens with the sign-up. Send it, and the next newsletter goes to': 'Ihr E-Mail-Programm öffnet sich mit der Anmeldung. Senden Sie sie ab, und der nächste Newsletter geht an', 'Your e-mail programme opens with your answers. If it does not, write to': 'Ihr E-Mail-Programm öffnet sich mit Ihren Antworten. Falls nicht, schreiben Sie an', 'Newsletter': 'Newsletter', 'Contact us': 'Kontakt', 'Write to us': 'Schreiben Sie uns', 'Veritas is coming back!': 'Veritas kommt zurück!', 'From 2025 Veritas produces again: but this time, the future.': 'Ab 2025 produziert Veritas wieder: Aber diesmal die Zukunft.',
     'Where work meets balance.': 'Wo Konzentration auf Entspannung trifft.', 'Where raw meets refined.': 'Wo Big City Life auf Kleinstadt-Idyll trifft.', 'Where artist meets inspiration.': 'Wo Entertainment auf produktiv sein trifft.', 'Where nature meets glam.': 'Wo das-Gras-fühlen auf den-Bass-spüren trifft.',
     'Science': 'Wissenschaft', 'Technology': 'Technologie', 'Implementation': 'Umsetzung', 'Economy': 'Wirtschaft', 'Art': 'Kunst', 'Team': 'Team', 'Chief architect': 'Chefarchitektin', 'Head of research': 'Leiterin Forschung', 'Spokesperson': 'Sprecher', 'Property management': 'Immobilienverwaltung',
     // the five texts rewritten on 26 Nov 2026 (client remarks 3, 6, 7, 19, 22): my German, to be read by the client
@@ -27,9 +27,25 @@
     'Building 13': 'Gebäude 13', 'Building 7': 'Gebäude 7', 'Building 2': 'Gebäude 2', 'Building 110': 'Gebäude 110', 'Building 13, ground floor': 'Gebäude 13, Erdgeschoss', 'Building 13, first floor': 'Gebäude 13, erstes Obergeschoss',
     'Building 13, second floor': 'Gebäude 13, zweites Obergeschoss', 'Building 14, for conferences and performances': 'Gebäude 14, für Konferenzen und Aufführungen', 'Building 4, with a restaurant on the water': 'Gebäude 4, mit einem Restaurant am Wasser',
     '16 hectares of green': '16 Hektar Grün', 'Returns': 'Rendite', 'Commercial': 'Gewerbe', 'Office': 'Büro', 'Shaping the future together.': 'Gemeinsam die Zukunft gestalten.', 'Forever': 'Immer', 'evolving': 'im Wandel' };
+  // round 22 (22 Dec 2026). Taken from the client's own German: the sentences on the community and on the goal. The rest is my German, to be read by the client
+  Object.assign(MINE, {
+    'But that’s not all.': 'Doch das ist noch nicht alles.', 'The Urbanotop is also a community.': 'Das Urbanotop ist auch eine Gemeinschaft.',
+    'Like the former Veritas Park, this modern city will build upon global connections: people from all walks of life who are eager to exchange ideas and make a difference. Grounded in local knowledge but with a global outlook, VERITAS will set the blueprint for sustainable cities across the world.': 'Wie der ehemalige Veritas Park wird auch diese moderne Stadt auf globalen Verbindungen aufbauen – auf Menschen aus allen Lebensbereichen, die den Austausch von Ideen suchen und etwas bewegen wollen. Verankert im lokalen Wissen, aber mit globaler Perspektive, wird VERITAS den Maßstab für nachhaltige Städte auf der ganzen Welt setzen.',
+    'Forever evolving': 'Immer im Wandel', 'Rendering': 'Visualisierung', '90,000 m²': '90.000 m²', 'Hanover': 'Hannover', 'After 1945': 'Nach 1945', 'Early 1990s': 'Anfang der 1990er',
+    'The Singer Manufacturing Company began producing sewing machines in Wittenberge. The town offered good rail connections and direct access to the Elbe, where Singer had its own harbour.': 'Die Singer Manufacturing Company beginnt in Wittenberge mit der Produktion von Nähmaschinen. Die Stadt bietet gute Bahnverbindungen und direkten Zugang zur Elbe, wo Singer einen eigenen Hafen hat.',
+    'The clock tower was completed. It remains one of the most recognisable features of the town’s skyline.': 'Der Uhrenturm wird fertiggestellt. Er prägt bis heute die Silhouette der Stadt.',
+    'The Singer works were dismantled. Production resumed in the GDR under the state-owned enterprise, and the machines became known under the Veritas name.': 'Das Singer-Werk wird demontiert. In der DDR läuft die Produktion im volkseigenen Betrieb wieder an, die Maschinen werden unter dem Namen Veritas bekannt.',
+    'Production ended. The buildings continued to serve as a business park.': 'Die Produktion endet. Die Gebäude werden weiter als Gewerbepark genutzt.',
+    'The former sewing machine works were recognised as a Historic Landmark of Engineering in Germany.': 'Das ehemalige Nähmaschinenwerk wird als Historisches Wahrzeichen der Ingenieurbaukunst in Deutschland ausgezeichnet.',
+    'Archive pictures:': 'Archivbilder:', 'lithograph by Eckert & Pflug, Leipzig, 1900s;': 'Lithografie von Eckert & Pflug, Leipzig, 1900er Jahre;',
+    'Our goal: a transition towards a sustainable urban future. These topics are at our core.': 'Unser Ziel: der Übergang zu einer nachhaltigen urbanen Zukunft. Diese Themen stehen bei uns im Mittelpunkt.',
+    'Sven Bardua wrote a historical review of the innovative civil engineering methods used in the construction of the Singer Sewing Machine Factory. His research offers new insights into the history of the Singer Company, Wittenberge, and early architecture of the 20th century.': 'Sven Bardua hat einen historischen Überblick über die innovativen Bauweisen verfasst, mit denen die Singer-Nähmaschinenfabrik errichtet wurde. Seine Recherchen geben neue Einblicke in die Geschichte des Singer-Konzerns, Wittenberges und der Architektur des frühen 20. Jahrhunderts.', 'Details of the originals.': 'Ausschnitte der Originale.', 'On the way to work, August 1986.': 'Auf dem Weg zur Arbeit, August 1986.' });
   for (const k in MINE) if (!DE[key(k)]) DE[key(k)] = MINE[k];
   // the words of the menu and a few short names are set here, so that one word always gives the same German
-  const FIXED = { 'Home': 'Startseite', 'Rent': 'Mieten', 'Invest': 'Investieren', 'About': 'Über uns', 'Contact': 'Kontakt', 'Tax Depreciation': 'Steuerliche Abschreibung', 'Return on Capital': 'Kapitalrendite', 'Total Yield': 'Gesamtrendite', 'Impact': 'Wirkung', 'Story': 'Geschichte', 'Region': 'Region', 'Intro': 'Überblick', 'Spaces': 'Räume', 'Floor plans': 'Grundrisse',
+  const FIXED = {   // the live site says "du" in three places and "Sie" everywhere else: "Sie" throughout (22 Dec 2026)
+    'Feeling Inspired?': 'Fühlen Sie sich inspiriert?', 'What would you like to offer or contribute to the community?': 'Was möchten Sie der Gemeinschaft anbieten oder beitragen?',
+    'Whether you’re a creator, thinker, or dreamer, or doer, VERITAS is for you, always open for new bold ideas. So step into the Urbanotop and make your mark, because the future doesn’t just happen. We make it happen. Together.': 'Egal, ob Sie Kreativer, Denker, Träumer oder Macher sind – VERITAS ist genau das Richtige für Sie und immer offen für neue, mutige Ideen. Treten Sie also ein ins Urbanotop und hinterlassen Sie Ihre Spuren – denn die Zukunft geschieht nicht einfach so. Wir gestalten sie. Gemeinsam.',
+    'Home': 'Startseite', 'Rent': 'Mieten', 'Invest': 'Investieren', 'About': 'Über uns', 'Contact': 'Kontakt', 'Tax Depreciation': 'Steuerliche Abschreibung', 'Return on Capital': 'Kapitalrendite', 'Total Yield': 'Gesamtrendite', 'Impact': 'Wirkung', 'Story': 'Geschichte', 'Region': 'Region', 'Intro': 'Überblick', 'Spaces': 'Räume', 'Floor plans': 'Grundrisse',
     'Industrial Architecture: Start of Construction for New Urban District in Wittenberge Draws Closer': 'Industriearchitektur: Baubeginn für neues Stadtquartier in Wittenberge rückt näher',
     'In Wittenberge, an old industrial site is set to be brought back to life over the coming years. Another hurdle has now been cleared.': 'In Wittenberge soll ein altes Industrieareal in den kommenden Jahren wieder zum Leben erweckt werden. Nun ist eine weitere Hürde genommen.',
     'Watch the video': 'Video ansehen',
@@ -58,12 +74,12 @@
   const de = t => DE[key(t)];
   // sentences that carry a highlighted word: the German sentence, with its own highlighted word
   const PILL = {   // no full stop after a highlighted word, in either language
-    aplacewhereideastakeaction: () => 'Ein Ort, an dem Ideen<br><a class="pill" href="#spaces">zu Taten werden</a>',
-    whenyoucometoveritasyouchallengeyourwayoflife: () => 'Wenn Sie zu VERITAS kommen, stellen Sie Ihre Lebensweise <a class="pill" href="about.html">auf den Prüfstand</a>',
-    bigideasneedspacefindyoursatveritas: () => 'Große Ideen brauchen Raum!<br><a class="pill" href="#spaces">Finden Sie Ihren</a> bei VERITAS.',
-    '90000sqmon16hectaresoflandbytheriverbetweenhamburgandberlin': () => '90.000 Quadratmeter auf einem 16 Hektar großen Grundstück am Flussufer, zwischen <a class="pill" href="#returns">Hamburg und Berlin</a>',
-    bigideasneedspacefindyoursinveritas: () => 'Große Ideen brauchen Raum!<br><a class="pill" href="#form">Finden Sie Ihren</a> bei VERITAS',
-    investinimpactatveritas: () => 'Investieren Sie in <a class="pill" href="#form">Wirkung</a><br>Bei VERITAS',
+    aplacewhereideastakeaction: () => 'Ein Ort, an dem Ideen<br><span class="pill">zu Taten werden</span>',
+    whenyoucometoveritasyouchallengeyourwayoflife: () => 'Wenn Sie zu VERITAS kommen, stellen Sie Ihre Lebensweise <span class="pill">auf den Prüfstand</span>',
+    bigideasneedspacefindyoursatveritas: () => 'Große Ideen brauchen Raum!<br><span class="pill">Finden Sie Ihren</span> bei VERITAS.',
+    '90000sqmon16hectaresoflandbytheriverbetweenhamburgandberlin': () => '90.000 Quadratmeter auf einem 16 Hektar großen Grundstück am Flussufer, zwischen <span class="pill">Hamburg und Berlin</span>',
+    bigideasneedspacefindyoursinveritas: () => 'Große Ideen brauchen Raum!<br><span class="pill">Finden Sie Ihren</span> bei VERITAS',
+    investinimpactatveritas: () => 'Investieren Sie in <span class="pill">Wirkung</span><br>Bei VERITAS',
     veritasisanurbanotop: () => 'VERITAS ist ein <span class="pill">Urbanotop</span>',
     everystepforwardstartswithavisionwhatsyours: () => `${de('Every step forward starts with a vision.') || 'Jeder Schritt nach vorn beginnt mit einer Vision.'} <span class="pill">${de('What’s yours?') || de("What's yours?") || 'Was ist Ihre?'}</span>` };
   // a text the live site holds in several pieces (a link in the middle of a sentence, a first letter set apart) is put together from its pieces
@@ -73,15 +89,18 @@
 
   const skip = el => !el || el.closest('script,style,svg,.lang,.legal-txt,.urb-ui,.fl-ui,.fl-sheet,.place,.who,.lb');
   function set(lang) {
+    dispatchEvent(new Event('veritas-before-lang'));   // a title still rising line by line is put back whole first (veritas.js)
     document.documentElement.lang = lang; const G = lang === 'de';
     for (const el of document.querySelectorAll('h1,h2,h3,p,blockquote')) { if (!el.querySelector(':scope > .pill')) continue; if (el._en === undefined) { el._en = el.innerHTML; el._k = key(el.textContent) } const make = PILL[el._k]; el._done = !!make; if (make) el.innerHTML = G ? make() : el._en }
     for (const b of document.querySelectorAll('.t-body')) { const ps = [...b.querySelectorAll(':scope > p')]; if (ps.length < 2) continue; if (b._k === undefined) { b._k = key(b.textContent); ps[0]._en = ps[0].textContent } const g = DE[b._k]; b._whole = !!g; if (g) { ps[0].textContent = G ? g : ps[0]._en; ps.slice(1).forEach(p => p.hidden = G) } }
     const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
     while ((n = walk.nextNode())) { const el = n.parentElement; if (skip(el) || !n.nodeValue.trim()) continue; const body = el.closest('.t-body'); if ((body && body._whole) || (el.closest('h1,h2,h3,p,blockquote') || {})._done) continue;
-      if (n._en === undefined) n._en = n.nodeValue; const star = / \*$/.test(n._en.trim()), t = n._en.trim().replace(/ \*$/, ''), halves = t.split(': ');   // the star of a required answer is kept apart
+      if (n._en === undefined) n._en = n.nodeValue; if (!key(n._en)) continue;   // a comma or a full stop on its own stays as it is
+      const star = / \*$/.test(n._en.trim()), t = n._en.trim().replace(/ \*$/, ''), halves = t.split(': ');   // the star of a required answer is kept apart
       // a text the live site cuts in two ("Commercial Spaces:" then "Ready for Your Business", or a first letter set apart) is put together again
       let g = DE[key(t)] || (halves.length === 2 && DE[key(halves[0])] && DE[key(halves[1])] ? DE[key(halves[0])].replace(/:$/, '') + ': ' + DE[key(halves[1])] : undefined);
       if (!g && t.length > 60) { g = compose(t); if (!g) { const c = compose(t.slice(1)); if (c) g = t[0] + c } } let out = G && g ? n._en.replace(n._en.trim(), g.replace(/^»\s*/, '').replace(/\s*\*$/, '') + (star ? ' *' : '')) : n._en;
+      if (G && g && !/:\s*$/.test(n._en)) out = out.replace(/:(\s*)$/, '$1');   // a title takes no colon when the English has none
       if (G && g && el.closest('.quote')) out = out.replace('„', '“').replace(/“(\s*)$/, '”$1');   // the same quotation marks in both languages
       n.nodeValue = out }
     for (const el of document.querySelectorAll('[data-name]')) for (const a of ['name', 'line']) { if (el.dataset[a] === undefined) continue; if (el.dataset[a + 'En'] === undefined) el.dataset[a + 'En'] = el.dataset[a]; const g = DE[key(el.dataset[a + 'En'])]; el.dataset[a] = G && g ? g : el.dataset[a + 'En'] }

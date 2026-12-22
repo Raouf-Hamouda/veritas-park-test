@@ -1320,3 +1320,303 @@ fieldset.q>legend{float:left;width:100%}fieldset.q>legend+*{clear:both}
 @media(prefers-reduced-motion:reduce){.nlv-ok line{stroke-dashoffset:0;transition:none!important}.nlv-ok.go svg{animation:none}.nlv-ok-h,.nlv-ok .t-body{opacity:1;transform:none;transition:none!important}}
 
 html,body{overscroll-behavior-y:none}
+
+
+/* ================= ROUND 21 (22 Dec 2026): one order and one scale of text for the whole site =================
+   His words: "for the hierarchy of text". A block opens with its title, and the title is the largest thing in it; the sentence stands beside it at half that size;
+   the text follows in one size. No small name stands above a bigger title any more. Six sizes in all, and nothing between them:
+   title, line (openings only), lead, name (tiles, cards), text, small. */
+body.v{--s-title:clamp(35px,5vw,96px);--s-line:clamp(31px,4.1vw,76px);--s-lead:clamp(23px,2.45vw,46px);--s-name:clamp(18px,1.6vw,27px);--s-text:clamp(16px,1.2vw,19px);--s-small:14px}
+.t-title,.t-caps,.t-caps.m,.t-caps.long,.t-caps.xlong{font:400 var(--s-title)/1.02 var(--head);text-transform:uppercase;letter-spacing:.01em;word-spacing:.07em;text-wrap:balance}
+.t-lead,.t-serif,.t-serif.m,.t-serif.long,.t-serif.xlong,.quote,.quote.long,.quote.xlong,.qsec .quote,.qsec .quote.long,.qsec .quote.xlong{font:400 var(--s-lead)/1.2 var(--head);word-spacing:.05em;letter-spacing:0;text-wrap:balance;-webkit-text-stroke:.012em currentColor}
+.t-lead.line{font:400 var(--s-lead)/1.4 var(--text);letter-spacing:-.01em;-webkit-text-stroke:0}   /* the plain face, for a sentence that carries a highlighted word */
+.t-run{font:600 var(--s-text)/1.4 var(--text)}   /* the name of a block whose title is something else ("Story" beside CHAUSSEE36): it opens the text */
+.t-body,.pg .t-body,.top2 .t-body,.call2 .t-body{font:400 var(--s-text)/1.45 var(--text);max-width:38em}
+.t-small{font:400 var(--s-small)/1.45 var(--text)}
+.top2 h1,.top2 h1.long,.top2 h1.xlong{font-size:var(--s-line)}
+.top2 .t-brush{font-size:clamp(40px,5.2vw,92px);line-height:1}
+
+/* a block: the title on the left half, the sentence and the text on the right half, on the same first line */
+.pg{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:none;column-gap:var(--g);row-gap:calc(var(--row)*.36);align-items:first baseline;min-height:0;padding:calc(var(--row)*.62) var(--m) calc(var(--row)*.8);border-top:0;position:relative}
+.pg:not(:has(>.t-label)){padding-block:calc(var(--row)*.62) calc(var(--row)*.8)}
+.pg>*,.pg>.t-label{grid-row:auto}
+.pg>.t-title{grid-column:1/7}.pg>.tx{grid-column:7/13;padding-top:0}
+.tx>*+*{margin-top:calc(var(--row)*.24)}.tx>.t-run+*{margin-top:.5em}.tx>.sbtns{margin-top:calc(var(--row)*.36)}
+section.white+section.pg.white::before,section.white+section.white>.pg:first-child::before{content:"";position:absolute;left:var(--m);right:var(--m);top:0;height:1px;background:#000}   
+.pg.wide>.t-title,.pg.wide>.t-lead{grid-column:1/-1}.pg.wide:not(:has(>*:nth-child(2))){padding-bottom:calc(var(--row)*.42)}
+/* the same block with a picture on its right half: the title, the sentence and the text stand one under the other on the left */
+.pg.duo{grid-template-rows:auto 1fr;align-items:start}.pg.duo>.tx{grid-column:1/7;grid-row:2}.pg.duo>.pic2{grid-column:7/13;grid-row:1/3;align-self:center}
+@media(max-width:820px){
+  body.v{--s-title:clamp(33px,9.6vw,46px);--s-line:clamp(28px,8vw,40px);--s-lead:clamp(22px,6vw,28px);--s-name:18px;--s-text:16px}
+  .pg,.pg:not(:has(>.t-label)){display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--row)*.42);padding-block:calc(var(--row)*.8) calc(var(--row)*.95)}
+  .tx>*+*{margin-top:18px}.tx>.sbtns{margin-top:28px}
+  .pg.wide:not(:has(>*:nth-child(2))){padding-bottom:calc(var(--row)*.5)}
+  .top2 .t-brush{font-size:clamp(40px,11.5vw,54px)}
+}
+
+/* ---- About, "Veritas is coming back!": the lithograph of the works from the 1900s, the clock tower of today standing in it, under the orange of the poster.
+   Everything is placed on one sheet as wide as the lithograph, so tower, roof line and buildings keep together at every size.
+   .front is the lithograph once more, cut along the roof of the long building: it stands before the foot of the tower. */
+.comeback{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;color:#000;background:radial-gradient(62% 74% at var(--tx) 66%,#FFE3D2 0,#FFB48F 38%,#FF7F4E 74%,#FF6633 100%);--lw:max(100vw,min(116vw,186svh));--tx:62%}
+.comeback .sheet{position:absolute;width:var(--lw);aspect-ratio:5092/1822;left:clamp(calc(100% - var(--lw)),calc(var(--tx) - var(--lw)*.578),0px);bottom:calc(var(--lw)*-.05)}
+.comeback .litho{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.comeback .litho.far{-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 31%);mask-image:linear-gradient(180deg,transparent 2%,#000 31%)}
+.comeback .litho.front{clip-path:polygon(48.1% 46.9%,51.4% 46.4%,52.3% 46.2%,57.45% 45.4%,57.5% 44.5%,57.9% 44.35%,58.57% 44.45%,58.58% 45.3%,60.7% 44.95%,63.7% 44.4%,63.95% 44.4%,65.4% 44.75%,69.1% 45.9%,69.1% 100%,48.1% 100%)}
+.comeback .uhr{position:absolute;left:49.2%;width:17.2%;max-width:none;height:auto;bottom:calc(var(--lw)*.3578*.555 - var(--lw)*.172*.86);transform-origin:50% 100%}
+.comeback .bt{position:absolute;left:var(--m);top:calc(68px + var(--row)*.5);width:calc(6*var(--row) - var(--g))}
+.comeback .t-lead{margin-top:calc(var(--row)*.24);max-width:15em}
+@media(max-width:820px){
+  .comeback{--lw:max(100vw,min(300vw,150svh));--tx:64%;height:100svh;min-height:560px}
+  .comeback .bt{top:calc(68px + var(--row)*.35);width:auto;right:var(--m)}.comeback .sheet{bottom:calc(var(--lw)*-.03)}
+}
+/* the years of the works: one line of time, a year on each tick, its picture and its sentence */
+.years{padding:calc(var(--row)*.62) var(--m) calc(var(--row)*.8)}
+.years ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);row-gap:calc(var(--row)*.62)}
+.years li{grid-column:span var(--s);display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;position:relative;border-top:1px solid #000;padding-top:calc(var(--row)*.14)}
+.years li::before{content:"";position:absolute;left:0;top:-1px;width:1px;height:14px;background:#000}
+.years li:not(:nth-child(3n))::after{content:"";position:absolute;left:100%;top:-1px;width:var(--g);height:1px;background:#000}
+.years h3{font:400 var(--s-lead)/1.1 var(--head);padding-left:.4em}
+.years figure{margin:calc(var(--row)*.16) 0 0;height:calc(3.1*var(--row));overflow:hidden;background:var(--h-pastel)}
+.years img{width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%)}
+.years li p{margin-top:calc(var(--row)*.16);max-width:32em}
+.years .src{margin-top:calc(var(--row)*.5);color:var(--soft);max-width:none;text-wrap:pretty}.years .src a{color:inherit}
+@media(max-width:820px){.years ol{row-gap:calc(var(--row)*.8)}.years li{grid-column:1/-1;grid-row:auto;display:block}.years li::after{display:none}.years figure{height:auto;aspect-ratio:4/3;margin-top:14px}.years li p{margin-top:14px}}
+
+/* ---- About, "Forever evolving": the concrete wall of the brand book with its twenty-four clocks, six hues in four shades. The hands turn to the pointer (veritas.js). */
+.wall{position:relative;overflow:hidden;background:#3b3835;color:#fff;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:center;padding:calc(68px + var(--row)*.35) var(--m) calc(13svh + var(--row)*.2)}
+.wall>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.wall::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(24,21,19,.7) 0,rgba(24,21,19,.56) 46%,rgba(24,21,19,.16) 78%,rgba(24,21,19,.1) 100%)}
+.wall>:not(.bg){position:relative;z-index:2}
+.wall>div:not(.clocks){grid-column:1/8}
+.wall .t-title{white-space:nowrap}.wall .t-run{margin-top:calc(var(--row)*.32)}.wall .t-body{margin-top:.5em;max-width:40em}
+.wall .clocks{grid-column:9/13;grid-row:1;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(9px,1.1vw,20px);width:100%;max-width:calc((87svh - 68px - var(--row)*.6)*.655);justify-self:end}
+.ck{position:relative;aspect-ratio:1;border-radius:7%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.35),0 10px 16px -5px rgba(0,0,0,.55),0 22px 34px -12px rgba(0,0,0,.4)}
+.ck .mk{width:78%}
+.ck u,.ck s{animation:none;rotate:none;transform:rotate(var(--a));height:27%;will-change:transform}.ck s{transform:rotate(var(--b));height:18%}
+@media(max-width:820px){.wall{display:block;min-height:0;padding:calc(var(--row)*.9) var(--m) calc(var(--row)*1.9)}.wall::before{background:rgba(24,21,19,.6)}.wall .t-title{white-space:normal}.wall .clocks{grid-template-columns:repeat(4,1fr);gap:11px;max-width:none;margin-top:calc(var(--row)*.7)}}
+
+/* ---- About, Vision: the ring of the brand book: photographs close enough to cover each other's corners */
+.ring8{width:min(100%,78svh);margin:0;justify-self:end}
+.ring8>.mk{left:36.5%;top:36.5%;width:27%;opacity:1}
+.ring8 figure{left:37%;top:33.75%;width:26%;aspect-ratio:4/5;transform:rotate(calc(var(--k)*45deg + var(--r8))) translateY(-104%) rotate(calc(var(--k)*-45deg - var(--r8)))}
+.ring8 figure::after{background:radial-gradient(86% 34% at 50% 50%,rgba(0,0,0,.62) 0,rgba(0,0,0,.44) 46%,rgba(0,0,0,.08) 100%)}
+.ring8 .turn8>b{position:absolute;z-index:3;left:37%;top:48.4%;width:26%;text-align:center;pointer-events:none;font:400 3.2cqw/1 var(--brush);color:#fff;text-transform:uppercase;white-space:nowrap;transform:rotate(calc(var(--k)*45deg + var(--r8))) translateY(calc(-33.8cqw)) rotate(calc(var(--k)*-45deg - var(--r8)))}   /* the words are a ring of their own above the photographs: no neighbour ever covers one */
+@media(max-width:820px){.ring8{width:100%;margin-top:0}}
+
+/* a photograph beside a text, with its caption */
+.pg>.ph{grid-column:1/7;align-self:start}.pg>.ph img{width:100%;height:auto}.ph figcaption{margin-top:.8em;color:var(--soft)}
+.ph figcaption a,.years .src a{text-underline-offset:.2em}
+
+/* ---- the last block of About: the tower through the window. The picture stands on the right and its own black frame goes on to the left, where the words are. */
+.call2.pane{background:#050505;align-items:center}
+.call2.pane>img{left:auto;right:0;width:auto;height:100%;max-width:none;aspect-ratio:2000/1502;object-fit:cover}
+.call2.pane::before{background:linear-gradient(90deg,#050505 0,#050505 calc(100% - 133.2svh),rgba(5,5,5,.72) calc(100% - 100svh),rgba(5,5,5,0) calc(100% - 66svh))}
+.call2.pane>div{padding-block:calc(68px + var(--row)*.4) calc(var(--row)*.4);max-width:calc(6.2*var(--row) + var(--m))}
+.call2.pane .t-line{font-size:var(--s-line);color:#fff;text-shadow:none}.call2.pane .t-run{color:#fff;margin-top:calc(var(--row)*.4)}.call2.pane .t-body{color:var(--on-dark);margin-top:.4em}
+@media(max-width:820px){.call2.pane{align-items:end}.call2.pane>img{inset:0 0 auto;width:100%;height:58%;object-position:62% 50%;aspect-ratio:auto}.call2.pane::before{background:linear-gradient(180deg,rgba(5,5,5,0) 34%,#050505 58%)}.call2.pane>div{max-width:none;padding-bottom:calc(var(--row)*.6)}}
+
+
+/* ================= ROUND 22 (22 Dec 2026): how it moves =================
+   His words: "the animation and the feel of the website needs to be a world class irreproachable thing". One idea carries the big moments: the clock opens.
+   The arrival screen, the photographs of an opening and the pages open as a circle out of the point that called them; two pictures are never mixed.
+   Words rise line by line out of their own line; photographs fade in with a slight lift; thin lines draw from the left; a sign answers with its line. Only transform, opacity and clip-path move. */
+:root{--inout:cubic-bezier(.77,0,.175,1);--out:cubic-bezier(.23,1,.32,1)}
+@property --gr{syntax:'<length>';inherits:false;initial-value:0px}
+
+/* the arrival: the symbol has built itself, then the screen opens from its centre */
+.gate{transition:none}
+.gate.off{opacity:1;visibility:visible;pointer-events:none;-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--gr),#000 calc(var(--gr) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--gr),#000 calc(var(--gr) + 1px));animation:gate .95s var(--inout) both}
+@keyframes gate{to{--gr:75vmax}}
+.gate>svg{transition:opacity .2s}.gate.off>svg{opacity:0}
+
+/* the opening of the home page (hero.js) */
+.hero{touch-action:pan-y}.hero.pulled{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.hero-pics{isolation:isolate}
+.hero-pics figure,.hero-pics figure.on{opacity:1;visibility:hidden;transition:none}.hero-pics figure.on{visibility:visible}
+.hero-pics figure img,.hero-pics figure.on img{transform:none;transition:none;-webkit-user-drag:none}
+.hero h1,.hero .place,.top2 h1,.top2 .t-brush,.top2 .t-body,.call2 h2{text-shadow:none}
+.hero h1{color:#fff;font-size:var(--s-line)!important;line-height:1.36}
+.hero h1 .pill,.top2 h1 .pill{margin-left:0}.hero .pill,.top2 .pill,.call2 .pill{color:color-mix(in srgb,var(--pill-ink) 62%,#fff)}
+.hero-shade{--d1:color-mix(in srgb,var(--h-dark) 74%,#000);--d2:color-mix(in srgb,var(--h-dark) 38%,#000);background:radial-gradient(66% 86% at 0 100%,color-mix(in srgb,var(--d1) 94%,transparent) 0,color-mix(in srgb,var(--d1) 62%,transparent) 40%,transparent 100%),linear-gradient(0deg,color-mix(in srgb,var(--d2) 90%,transparent) 0,color-mix(in srgb,var(--d2) 72%,transparent) 18%,color-mix(in srgb,var(--d2) 34%,transparent) 38%,transparent 60%),var(--sky)}
+.hero .place b{color:#fff}.hero .place .txt span{color:var(--on-dark)}
+@media(max-width:820px){.hero-shade{background:linear-gradient(0deg,color-mix(in srgb,var(--h-dark) 60%,#000) 0,color-mix(in srgb,color-mix(in srgb,var(--h-dark) 60%,#000) 82%,transparent) 32%,color-mix(in srgb,color-mix(in srgb,var(--h-dark) 60%,#000) 36%,transparent) 56%,transparent 76%),var(--sky)}}
+/* its words come in once, one after the other, when the arrival screen has opened */
+.hero h1,.hero .sbtns,.hero .place,.top2 .t-brush.reveal,.top2 h1.reveal{will-change:auto}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hero h1{animation:rise 1.1s var(--ease) .12s backwards}.hero .sbtns{animation:rise 1.1s var(--ease) .24s backwards}.hero .place{animation:rise 1.1s var(--ease) .32s backwards}
+.first .hero h1{animation-delay:1.5s}.first .hero .sbtns{animation-delay:1.62s}.first .hero .place{animation-delay:1.7s}
+
+/* pairs of photographs and the opening of About: the same circle (veritas.js, "openings") */
+.top2 .pics img,.pair{opacity:1;animation:none;visibility:hidden}.top2 .pics img.on,.pair.on{visibility:visible}.top2 .pics,.meets{isolation:isolate}
+.top2 .pics img:first-child,.pair:first-of-type{visibility:visible}
+
+/* from page to page: the new page opens as a circle out of the word that was pressed; the old one stands still under it, the menu bar stays on top */
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-duration:.72s}
+::view-transition-old(root){animation:vt-old .72s var(--inout) both}
+::view-transition-new(root){animation:vt-new .72s var(--inout) both}
+@keyframes vt-old{from{opacity:1;transform:none;filter:none}to{opacity:1;transform:none;filter:none}}
+@keyframes vt-new{from{clip-path:circle(0px at var(--vx,50vw) var(--vy,50vh))}to{clip-path:circle(var(--vr,125vmax) at var(--vx,50vw) var(--vy,50vh))}}
+::view-transition-group(head){animation-duration:.3s}
+
+/* words: a title or a sentence is cut in its own lines (veritas.js, "lines"), each rises out of its line */
+.reveal.cut{opacity:1;transform:none;transition:none}
+.tl{display:block;overflow:hidden;overflow:clip;overflow-clip-margin:.02em;white-space:nowrap;padding:.12em .1em .2em;margin:-.12em -.1em -.2em}
+.tl>span{display:inline-block;transform:translateY(118%);transition:transform 1.05s var(--ease) calc(var(--d,0ms) + var(--i,0)*85ms);will-change:transform}
+.cut.in .tl>span{transform:none}
+
+/* photographs: they fade in with a slight lift, those of one row one after the other, and settle a little in their frame (veritas.js adds .soft, so without the script they simply show).
+   No curtain: his word on the News page, 26 Nov ("sucks"). */
+.soft{opacity:0;transform:translateY(26px)}.soft img{scale:1.07}
+.soft.in{opacity:1;transform:none;transition:opacity .9s ease-out var(--d,0ms),transform 1.15s var(--ease) var(--d,0ms)}.soft.in img{scale:1;transition:scale 1.8s var(--ease) var(--d,0ms),transform 1.4s var(--ease)}
+/* thin lines draw from the left */
+.pg::before,.years li::before{transform-origin:0 50%}
+.lined.pg::before{transform:scaleX(0)}.lined.pg.in::before{transform:none;transition:transform 1.3s var(--ease)}
+
+/* a wall sign answers the hand: a line in the bright hue runs under the words and up its curve, and goes back the way it came */
+.sbtn::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:.085em;min-height:1.5px;background:var(--h-bright);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s var(--out) .1s}
+.sbtn .curve .go{stroke:var(--h-bright);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .16s ease-out}
+.sbtn:hover::after{animation:none}.sbtn:hover .curve path{animation:none}.sbtn:hover .curve path:not(.go){stroke-dasharray:none}
+.sbtn span{transition:translate .32s var(--out)}
+@media(hover:hover) and (pointer:fine){.sbtn:hover::before,.nw:hover .sbtn::before{transform:none;transition:transform .42s var(--out)}.sbtn:hover .curve .go,.nw:hover .sbtn .curve .go{stroke-dashoffset:0;transition:stroke-dashoffset .28s var(--out) .22s}}
+.sbtn:focus-visible::before{transform:none}.sbtn:focus-visible .curve .go{stroke-dashoffset:0}
+.sbtn:active span{translate:.2em 0;transition-duration:.1s}.sbtn:active::before{transform:none;transition:transform .16s var(--out)}
+@media(hover:none){.sbtn:hover span{translate:none}}
+.round{transition:background-color .2s ease,color .2s ease,scale .16s var(--out)}.round:active{scale:.94}
+
+@media(prefers-reduced-motion:reduce){
+  .gate.off{animation:none;opacity:0}.soft{opacity:1;transform:none}.soft img{scale:1}.lined.pg::before{transform:none}.hero h1,.hero .sbtns,.hero .place{animation:none}
+}
+
+
+/* ================= ROUND 22, the blocks of the home page ================= */
+/* the wheel: its title and its sentence on one line, like every other block */
+.wheel-sec .meet{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:first baseline;text-align:left;padding:calc(68px + var(--row)*.36) var(--m) 0;color:#fff}
+.wheel-sec .meet .t-title{grid-column:1/7;font-size:var(--s-title)}.wheel-sec .meet .t-lead{grid-column:7/13;color:var(--on-dark)}
+@media(max-width:820px){.wheel-sec .meet{display:block;padding:calc(var(--meet-top,84px) + 8px) var(--m) 0}.wheel-sec .meet .t-lead{margin-top:14px}}
+/* a photograph on the right half of a block */
+.pg.duo>.photo{align-self:stretch;overflow:hidden;margin:0;background:var(--h-pastel);min-height:min(62svh,calc(5*var(--row)))}.pg.duo>.photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.pg.duo>.photo{min-height:0;aspect-ratio:4/3}}
+
+/* Region: the map is the ground of the whole block; the words stand on it, on the left */
+.region{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:var(--h-pastel);color:var(--h-dark)}
+.region .vmap{position:absolute;inset:0;height:auto;margin:0;background:none;box-shadow:none;overflow:hidden}
+.region .vmap-c{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}.region .vmap.ready .vmap-c{opacity:1}
+.region .vmap::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(58% 88% at 0 38%,var(--h-pastel) 0,var(--h-pastel) 58%,color-mix(in srgb,var(--h-pastel) 0%,transparent) 100%),linear-gradient(180deg,var(--h-pastel) 0,color-mix(in srgb,var(--h-pastel) 0%,transparent) 14%)}
+.vm-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.vm-line path{fill:none;stroke-linejoin:round;stroke-linecap:butt;visibility:hidden}.vm-line .b{stroke:var(--h-dark);stroke-width:3.2}.vm-line .r{stroke:var(--h-bright);stroke-width:3.2}
+.vm-line .t{fill:var(--h-bright);stroke:var(--h-pastel);stroke-width:2;visibility:hidden}
+.vm-names{list-style:none;margin:0;padding:0;pointer-events:none}
+.vm-names li{position:absolute;z-index:1;left:0;top:0;width:0;height:0}
+.vm-names li::before{content:"";position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;background:var(--h-dark);opacity:.6}
+.vm-names span{position:absolute;left:10px;top:0;translate:0 -50%;white-space:nowrap;font:400 13px/1 var(--head);letter-spacing:.09em;text-transform:uppercase;color:color-mix(in srgb,var(--h-dark) 74%,var(--h-pastel));text-shadow:0 0 3px var(--h-pastel),0 0 3px var(--h-pastel),0 0 6px var(--h-pastel)}
+.vm-names .lf span{left:auto;right:10px}
+.vm-names .big::before{left:-6px;top:-6px;width:12px;height:12px;opacity:1}
+.vm-names .big span{font-size:var(--s-name);letter-spacing:.04em;color:var(--h-dark);-webkit-text-stroke:.012em currentColor}
+.vm-names .up span{left:0;translate:-50% 0;top:auto;bottom:16px}.vm-names .dn span{left:0;translate:-50% 0;top:18px}
+.vm-names .wi::before{content:none}.vm-names .wi span{left:0;translate:-50% 0;top:52px}
+.vm-names .hr::before{content:none}.vm-names .hr span{font-size:var(--s-lead);letter-spacing:0;text-transform:none;color:var(--h-dark);left:0;translate:-6px -100%;opacity:0;transition:opacity .7s ease}.drawn .vm-names .hr span{opacity:1}
+.region .vmap-pin{position:absolute;left:0;top:0;z-index:2;width:0;height:0;border-radius:0;background:none;box-shadow:none;display:block}
+.region .vmap-pin::after{content:none}
+.vmap-pin b{position:absolute;left:-39px;top:-39px;width:78px;height:78px;border-radius:50%;background:#fff;color:var(--h-dark);display:grid;place-items:center;box-shadow:0 0 0 1px var(--h-dark),0 10px 26px -6px color-mix(in srgb,var(--h-dark) 42%,transparent);transition:scale .32s var(--out)}
+.vmap-pin b::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--h-bright);opacity:0;pointer-events:none}
+.vmap-pin.hit b::after{animation:arrive 1.5s var(--out)}@keyframes arrive{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.7)}}
+.vmap-pin .mk,.vmap-pin svg{grid-area:1/1;width:80%;height:auto}.vmap-pin svg{overflow:visible}.vmap-pin .hd{stroke:currentColor;stroke-width:6;stroke-linecap:butt}
+@media(hover:hover){.vmap-pin:hover b{scale:1.06}}.vmap-pin:active b{scale:.96}.vmap-pin:focus-visible b{outline:2px solid var(--h-bright);outline-offset:5px}
+.region .vmap-ctl{right:var(--m);top:auto;bottom:calc(var(--row)*.5);display:flex;gap:0;z-index:3}
+.region .vmap-ctl .round{width:46px;height:46px;margin:0 0 0 -1px;background:var(--h-pastel);color:var(--h-dark);box-shadow:inset 0 0 0 1px var(--h-dark)}
+@media(hover:hover){.region .vmap-ctl .round:hover{background:var(--h-dark);color:var(--h-pastel)}}.region .vmap-ctl .round:active{scale:1;background:var(--h-dark);color:var(--h-pastel)}
+.vm-src{position:absolute;z-index:3;right:var(--m);bottom:12px;font:400 11.5px/1.3 var(--text);color:color-mix(in srgb,var(--h-dark) 76%,var(--h-pastel))}.vm-src a{color:inherit;text-decoration:none}.vm-src a:hover{text-decoration:underline}
+.rg-txt{position:relative;z-index:3;pointer-events:none;width:calc(5*var(--row) - var(--g));margin-left:var(--m);padding-top:calc(68px + var(--row)*.36)}.rg-txt a{pointer-events:auto}
+.rg-txt>*+*{margin-top:calc(var(--row)*.24)}.rg-txt>.sbtns{margin-top:calc(var(--row)*.4)}
+.region .vmap-x{left:auto;right:14px;top:14px;background:var(--h-dark);color:var(--h-pastel)}
+@media(max-width:820px){
+  .region{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+  .rg-txt{order:-1;width:auto;margin:0 var(--m);padding-top:calc(var(--row)*.8)}.rg-txt>*+*{margin-top:18px}.rg-txt>.sbtns{margin-top:28px}
+  .region .vmap{position:relative;inset:auto;height:min(76svh,620px);margin-top:12px}
+  .region .vmap::after{background:linear-gradient(180deg,var(--h-pastel) 0,color-mix(in srgb,var(--h-pastel) 0%,transparent) 12%)}
+  .vmap-pin b{left:-31px;top:-31px;width:62px;height:62px}.vm-names .wi span{top:42px}.vm-names span{font-size:11.5px}.vm-names .big::before{left:-5px;top:-5px;width:10px;height:10px}
+  .region .vmap-ctl{bottom:44px}.vm-src{left:var(--m);right:var(--m);bottom:14px;text-align:right}
+}
+
+/* ================= ROUND 22, Rent and Invest ================= */
+/* figures: the figure on the left half as large as a title, its sentence on the right half, one thin line above each */
+.frow{padding:calc(var(--row)*.24) 0 calc(var(--row)*.28);margin:0 var(--m);align-items:first baseline;border-top:1px solid #000}
+.frow b{grid-column:1/7;font:400 var(--s-title)/1 var(--head)}.frow p{grid-column:7/13;font:400 var(--s-text)/1.45 var(--text);max-width:38em;text-wrap:pretty}.frow p strong{margin-bottom:.35em}
+.dark .frow{border-color:color-mix(in srgb,var(--h-muted) 46%,transparent)}
+.white>.frow:last-child{margin-bottom:calc(var(--row)*.7)}
+.foot{padding:calc(var(--row)*.45) var(--m) calc(var(--row)*.75)}
+/* the two offers */
+.offers{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);padding:0 var(--m) calc(var(--row)*.85);background:linear-gradient(var(--h-pastel) 0,var(--h-pastel) calc(2.4*var(--row)),#fff 0)}
+.offers article{grid-column:span 6;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.offers .col-pic{height:min(66svh,calc(5.4*var(--row)));min-height:0}
+.offers .col-pic h3{position:absolute;left:calc(var(--row)*.26);bottom:calc(var(--row)*.2);font:400 var(--s-lead)/1.1 var(--head);text-transform:uppercase;letter-spacing:.03em;color:#fff;z-index:1}
+.offers .col-pic::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,color-mix(in srgb,var(--h-dark) 82%,transparent) 0,transparent 100%)}
+.offers .t-run{margin-top:calc(var(--row)*.3)}.offers .t-body{margin-top:.5em}.offers .t-body+.t-run{margin-top:calc(var(--row)*.22)}
+/* a picture that shows what is planned says so */
+.mosaic button{position:relative}.rd{position:absolute;left:0;bottom:0;padding:.5em .8em .55em;background:var(--h-dark);color:var(--h-pastel);font:400 var(--s-small)/1 var(--text)}
+.mosaic.one{padding-top:calc(var(--row)*.2)}
+.call2 .t-title{color:#fff}.call2>div>.t-body{color:var(--on-dark);margin-top:calc(var(--row)*.24)}
+@media(max-width:820px){
+  .frow{display:block;padding:18px 0 22px}.frow p{margin-top:8px}
+  .offers{display:block;padding-bottom:calc(var(--row)*.9);background:linear-gradient(var(--h-pastel) 0,var(--h-pastel) 120px,#fff 0)}.offers article{display:block}.offers article+article{margin-top:calc(var(--row)*.9)}.offers .col-pic{height:auto;aspect-ratio:4/3}.offers .t-run{margin-top:20px}.offers .t-body+.t-run{margin-top:14px}.offers .col-pic h3{left:16px;bottom:14px}
+}
+
+/* ================= ROUND 22, the openings and the calls: a shade in the hue of the page at the foot on the left, where the words stand; the photograph keeps its light everywhere else ================= */
+.top2::before,.call2::before{--d1:color-mix(in srgb,var(--h-dark) 74%,#000);--d2:color-mix(in srgb,var(--h-dark) 38%,#000);background:radial-gradient(84% 108% at 0 100%,color-mix(in srgb,var(--d1) 94%,transparent) 0,color-mix(in srgb,var(--d1) 68%,transparent) 46%,transparent 100%),linear-gradient(0deg,color-mix(in srgb,var(--d2) 80%,transparent) 0,color-mix(in srgb,var(--d2) 38%,transparent) 30%,transparent 60%),var(--sky)}
+/* the moving photographs of About stand under the shade (they stood over it, as every div of an opening does) */
+.top2>.pics{z-index:0;padding:0}
+/* the menu words stand on every photograph: the same soft dark at the top, measured in the height of the bar */
+.hero-shade,.top2::before,.call2::before{--sky:linear-gradient(180deg,rgba(0,0,0,.7) 0,rgba(0,0,0,.67) 44px,rgba(0,0,0,.6) 86px,rgba(0,0,0,.4) 126px,rgba(0,0,0,.18) 176px,transparent 244px)}
+.call2::before{--sky:linear-gradient(transparent,transparent)}
+.head .lang button:not([aria-pressed=true]){opacity:.72}
+.top2.turn::before{background:radial-gradient(84% 108% at 0 100%,color-mix(in srgb,var(--d1) 90%,transparent) 0,color-mix(in srgb,var(--d1) 62%,transparent) 46%,transparent 100%),linear-gradient(color-mix(in srgb,var(--d2) 48%,transparent),color-mix(in srgb,var(--d2) 48%,transparent)),var(--sky)}
+.top2 .spin,.meets>.mk{filter:none}.top2 .spin{opacity:1}
+.pair p{text-shadow:none;left:calc(50% + var(--m));top:calc(var(--row)*1.4);max-width:10.5em}.pair figure:nth-child(2)::after{background:radial-gradient(110% 86% at 12% 0,rgba(0,0,0,.74) 0,rgba(0,0,0,.56) 38%,rgba(0,0,0,.2) 72%,transparent 100%)}
+.pair figure:first-child::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 56% at 0 100%,rgba(0,0,0,.6) 0,transparent 100%)}
+.top2 .sbtns{margin-top:calc(var(--row)*.36)}
+.top2.low{min-height:max(340px,56svh)}
+@media(max-width:820px){.top2::before,.call2::before{background:linear-gradient(0deg,color-mix(in srgb,var(--h-dark) 60%,#000) 0,color-mix(in srgb,color-mix(in srgb,var(--h-dark) 60%,#000) 84%,transparent) 34%,color-mix(in srgb,color-mix(in srgb,var(--h-dark) 60%,#000) 40%,transparent) 60%,transparent 82%),var(--sky)}.top2.low{min-height:max(340px,52svh)}.top2 .sbtns{margin-top:22px}}
+
+/* ================= ROUND 22, Invest, News, the contact pages, the legal pages ================= */
+.how{padding-bottom:calc(var(--row)*.85)}.how .pg.wide{padding-bottom:calc(var(--row)*.36)}
+.tile2 h3{font-size:var(--s-name)}.tile2 p{font-size:var(--s-text);max-width:34em}
+.tiles.two{gap:0}
+.returns .pg.dark{background:none}.returns .foot{padding-bottom:calc(var(--row)*.9)}
+/* News: title, where it was published, text, sign */
+.nw-txt h2{font-size:var(--s-name);line-height:1.2}.nw.big .nw-txt h2{font-size:var(--s-lead);line-height:1.14;max-width:17em}
+.nw-src{font:600 var(--s-small)/1.4 var(--text);margin:.7em 0 0}.nw-txt .body{font-size:var(--s-text);line-height:1.45;margin-top:.7em}
+.nlv .t-body{margin-top:.5em}.nlv form>*+*{margin-top:0}.nlv form>.t-body{margin-top:.5em}.nlv form>label{margin-top:calc(var(--row)*.34)}.nlv form>.sbtn{margin-top:calc(var(--row)*.36)}.nlv form>.nlv-s{margin-top:calc(var(--row)*.34);font-size:var(--s-small)}
+.nlv label span{font-size:var(--s-text)}.nlv-ok-h{font-size:var(--s-lead)}
+/* the people, then the form: its name on the left half with the dial under it, the questions on the right half */
+.cpeople{padding-top:calc(var(--row)*.62);row-gap:calc(var(--row)*.42)}.cpeople>.t-title{grid-column:1/-1}
+.cp-cards p,.cp-txt .t-body,.cp-adr{font-size:var(--s-text)}.cp-mail{font-size:var(--s-name)}
+.ask{grid-template-rows:auto 1fr;align-items:start}.ask>.aside{grid-column:1/6;grid-row:2;margin-top:calc(var(--row)*.2)}.ask>.form{grid-column:7/13;grid-row:1/3;padding-top:.6em}
+.ask .cp-mail{margin-top:.5em}.ask .aside .sbtns{margin-top:calc(var(--row)*.36)}
+.q>span,.q>legend{font-size:var(--s-name)}.two .q>span,.opts span{font-size:var(--s-text)}
+.q input[type=text],.q input[type=email],.q input[type=number],.q input[type=date],.q textarea{font-size:var(--s-text)}
+.sent{margin-top:calc(var(--row)*.3)}.sent[hidden]{display:none}
+/* the legal pages */
+.legal-txt{grid-row:auto;font-size:var(--s-text)}.legal-txt h2{font-size:var(--s-lead);letter-spacing:.02em}.legal-txt h3{font-size:var(--s-text)}
+@media(max-width:820px){
+  .tile2 h3{font-size:var(--s-name)}.nw-txt h2,.nw.big .nw-txt h2{font-size:var(--s-lead)}
+  .cpeople{padding-top:calc(var(--row)*.8)}.cpeople>.t-title{margin-bottom:calc(var(--row)*.42)}
+  .ask>.aside{margin-top:0}.ask>.form{padding-top:0}
+}
+/* on Rent the three pictures of what is planned stand on the margins like everything else, no taller than before */
+@media(min-width:821px){.mosaic.one{margin-inline:0;padding-inline:var(--m);grid-template-columns:repeat(12,minmax(0,1fr));height:min(56svh,calc(3.9*var(--row)));box-sizing:content-box;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+  .mosaic.one button:first-child{grid-column:1/9;grid-row:1/3;aspect-ratio:auto;height:100%}.mosaic.one button:nth-child(n+2){grid-column:9/13}}
+@media(max-width:820px){.pair p{left:var(--m);top:calc(50% + var(--row)*.5)}}
+@media(max-width:820px){.top2.turn h1{text-wrap:wrap}}
+
+/* ================= ROUND 22, About: two moments ================= */
+/* the poster: the tower rises behind the long building when the block arrives (veritas.js adds .low, then .up) */
+.comeback.low .uhr{transform:translateY(74%)}.comeback.up .uhr{transform:none;transition:transform 2.3s cubic-bezier(.16,1,.3,1) .2s}
+/* icons and words stand on one edge: --l is where the drawing begins in its box */
+@media(min-width:821px){.tile2 .ico{margin-left:calc(var(--l,0)*-1em)}}
+.ph figcaption a{white-space:nowrap}
+.fld h3{font-size:var(--s-name)}.fld p{font-size:var(--s-text);line-height:1.45}
+.wheel-sec .meet{padding-bottom:calc(var(--row)*.2)}@media(max-width:820px){.wheel-sec .meet{padding-bottom:20px}}
+@media(max-width:820px){.cp-cards a{font-size:14.5px;letter-spacing:-.01em;overflow-wrap:normal;white-space:nowrap}}
+/* the last block of About on a window that is not much wider than tall: the picture reaches under the words, so the dark goes further */
+@media(min-width:821px) and (max-aspect-ratio:8/5){.call2.pane::before{background:linear-gradient(90deg,rgba(5,5,5,.95) 0,rgba(5,5,5,.86) 44%,rgba(5,5,5,.5) 58%,transparent 76%)}}
+@media(min-width:821px) and (max-width:1180px){.footer .col{font-size:12.5px;white-space:nowrap}}

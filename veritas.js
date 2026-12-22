@@ -6,7 +6,7 @@
 
   // the arrival: once per visit, the tile builds its twelve ticks, then the page opens
   const gate = $('.gate'); let seen = false; try { seen = sessionStorage.getItem('v-gate'); sessionStorage.setItem('v-gate', 1) } catch (e) {}
-  if (gate) { if (seen || calm) gate.remove(); else setTimeout(() => { gate.classList.add('off'); setTimeout(() => gate.remove(), 500) }, 1200) }
+  if (gate) { if (seen || calm) gate.remove(); else { root.classList.add('first'); setTimeout(() => { gate.classList.add('off'); setTimeout(() => gate.remove(), 1000) }, 1200) } }
 
   // the logo is a clock set to the time in Wittenberge
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false });
@@ -23,7 +23,7 @@
 
   // square rows (p36): every block ends on a row of the grid
   const probe = D.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--row);height:0'; body.append(probe);
-  let row = 100; const blocks = $$('main>section').filter(s => !s.matches('.top2,.call2,.hero,.wheel-sec,.urb,.kz,.meets,.nlb'));   // the blocks that fill one screen keep the height of the screen
+  let row = 100; const blocks = $$('main>section').filter(s => !s.matches('.top2,.call2,.hero,.wheel-sec,.urb,.meets,.nlb,.comeback,.wall,.region,.e404'));   // the blocks that fill one screen keep the height of the screen
   const snap = () => { row = probe.getBoundingClientRect().width; const all = $$('main>section,footer'), mark = all.find(s => s.getBoundingClientRect().bottom > 80), t0 = mark ? mark.getBoundingClientRect().top : 0;
     for (const s of blocks) { s.style.minHeight = ''; } for (const s of blocks) { const h = s.getBoundingClientRect().height; s.style.minHeight = Math.ceil((h - 1) / (row / 2)) * (row / 2) + 'px' }   /* half rows since 26 Nov 2026: whole rows left empty bands of up to a row at the foot of a block */
     if (mark) { const d = mark.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }) } };   // the block being read never moves when the rows are set again
@@ -49,8 +49,55 @@
 
   // things arrive once; icons draw themselves line after line
   $$('.draw').forEach(svg => $$('path', svg).forEach((p, i) => { p.setAttribute('pathLength', 1); p.style.setProperty('--i', i) }));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  // "lines": a title or a sentence is cut in the lines it has on this screen; each rises out of its own line; then the words are put back as they were written (the change of language needs them whole)
+  const whole = new Map(), mend = e => { const k = whole.get(e); if (!k) return; whole.delete(e); clearTimeout(k.t); e.replaceChildren(...k.nodes); e.classList.remove('cut') };
+  const cut = e => { const nodes = [...e.childNodes], r = D.createRange(), words = [];
+    const walk = n => { if (n.nodeType === 3) { for (const m of n.nodeValue.matchAll(/\S+/g)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const q = r.getClientRects()[0]; if (q) words.push([m[0], q, null]) } } else if (n.nodeName !== 'BR') { if (n.classList.contains('pill')) words.push([n.textContent, n.getBoundingClientRect(), n]); else n.childNodes.forEach(walk) } };
+    nodes.forEach(walk); if (!words.length) return false; const lines = []; let foot = -1e9;
+    for (const w of words) { if (w[1].top + w[1].height * .5 > foot) { lines.push([]); foot = w[1].bottom } lines[lines.length - 1].push(w); if (!w[2]) foot = Math.max(foot, w[1].bottom) }
+    e.replaceChildren(...lines.map((l, i) => { const a = D.createElement('span'), b = a.appendChild(D.createElement('span')); a.className = 'tl'; b.style.setProperty('--i', i); l.forEach((w, k) => { if (k) b.append(' '); b.append(w[2] ? w[2].cloneNode(true) : w[0]) }); return a }));
+    whole.set(e, { nodes, t: setTimeout(() => mend(e), 1500 + lines.length * 90 + (parseFloat(getComputedStyle(e).getPropertyValue('--d')) || 0)) }); e.classList.add('cut'); return true };
+  addEventListener('veritas-before-lang', () => [...whole.keys()].forEach(mend)); let cw = innerWidth; addEventListener('resize', () => { if (innerWidth !== cw) { cw = innerWidth; [...whole.keys()].forEach(mend) } });
+  const LINES = '.t-title,.t-lead,.t-line';
+  const show = e => { if (!calm && e.matches(LINES) && !e.classList.contains('in') && cut(e)) { requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('in'))) } else e.classList.add('in') };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); show(e.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   $$('.reveal,.draw').forEach(e => io.observe(e));
+  // photographs fade in with a slight lift once they are there; those of one row follow each other from the left. Thin lines draw themselves.
+  if (!calm) { const bare = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const f = e.target, im = $('img', f); bare.unobserve(f);
+      const go = () => { f.style.setProperty('--d', Math.round(f.getBoundingClientRect().left / innerWidth * 260) + 'ms'); f.classList.add('in'); setTimeout(() => { f.classList.remove('soft', 'in'); f.style.removeProperty('--d') }, 2300) };
+      im && !(im.complete && im.naturalWidth) ? Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(go) : go() }), { threshold: .1 });
+    $$('.mosaic button,.years figure,.pg>.ph,.pg>.photo,.qsec figure').forEach(f => { f.classList.remove('reveal'); f.classList.add('soft'); bare.observe(f) });
+    $$('.pg').forEach(p => { p.classList.add('lined'); io.observe(p) }) }
+  // "openings": photographs that follow each other by themselves (the pairs of the home page, the opening of About). The next opens as a circle over the one before, as on the opening of the home page.
+  const openings = (box, list, from, hold = 6200) => { if (!box || list.length < 2) return; let cur = 0, z = 1, near = false; list[0].classList.add('on');
+    const ready = e => Promise.all($$('img', e).concat(e.matches('img') ? [e] : []).map(i => i.complete && i.naturalWidth ? 0 : Promise.race([(i.loading = 'eager', i.decode()).catch(() => {}), new Promise(r => setTimeout(r, 4000))])));
+    const next = () => { if (!near || D.hidden) return arm(); const i = (cur + 1) % list.length, e = list[i]; ready(e).then(() => { cur = i; const b = box.getBoundingClientRect(), [x, y] = from(b), R = Math.hypot(Math.max(x, b.width - x), Math.max(y, b.height - y)) + 2;
+        e.style.zIndex = ++z; e.classList.add('on'); const a = e.animate(calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: calm ? 260 : 1350, easing: calm ? 'ease' : 'cubic-bezier(.77,0,.175,1)' });
+        if (!calm) $$('img', e).concat(e.matches('img') ? [e] : []).forEach(m => m.animate([{ scale: 1.14 }, { scale: 1 }], { duration: 8000, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+        a.finished.then(() => list.forEach(o => o !== e && o.classList.remove('on'))).catch(() => {}); dispatchEvent(new CustomEvent('veritas-open', { detail: { box, i } })); arm() }) };
+    const arm = () => setTimeout(next, hold); new IntersectionObserver(es => near = es[0].isIntersecting, { threshold: .2 }).observe(box); arm() };
+  const mid = (sel, box) => b => { const m = $(sel, box); if (!m) return [b.width / 2, b.height / 2]; const r = m.getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top] };
+  $$('.meets').forEach(m => openings(m, $$('.pair', m), b => innerWidth > 820 ? [b.width / 2, b.height / 2] : [b.width / 2, b.height / 2]));
+  $$('.top2.turn').forEach(m => openings($('.pics', m), $$('.pics img', m), mid('.spin', m)));
+  // the poster of About: the tower rises behind the long building once, when half of the block is on the screen
+  if (!calm) $$('.comeback').forEach(c => { const u = $('.uhr', c); c.classList.add('low'); const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); u.decode().catch(() => {}).then(() => c.classList.replace('low', 'up')) }, { threshold: .45 }); io.observe(c) });
+  // the clock wall of About: each clock runs on its own time; the hands turn to the pointer or the finger, the near ones first, and go back to their time when it leaves.
+  // Two springs without rebound per clock (angle, speed); nothing runs while the wall is off the screen.
+  $$('.wall').forEach(w => { const box = $('.clocks', w); if (!box || calm) return; const num = (e, k) => parseFloat(e.style.getPropertyValue(k)) || 0;
+    const cks = $$('.ck', box).map((c, i) => ({ c, i, h: [{ e: $('u', c), t: num(c, '--a'), r: 6, w: 12 }, { e: $('s', c), t: num(c, '--b'), r: .5, w: 6.5 }].map(h => ({ ...h, x: 0, v: 0 })) }));
+    let at = null, since = 0, near = false, last = 0, born = 0; const spot = () => cks.forEach(k => { const r = k.c.getBoundingClientRect(); k.px = r.left + r.width / 2; k.py = r.top + r.height / 2 });
+    const step = now => { if (!near) return last = 0; const dt = last ? Math.min(.04, (now - last) / 1000) : .016; last = now; born = born || now;
+      if (at) spot(); for (const k of cks) { const d = at ? Math.hypot(at[0] - k.px, at[1] - k.py) : 0, aim = at && now - since > d * .55, here = aim ? Math.atan2(at[0] - k.px, k.py - at[1]) * 180 / Math.PI : 0, up = now - born > k.i * 45;
+        for (const h of k.h) { h.t += h.r * dt; const g = up ? aim ? here : h.t : 0, t = up ? h.set ? g + 360 * Math.round((h.x - g) / 360) : g : 0, n = 2; if (aim || up && Math.abs(h.x - g) < 1) h.set = true;   // the first time clockwise from twelve, then always the short way round
+          for (let s = 0; s < n; s++) { h.v += (-h.w * h.w * (h.x - t) - 2 * h.w * h.v) * dt / n; h.x += h.v * dt / n } h.e.style.transform = `rotate(${h.x.toFixed(2)}deg)` } }
+      requestAnimationFrame(step) };
+    new IntersectionObserver(es => { const n = es[0].isIntersecting; if (n && !near) { near = true; requestAnimationFrame(step) } near = n }, { threshold: .15 }).observe(w);
+    const to = (x, y) => { if (!at) since = performance.now(); at = [x, y] }, off = () => at = null;
+    w.addEventListener('pointermove', e => e.pointerType !== 'touch' && to(e.clientX, e.clientY)); w.addEventListener('pointerleave', off);
+    w.addEventListener('touchstart', e => to(e.touches[0].clientX, e.touches[0].clientY), { passive: true }); w.addEventListener('touchmove', e => to(e.touches[0].clientX, e.touches[0].clientY), { passive: true }); w.addEventListener('touchend', off); w.addEventListener('touchcancel', off) });
+  // the line in the bright hue that runs over a wall sign (see .sbtn in the style file)
+  $$('.sbtn .curve').forEach(c => { const g = c.firstElementChild.cloneNode(); g.setAttribute('class', 'go'); c.append(g) });
+  D.addEventListener('touchstart', () => {}, { passive: true });   // a phone answers the finger at once (:active)
   // on a phone nothing hovers: the field in the middle of the screen lights up
   if (matchMedia('(hover:none)').matches) { const mid = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('lit-on', e.isIntersecting)), { rootMargin: '-50% 0px -50% 0px' }); $$('.fld').forEach(f => mid.observe(f)) }
 
@@ -104,20 +151,26 @@
 
   // a long sentence is set smaller than a short one, in both languages
   // a word written with a hyphen (co-create) is never cut at its hyphen
-  const joined = () => { const w = D.createTreeWalker($('main'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/\w-\w/.test(n.nodeValue) && n.parentElement.closest('h1,h2,h3,blockquote,.t-serif,.t-line,button,li,.nl-c')) n.nodeValue = n.nodeValue.replace(/(\w)-(?=\w)/g, '$1-\u2060') };
-  const fit = () => { joined(); $$('.t-serif,.t-line,.t-caps,.quote').forEach(e => { const n = e.textContent.trim().length; e.classList.toggle('long', n > 70 && n <= 150); e.classList.toggle('xlong', n > 150) }) };
+  // a word with a hyphen and a number with its unit stay on one line (addresses are left alone, so that they can be copied)
+  const joined = () => { const w = D.createTreeWalker($('main'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const s = n.nodeValue; if (/@|\w\.(de|eu|com|net|photography)\b/.test(s) || !/\S-\S|\s-\S|\d (%|€|m²|ha|sqm|h)|(Mio\.|[Mm]illion(en)?) €/.test(s) || !n.parentElement.closest('h1,h2,h3,p,blockquote,button,li,label,legend,.nl-c')) continue;
+    const v = s.replace(/([^\s\u2060])-(?=[^\s\u2060])/g, '$1-\u2060').replace(/(\s)-(?=[^\s\u2060])/g, '$1-\u2060').replace(/(\d) (?=(%|€|m²|ha\b|sqm\b|h\b))/g, '$1\u00a0').replace(/(Mio\.|[Mm]illion(?:en)?) (?=€)/g, '$1\u00a0'); if (v !== s) n.nodeValue = v } };
+  // a title keeps the one size of the site; only a word longer than its column (German has a few on a phone) makes it as much smaller as it needs
+  const fit = () => { joined(); $$('.t-title,.top2 h1').forEach(e => { if (e.classList.contains('cut')) return; e.style.fontSize = ''; const w = e.clientWidth; if (w && e.scrollWidth > w + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * 10) / 10 + 'px' }) };
   fit(); snap(); addEventListener('veritas-lang', () => { fit(); snap(); scroll() });
 
   // going to another page: this one fades out, the next one fades in
   D.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return; const href = a.getAttribute('href');
-    if (!/^[\w-]+\.html(#.*)?$/.test(href) || href.split('#')[0] === (location.pathname.split('/').pop() || 'index.html')) return; });   // (the fade is now done by the browser itself: see @view-transition in the style file)
+    if (!/^[\w-]+\.html(#.*)?$/.test(href) || href.split('#')[0] === (location.pathname.split('/').pop() || 'index.html')) return; });
+  // the next page opens as a circle out of the word that was pressed: its place is handed on (read by the small script in the head of each page, used by @view-transition in the style file)
+  addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || !e.isTrusted) return; const r = a.getBoundingClientRect(), k = e.clientX || e.clientY; try { sessionStorage.setItem('v-from', [k ? e.clientX : r.left + r.width / 2, k ? e.clientY : r.top + r.height / 2].map(Math.round).join()) } catch (x) {} }, true);
   addEventListener('pageshow', () => body.classList.remove('leaving'));
 
   // a form tells its dial how far it is: the share of its questions that have an answer
   $$('.form').forEach(form => { const tell = () => { const names = [...new Set($$('input,textarea', form).filter(i => !i.closest('[hidden]')).map(i => i.name))];
       const done = names.filter(n => { const els = $$('input,textarea', form).filter(i => i.name === n); return els[0].type === 'radio' ? els.some(x => x.checked) : els[0].value.trim() });
       dispatchEvent(new CustomEvent('veritas-progress', { detail: names.length ? done.length / names.length : 0 })) };
-    form.addEventListener('input', tell); form.addEventListener('change', tell); addEventListener('load', tell) });
+    form.addEventListener('input', tell); form.addEventListener('change', tell); addEventListener('load', tell);
+    form.addEventListener('submit', () => { const s = $('.sent', form); s && setTimeout(() => s.hidden = false, 400) }) });   // the answers leave by the visitor's e-mail: say so
 
   // a picture that arrives late changes the height of its block: the square rows are set again
   let late = 0;
@@ -185,9 +238,9 @@
   mail.addEventListener('input', read); form.addEventListener('submit', () => dial.classList.add('sent')); })();
 
 /* the newsletter of a page (.nlv): after signing up the fields step back and the thanks come with the symbol drawing itself.
-   The address is not sent anywhere yet on this test site: the client's newsletter service is to be connected here. */
+   The sign-up leaves by the visitor's own e-mail (mailto), like the card; the client's newsletter service is to be connected here. */
 (() => { const form = document.querySelector('.nlv form'); if (!form) return; const ok = form.querySelector('.nlv-ok'), mail = form.querySelector('input[type=email]');
-  form.addEventListener('submit', e => { e.preventDefault(); if (!mail.checkValidity() || form.classList.contains('done')) return;
+  form.addEventListener('submit', e => { if (form.classList.contains('done')) return e.preventDefault();
     ok.querySelector('b').textContent = mail.value.trim(); form.style.minHeight = Math.max(form.offsetHeight, 300) + 'px'; form.classList.add('done'); mail.blur();
     setTimeout(() => { ok.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => ok.classList.add('go'))) }, 380) }); })();
 

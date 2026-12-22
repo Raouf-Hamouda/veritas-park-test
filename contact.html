@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="light only">
 <title>Contact, VERITAS</title>
 <link rel="icon" href="img/favicon.svg">
-<link rel="stylesheet" href="veritas.css?v=120">
-<script>try{if(sessionStorage.getItem('v-bar')==='b')document.documentElement.classList.add('scrolled')}catch(e){}</script>
+<link rel="stylesheet" href="veritas.css?v=122">
+<script>try{var s=sessionStorage,r=document.documentElement,f=(s.getItem('v-from')||'').split(',').map(Number);s.removeItem('v-from');if(s.getItem('v-bar')==='b')r.classList.add('scrolled');if(f.length>1){var y=r.style;y.setProperty('--vx',f[0]+'px');y.setProperty('--vy',f[1]+'px');y.setProperty('--vr',Math.ceil(Math.hypot(Math.max(f[0],innerWidth-f[0]),Math.max(f[1],innerHeight-f[1])))+'px')}}catch(e){}</script>
 </head>
 <!-- VERITAS, the Contact page (the tenant form of the live site). Written by hand, 22 Nov 2026 (round 6). Words: veritas-park.eu/tenant-contact-form, question for question. -->
 <body class="v" data-hue="turquoise">
@@ -39,8 +39,9 @@
   <img src="img/place/b13_132.jpg" srcset="img/place/m/b13_132.jpg 1280w, img/place/b13_132.jpg 2000w" alt="A hall of building 13" fetchpriority="high">
   <div>
     <span class="t-brush reveal">Contact</span>
-    <h1 class="t-line reveal" style="--d:90ms">Big Ideas Need Space!<br><a class="pill" href="#form">Find yours</a> in VERITAS</h1>
+    <h1 class="t-line reveal" style="--d:90ms">Big Ideas Need Space!<br><span class="pill">Find yours</span> in VERITAS</h1>
     <p class="t-body reveal" style="--d:160ms">Welcome, we are more than happy to help you find the perfect space for your needs.</p>
+    <div class="sbtns reveal" style="--d:220ms"><a class="sbtn" href="#form"><span>Write to us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
@@ -50,7 +51,7 @@
      The three people and their e-mail addresses are the ones he gave on 26 Nov (the senders of the client's brief); no role is written where none is known.
      Telephone numbers go on a new line of the card when VERITAS gives them. -->
 <section class="cpeople pastel" data-ground="light">
-  <p class="t-label">Contact us</p>
+  <h2 class="t-title reveal">Contact us</h2>
   <div class="cp-cards three reveal"><article><i class="cp-pic" aria-hidden="true"></i><h3>Tekla Lobjanidze</h3><p>VERITAS Park<br><a href="mailto:events@veritas-park.eu">events@veritas-park.eu</a></p></article><article><i class="cp-pic" aria-hidden="true"></i><h3>Sylvia Ahrens</h3><p>VERITAS Park<br><a href="mailto:sa@veritas-park.eu">sa@veritas-park.eu</a></p></article><article><i class="cp-pic" aria-hidden="true"></i><h3>Shilpanjali Sunita Rao</h3><p>Head of research<br><a href="mailto:info@eurinvest.net">info@eurinvest.net</a></p></article></div>
   <div class="cp-txt reveal" style="--d:110ms">
     <p class="t-body">Get in touch for a personal tour, and let’s co-create the future of work, life, and everything in between.</p>
@@ -61,15 +62,15 @@
 </section>
 
 <!-- the form: its name, then the questions of the live site on the left and where to write on the right -->
-<section class="pg white" data-ground="light" id="form" style="border-top:0">
-  <p class="t-label">Tenant contact form</p>
-  <aside class="aside side" style="grid-column:1/5">
+<section class="pg white ask" data-ground="light" id="form">
+  <h2 class="t-title reveal">Tenant contact form</h2>
+  <aside class="aside side">
     <svg class="dial-p" data-progress viewBox="-40 -40 80 80" aria-hidden="true"></svg>
     <p class="t-body">If there are any questions, please reach out to</p>
-    <p class="t-serif m" style="margin-top:.3em"><a href="mailto:info@veritas-park.eu" style="text-decoration:none">info@veritas-park.eu</a></p>
+    <p class="cp-mail"><a href="mailto:info@veritas-park.eu">info@veritas-park.eu</a></p>
     <div class="sbtns"><a class="sbtn" href="contact-invest.html"><span>Invest in Impact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </aside>
-  <form class="form" action="mailto:info@veritas-park.eu" method="post" enctype="text/plain" style="grid-column:6/13">
+  <form class="form" action="mailto:info@veritas-park.eu" method="post" enctype="text/plain">
     <!-- the form opens the visitor's mail with the answers. To wire to the client's form service when the site goes live. -->
     <label class="q"><span>Please tell us a bit about yourself and your company. *</span><input type="text" name="Name" required></label>
     <label class="q"><span>E-Mail *</span><input type="email" name="E-Mail" required></label>
@@ -129,7 +130,8 @@
     <fieldset class="q"><legend>Let us know if you agree to send you our newsletter</legend><div class="opts">
       <label><input type="radio" name="Newsletter" value="I accept"><span>I accept</span></label>
       <label><input type="radio" name="Newsletter" value="I don't accept"><span>I don't accept</span></label></div></fieldset>
-    <div><button class="sbtn" type="submit"><span>Submit</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></button></div>
+    <div><button class="sbtn" type="submit"><span>Submit</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></button>
+      <p class="t-body sent" role="status" hidden>Your e-mail programme opens with your answers. If it does not, write to <a href="mailto:info@veritas-park.eu">info@veritas-park.eu</a></p></div>
   </form>
 </section>
 
@@ -144,9 +146,9 @@
   </div>
 </footer>
 
-<script src="veritas.js?v=74"></script>
+<script src="veritas.js?v=76"></script>
 <script src="symbol.js?v=43"></script>
 <script src="de.js?v=31"></script>
-<script src="i18n.js?v=57" defer></script>
+<script src="i18n.js?v=59" defer></script>
 </body>
 </html>

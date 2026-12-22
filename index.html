@@ -7,8 +7,8 @@
 <meta name="color-scheme" content="light only">
 <title>VERITAS, a place where ideas take action</title>
 <link rel="icon" href="img/favicon.svg">
-<link rel="stylesheet" href="veritas.css?v=120">
-<script>try{if(sessionStorage.getItem('v-bar')==='b')document.documentElement.classList.add('scrolled')}catch(e){}</script>
+<link rel="stylesheet" href="veritas.css?v=122">
+<script>try{var s=sessionStorage,r=document.documentElement,f=(s.getItem('v-from')||'').split(',').map(Number);s.removeItem('v-from');if(s.getItem('v-bar')==='b')r.classList.add('scrolled');if(f.length>1){var y=r.style;y.setProperty('--vx',f[0]+'px');y.setProperty('--vy',f[1]+'px');y.setProperty('--vr',Math.ceil(Math.hypot(Math.max(f[0],innerWidth-f[0]),Math.max(f[1],innerHeight-f[1])))+'px')}}catch(e){}</script>
 </head>
 <!-- VERITAS, the home page. Written by hand, 22 Nov 2026 (round 3). No build script makes this file.
      Words and pictures: the live site veritas-park.eu. Look: the brand book (see ../DA_MESURES.md).
@@ -72,7 +72,7 @@
   <div class="hero-shade"></div>
   <div class="g hero-in">
     <div class="c" style="--s:7;--sp:6">
-      <h1>A place where ideas<br><a class="pill" href="#spaces">take action</a></h1>
+      <h1>A place where ideas<br><span class="pill">take action</span></h1>
       <div class="sbtns">
         <a class="sbtn" href="#spaces"><span>See the spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a>
         <a class="sbtn" href="contact.html"><span>Get in touch</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a>
@@ -112,20 +112,22 @@
     <button class="round" data-turn="1" aria-label="Next"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M2.5 50H95"/><path d="M62.5 17.5L95 50L62.5 82.5"/></svg></button>
   </div>
   <div class="meet">
-    <span class="t-brush reveal">Meet VERITAS</span>
-    <h2 class="t-caps m reveal" style="--d:90ms">At VERITAS, we host, house, and hone creative thinkers</h2>
+    <h2 class="t-title reveal">Meet VERITAS</h2>
+    <p class="t-lead reveal" style="--d:90ms">At VERITAS, we host, house, and hone creative thinkers</p>
   </div>
 </section>
 
-<!-- ============ VISION: a page of the book (p7): the name at the top, the sentence standing at the foot, a narrow column of text, a picture as a column ============ -->
-<section class="pg white" data-ground="light" style="--rows:6">
-  <p class="t-label">Vision</p>
-  <h2 class="t-line reveal" style="grid-column:1/8">When you come to VERITAS you <a class="pill" href="about.html">challenge</a> your way of life.</h2>
-  <div class="t-body reveal" style="grid-column:8/11;--d:90ms">
-    <p>VERITAS is not just a location. It’s a way of living and working. Of thinking. Of acting. Here, we create spaces that invite people to challenge the way we live and work.</p>
-    <p>Our goal: a transition towards a sustainable urban future. These topics are at our core.</p>
+<!-- ============ VISION: the title, the sentence and the text one under the other, a picture on the right half ============ -->
+<section class="pg duo white" data-ground="light">
+  <h2 class="t-title reveal">Vision</h2>
+  <div class="tx">
+    <p class="t-lead line reveal" style="--d:60ms">When you come to VERITAS you <span class="pill">challenge</span> your way of life.</p>
+    <div class="t-body reveal" style="--d:120ms">
+      <p>VERITAS is not just a location. It’s a way of living and working. Of thinking. Of acting. Here, we create spaces that invite people to challenge the way we live and work.</p>
+      <p>Our goal: a transition towards a sustainable urban future. These topics are at our core.</p>
+    </div>
   </div>
-  <div class="col-pic reveal" style="grid-column:11/13;grid-row:1/3;margin:calc(var(--row)*-.28) calc(var(--m)*-1) calc(var(--row)*-.5) 0;--d:160ms"><img src="img/place/b7_213.jpg" srcset="img/place/m/b7_213.jpg 1280w, img/place/b7_213.jpg 2000w" alt="The clock tower seen through a window of building 7" loading="lazy"></div>
+  <figure class="pic2 photo reveal"><img src="img/place/epp_0945.jpg" srcset="img/place/m/epp_0945.jpg 1280w, img/place/epp_0945.jpg 2000w" sizes="(max-width:820px) 100vw, 50vw" width="2000" height="1333" alt="A visitor at a window of the factory, the clock tower outside" loading="lazy"></figure>
 </section>
 
 <!-- client remark 2 ("Instead of this maybe we will use this kind of concept"): the single photograph of the ivy house stood here. In its place the pairs of the brand book:
@@ -135,7 +137,7 @@
 
 <!-- ============ FIELDS OF INNOVATION: six squares; each carries the colour column of its hue (p21) and lights up in it ============ -->
 <section class="white" data-ground="light" style="padding-bottom:calc(var(--row)*.6)">
-  <div class="pg" style="--rows:3;border-top:0"><h2 class="t-caps m reveal" style="grid-column:1/-1;grid-row:2">Fields of Innovation</h2></div>
+  <div class="pg wide"><h2 class="t-title reveal">Fields of Innovation</h2></div>
   <div class="fields2">
     <article class="fld" data-hue="brown" tabindex="0"><i class="lit"></i><i class="col"></i>
       <svg class="ico draw" viewBox="0 0 100 100" aria-hidden="true"><path d="M32.5 97.5V2.5"/><path d="M12.5 22.5H97.5"/><path d="M32.5 2.5L67.1 22.5"/><path d="M17.5 27.5V40"/><path d="M82.5 25V52.5"/><path d="M72.5 57.5H92.5V75H72.5Z"/><path d="M15 97.5H50"/></svg>
@@ -158,23 +160,23 @@
   </div>
 </section>
 
-<!-- ============ ABOUT: a page of the book (p7): Ulrich in small letters standing at the foot, the text and the sign beside it, on the same line of foot ============ -->
-<section class="pg pastel" data-ground="light" style="--rows:6">
-  <p class="t-label">About</p>
-  <h2 class="t-serif reveal" style="grid-column:1/8">Let’s co-create a place that changes how we live and work, for the better.</h2>
-  <div class="reveal" style="grid-column:8/12;--d:90ms">
-    <p class="t-body">At VERITAS we host artists, scientists, engineers and entrepreneurs in the former Singer sewing machine factory of Wittenberge. They work side by side here, and what they try out becomes part of the place.</p>
-    <div class="sbtns"><a class="sbtn" href="about.html"><span>About VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+<!-- ============ ABOUT: the title on the left half, the sentence, the text and the sign on the right half ============ -->
+<section class="pg pastel" data-ground="light">
+  <h2 class="t-title reveal">About</h2>
+  <div class="tx">
+    <p class="t-lead reveal" style="--d:60ms">Let’s co-create a place that changes how we live and work, for the better.</p>
+    <p class="t-body reveal" style="--d:120ms">At VERITAS we host artists, scientists, engineers and entrepreneurs in the former Singer sewing machine factory of Wittenberge. They work side by side here, and what they try out becomes part of the place.</p>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="about.html"><span>About VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
 <!-- ============ INVEST: the section of the live home page that was missing in the first version ============ -->
-<section class="pg dark" data-ground="dark" style="--rows:6">
-  <p class="t-label" style="color:var(--on-dark-2)">Invest</p>
-  <h2 class="t-serif reveal" style="grid-column:1/8">VERITAS is a testbed for the future, inspired by the past.</h2>
-  <div class="reveal" style="grid-column:8/12;--d:90ms">
-    <p class="t-body">Inspired by the town’s legacy of innovation, the team behind VERITAS aims to make things that last. We invite communities worldwide to adopt, contribute and evolve further.</p>
-    <div class="sbtns"><a class="sbtn" href="invest.html"><span>Invest in VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+<section class="pg dark" data-ground="dark">
+  <h2 class="t-title reveal">Invest</h2>
+  <div class="tx">
+    <p class="t-lead reveal" style="--d:60ms">VERITAS is a testbed for the future, inspired by the past.</p>
+    <p class="t-body reveal" style="--d:120ms">Inspired by the town’s legacy of innovation, the team behind VERITAS aims to make things that last. We invite communities worldwide to adopt, contribute and evolve further.</p>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="invest.html"><span>Invest in VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
@@ -208,14 +210,29 @@
   </div>
 </section>
 
-<!-- ============ REGION: the last block of the live home page ============ -->
-<section class="pg pastel region" data-ground="light">
-  <p class="t-label">Region</p>
-  <h2 class="t-serif reveal" style="grid-column:1/7">One hour from Berlin, one hour from Hamburg.</h2>
-  <figure class="vmap reveal" aria-label="Map: VERITAS in Wittenberge, between Berlin and Hamburg"><div class="vmap-c"></div><div class="vmap-ctl"><button type="button" class="round" data-map="in" aria-label="Zoom in"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 15V85M15 50H85"/></svg></button><button type="button" class="round" data-map="out" aria-label="Zoom out"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M15 50H85"/></svg></button><button type="button" class="round" data-map="site" aria-label="VERITAS"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="22"/><path d="M50 8V28M50 72V92M8 50H28M72 50H92"/></svg></button><button type="button" class="round" data-map="region" aria-label="Berlin and Hamburg"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 38V12H38M62 12H88V38M88 62V88H62M38 88H12V62"/></svg></button></div><button type="button" class="round vmap-x" data-map="leave" aria-label="Close"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M12.5 12.5L87.5 87.5"/><path d="M87.5 12.5L12.5 87.5"/></svg></button></figure>
-  <div class="reveal vmap-txt" style="grid-column:1/6;--d:90ms">
-    <p class="t-body">VERITAS stands in Wittenberge, on the Elbe, halfway between the two cities. Around the factory lie 16 hectares of green, right by the river. You arrive by train, and life is quieter here.</p>
-    <div class="sbtns"><a class="sbtn" href="contact.html"><span>Contact us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bad+Wilsnacker+Str.+48,+19322+Wittenberge" target="_blank" rel="noopener"><span>Directions</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+<!-- ============ REGION: the last block of the live home page. 22 Dec 2026, his capture ("get this one done better"): the map fills the block and shows what the sentence says.
+     The railway from Hamburg and from Berlin meets at the site; the trains take one hour, and so does the clock (map.js). The towns are written here, in the type of the brand. ============ -->
+<section class="region pastel" data-ground="light">
+  <figure class="vmap" aria-label="Map: VERITAS in Wittenberge, between Berlin and Hamburg">
+    <div class="vmap-c"></div>
+    <svg class="vm-line" aria-hidden="true"><path class="b"/><path class="b"/><path class="r"/><path class="r"/><rect class="t" x="-11" y="-3.5" width="22" height="7"/><rect class="t" x="-11" y="-3.5" width="22" height="7"/></svg>
+    <ul class="vm-names">
+      <li class="big up" data-at="10.0067,53.5528"><span>Hamburg</span></li>
+      <li class="big dn" data-at="13.3690,52.5253"><span>Berlin</span></li>
+      <li data-at="10.6866,53.8655"><span>Lübeck</span></li><li data-at="12.1313,54.0783"><span>Rostock</span></li><li data-at="11.4148,53.6288"><span>Schwerin</span></li><li class="lf" data-at="10.4141,53.2464"><span>Lüneburg</span></li><li data-at="9.7320,52.3759"><span>Hanover</span></li><li data-at="11.8581,52.6069"><span>Stendal</span></li><li data-at="11.6276,52.1205"><span>Magdeburg</span></li><li class="lf" data-at="14.5528,53.4285"><span>Stettin</span></li>
+      <li class="hr rt" data-at="10.92,53.42"><span>1 h</span></li><li class="hr rt" data-at="12.62,52.86"><span>1 h</span></li>
+      <li class="big wi" data-at="11.76847,52.99112"><span>Wittenberge</span></li>
+    </ul>
+    <button type="button" class="vmap-pin" data-map="site" aria-label="VERITAS"><b><i class="mk"></i><svg viewBox="0 0 296 296" aria-hidden="true"><line class="hd" x1="148" y1="148" x2="148" y2="104"/><line class="hd" x1="148" y1="148" x2="148" y2="72"/></svg></b></button>
+    <div class="vmap-ctl"><button type="button" class="round" data-map="in" aria-label="Zoom in"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 15V85M15 50H85"/></svg></button><button type="button" class="round" data-map="out" aria-label="Zoom out"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M15 50H85"/></svg></button><button type="button" class="round" data-map="site" aria-label="VERITAS"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="22"/><path d="M50 8V28M50 72V92M8 50H28M72 50H92"/></svg></button><button type="button" class="round" data-map="region" aria-label="Berlin and Hamburg"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 38V12H38M62 12H88V38M88 62V88H62M38 88H12V62"/></svg></button></div>
+    <button type="button" class="round vmap-x" data-map="leave" aria-label="Close"><svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><path d="M12.5 12.5L87.5 87.5"/><path d="M87.5 12.5L12.5 87.5"/></svg></button>
+    <figcaption class="vm-src">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a>, <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a></figcaption>
+  </figure>
+  <div class="rg-txt">
+    <h2 class="t-title reveal">Region</h2>
+    <p class="t-lead reveal" style="--d:60ms">One hour from Berlin, one hour from Hamburg.</p>
+    <p class="t-body reveal" style="--d:120ms">VERITAS stands in Wittenberge, on the Elbe, halfway between the two cities. Around the factory lie 16 hectares of green, right by the river. You arrive by train, and life is quieter here.</p>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="contact.html"><span>Contact us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bad+Wilsnacker+Str.+48,+19322+Wittenberge" target="_blank" rel="noopener"><span>Directions</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
@@ -231,12 +248,12 @@
   </div>
 </footer>
 
-<script src="veritas.js?v=74"></script>
+<script src="veritas.js?v=76"></script>
 <script src="symbol.js?v=43"></script>
 <script src="de.js?v=31"></script>
-<script src="i18n.js?v=57" defer></script>
-<script src="hero.js?v=38h" defer></script>
+<script src="i18n.js?v=59" defer></script>
+<script src="hero.js?v=39" defer></script>
 <script src="wheel.js?v=37" defer></script>
-<script src="map.js?v=1" defer></script>
+<script src="map.js?v=3" defer></script>
 </body>
 </html>
