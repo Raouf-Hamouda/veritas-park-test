@@ -129,7 +129,7 @@
     const stand = () => { const r = frame.getBoundingClientRect(), q = img.getBoundingClientRect(), s = Math.max(q.width / tw, q.height / th), x = q.left + q.width / 2 - tw * s / 2, y = q.top + q.height / 2 - th * s / 2, c = v => Math.max(0, v / s).toFixed(2) + 'px';
       return { transform: `translate(${x}px,${y}px) scale(${s})`, clipPath: `inset(${c(r.top - y)} ${c(x + tw * s - r.right)} ${c(y + th * s - r.bottom)} ${c(r.left - x)})` } };
     const from = stand(), to = { transform: `translate(${tx}px,${ty}px) scale(1)`, clipPath: 'inset(0px 0px 0px 0px)' };
-    const box = D.createElement('figure'); box.className = 'lb'; box.innerHTML = `<img alt=""><figcaption><b></b><span></span></figcaption><button class="round" aria-label="Close"><svg class="ico" viewBox="0 0 100 100"><path d="M12.5 12.5L87.5 87.5"/><path d="M87.5 12.5L12.5 87.5"/></svg></button>`;
+    const box = D.createElement('figure'); box.className = 'lb'; box.innerHTML = `<figcaption><b></b><span></span></figcaption><button class="round" aria-label="Close"><svg class="ico" viewBox="0 0 100 100"><path d="M12.5 12.5L87.5 87.5"/><path d="M87.5 12.5L12.5 87.5"/></svg></button>`; box.prepend(Object.assign(new Image(), { alt: "" }));
     const big = box.firstChild; big.src = (innerWidth * (devicePixelRatio || 1) > 1300 && img.getAttribute('src')) || img.currentSrc || img.src;   // on a large screen the full-screen picture is the large file
     big.style.width = tw + 'px'; big.style.height = th + 'px'; big.style.transition = 'none'; Object.assign(big.style, from);
     box.querySelector('b').textContent = title; box.querySelector('span').textContent = line; body.append(box); body.classList.add('lb-open'); img.style.visibility = 'hidden';
@@ -162,10 +162,14 @@
   // a word written with a hyphen (co-create) is never cut at its hyphen
   // a word with a hyphen and a number with its unit stay on one line (addresses are left alone, so that they can be copied)
   const joined = () => { const w = D.createTreeWalker($('main'), NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const s = n.nodeValue; if (/@|\w\.(de|eu|com|net|photography)\b/.test(s) || !/\S-\S|\s-\S|\d (%|€|m²|ha|sqm|h)|(Mio\.|[Mm]illion(en)?) €/.test(s) || !n.parentElement.closest('h1,h2,h3,p,blockquote,button,li,label,legend,.nl-c')) continue;
-    const v = s.replace(/([^\s\u2060])-(?=[^\s\u2060])/g, '$1-\u2060').replace(/(\s)-(?=[^\s\u2060])/g, '$1-\u2060').replace(/(\d) (?=(%|€|m²|ha\b|sqm\b|h\b))/g, '$1\u00a0').replace(/(Mio\.|[Mm]illion(?:en)?) (?=€)/g, '$1\u00a0'); if (v !== s) n.nodeValue = v } };
+    const v = s.replace(/([^\s\u2060])-(?=[^\s\u2060])/g, '$1-\u2060').replace(/(\s)-(?=[^\s\u2060])/g, '$1-\u2060').replace(/(\d) (?=(%|€|m²|ha\b|sqm\b|h\b))/g, '$1\u00a0').replace(/(Mio\.|[Mm]illion(?:en)?) (?=€)/g, '$1\u00a0'); if (v !== s) n.nodeValue = v }
+    // the last word of a paragraph never stands alone on its line
+    $$('main p, main li, main figcaption, main blockquote').forEach(e => { let t = e.lastChild; while (t && (t.nodeType !== 3 || !t.nodeValue.trim())) t = t.nodeType === 1 && t.lastChild ? t.lastChild : t.previousSibling;
+      if (!t || e.textContent.trim().split(/\s+/).length < 6) return; const v = t.nodeValue.replace(/(\S+) (\S+)(\s*)$/, (m, a, b, z) => a.length + b.length < 22 ? a + '\u00a0' + b + z : m); if (v !== t.nodeValue) t.nodeValue = v }) };
   // a title keeps the one size of the site; only a word longer than its column (German has a few on a phone) makes it as much smaller as it needs
-  const fit = () => { joined(); $$('.t-title,.top2 h1').forEach(e => { if (e.classList.contains('cut')) return; e.style.fontSize = ''; const w = e.clientWidth; if (w && e.scrollWidth > w + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * 10) / 10 + 'px' }) };
-  fit(); snap(); addEventListener('veritas-lang', () => { fit(); snap(); scroll() });
+  const fit1 = e => { if (e.classList.contains('cut')) return; e.style.fontSize = ''; const w = e.clientWidth; if (w && e.scrollWidth > w + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * 10) / 10 + 'px' };
+  const fit = () => { joined(); $$('.t-title,.top2 h1,.top2 .t-brush').forEach(fit1) };
+  fit(); snap(); addEventListener('veritas-lang', () => { fit(); snap(); scroll() }); (D.fonts ? D.fonts.ready : Promise.resolve()).then(fit); let fw = innerWidth; addEventListener('resize', () => { if (innerWidth !== fw) { fw = innerWidth; fit() } });
 
   // going to another page: this one fades out, the next one fades in
   D.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return; const href = a.getAttribute('href');
