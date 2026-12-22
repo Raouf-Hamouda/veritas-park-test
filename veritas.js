@@ -12,7 +12,15 @@
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false });
   const now = () => { const p = {}; for (const x of fmt.formatToParts(new Date())) p[x.type] = +x.value; return [(p.hour % 12 + p.minute / 60) * 30, p.minute * 6 + p.second / 10, p.second * 6] };
   const clock = () => { const a = now(); $$('.clock').forEach(svg => $$('.hand', svg).forEach((h, i) => h.setAttribute('transform', `rotate(${a[i]} ${h.getAttribute('x1')} ${h.getAttribute('y1')})`))) };
-  clock(); setInterval(clock, 1000); window.veritasTime = now;
+  clock(); setInterval(() => winding || clock(), 1000); window.veritasTime = now;
+  // the clock of the menu bar goes with the page: a screen of scroll is an hour, down is forward, up is backward. When the page rests, each hand goes back to the right time by its short way.
+  // One spring without rebound per hand; at rest nothing runs.
+  let winding = false; if (!calm) { const hands = $$('.head .clock .hand').map((h, i) => ({ h, i, k: i ? 1 : 1 / 12, x: 0, v: 0, c: `${h.getAttribute('x1')} ${h.getAttribute('y1')}` })); let y0 = scrollY, moved = 0, last = 0;
+    const turn = t => { const dt = Math.min(.034, (t - last) / 1000 || .016), dy = scrollY - y0, a = now(); last = t; y0 = scrollY; if (dy) moved = t; const rest = t - moved > 90; let far = 0;
+      for (const o of hands) { if (!rest) { const d = dy / innerHeight * 360 * o.k; o.x += d; o.v = o.v * .7 + d / dt * .3 } else { o.x = ((o.x + 180) % 360 + 360) % 360 - 180; o.v = Math.max(-900, Math.min(900, o.v)); o.v += (-42 * o.x - 13 * o.v) * dt; o.x += o.v * dt }
+        far = Math.max(far, Math.abs(o.x), Math.abs(o.v) * .1); o.h.setAttribute('transform', `rotate(${(a[o.i] + o.x).toFixed(2)} ${o.c})`) }
+      if (rest && far < .3) { winding = false; hands.forEach(o => o.x = o.v = 0); clock() } else requestAnimationFrame(turn) };
+    addEventListener('scroll', () => { if (winding || !hands.length || Math.abs(scrollY - y0) < 1) return; winding = true; last = moved = performance.now(); requestAnimationFrame(turn) }, { passive: true }) }
 
   // the menu
   const btn = $('.menu-btn'), nav = $('.nav');
@@ -58,14 +66,16 @@
     e.replaceChildren(...lines.map((l, i) => { const a = D.createElement('span'), b = a.appendChild(D.createElement('span')); a.className = 'tl'; b.style.setProperty('--i', i); l.forEach((w, k) => { if (k) b.append(' '); b.append(w[2] ? w[2].cloneNode(true) : w[0]) }); return a }));
     whole.set(e, { nodes, t: setTimeout(() => mend(e), 1500 + lines.length * 90 + (parseFloat(getComputedStyle(e).getPropertyValue('--d')) || 0)) }); e.classList.add('cut'); return true };
   addEventListener('veritas-before-lang', () => [...whole.keys()].forEach(mend)); let cw = innerWidth; addEventListener('resize', () => { if (innerWidth !== cw) { cw = innerWidth; [...whole.keys()].forEach(mend) } });
+  let run = 0, ry = scrollY, rt = performance.now(); addEventListener('scroll', () => { const t = performance.now(), dt = t - rt; if (dt < 12) return; run = Math.abs(scrollY - ry) / dt; ry = scrollY; rt = t }, { passive: true });   // how fast the page goes, in pixels per millisecond
+  const pace = (e, r) => { if (r.bottom < 0) e.classList.add('still'); else if (run > 2.2 && performance.now() - rt < 140) e.classList.add('quick') };
   const LINES = '.t-title,.t-lead,.t-line';
-  const show = e => { if (!calm && e.matches(LINES) && !e.classList.contains('in') && cut(e)) { requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('in'))) } else e.classList.add('in') };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); show(e.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  const show = (e, r) => { if (r) pace(e, r); if (!calm && !e.classList.contains('still') && e.matches(LINES) && !e.classList.contains('in') && cut(e)) { requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('in'))) } else e.classList.add('in') };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); show(e.target, e.boundingClientRect) } }), { rootMargin: '200000px 0px -8% 0px', threshold: .08 });   // (what the page has jumped over counts as seen)
   $$('.reveal,.draw').forEach(e => io.observe(e));
   // photographs fade in with a slight lift once they are there; those of one row follow each other from the left. Thin lines draw themselves.
-  if (!calm) { const bare = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const f = e.target, im = $('img', f); bare.unobserve(f);
-      const go = () => { f.style.setProperty('--d', Math.round(f.getBoundingClientRect().left / innerWidth * 260) + 'ms'); f.classList.add('in'); setTimeout(() => { f.classList.remove('soft', 'in'); f.style.removeProperty('--d') }, 2300) };
-      im && !(im.complete && im.naturalWidth) ? Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(go) : go() }), { threshold: .1 });
+  if (!calm) { const bare = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const f = e.target, im = $('img', f); bare.unobserve(f); pace(f, e.boundingClientRect);
+      const go = () => { f.style.setProperty('--d', Math.round(f.getBoundingClientRect().left / innerWidth * 260) + 'ms'); f.classList.add('in'); setTimeout(() => { f.classList.remove('soft', 'in', 'quick', 'still'); f.style.removeProperty('--d') }, 2300) };
+      im && !(im.complete && im.naturalWidth) ? Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(go) : go() }), { rootMargin: '200000px 0px 0px 0px', threshold: .1 });
     $$('.mosaic button,.years figure,.pg>.ph,.pg>.photo,.qsec figure').forEach(f => { f.classList.remove('reveal'); f.classList.add('soft'); bare.observe(f) });
     $$('.pg').forEach(p => { p.classList.add('lined'); io.observe(p) }) }
   // "openings": photographs that follow each other by themselves (the pairs of the home page, the opening of About). The next opens as a circle over the one before, as on the opening of the home page.
@@ -113,11 +123,12 @@
 
   // a picture opens to the full screen from where it stands, and goes back to its place (the wheel and the gallery use it)
   window.veritasOpen = (img, title = '', line = '') => {
-    const frame = img.closest('.card') || img.parentElement, r = frame.getBoundingClientRect(), nw = img.naturalWidth || r.width, nh = img.naturalHeight || r.height, m = innerWidth < 820 ? 14 : 56;
+    const frame = img.closest('.card') || img.parentElement, nw = img.naturalWidth || 3, nh = img.naturalHeight || 2, m = innerWidth < 820 ? 14 : 56;
     const k = Math.min((innerWidth - 2 * m) / nw, (innerHeight - 2 * m) / nh), tw = nw * k, th = nh * k, tx = (innerWidth - tw) / 2, ty = (innerHeight - th) / 2;
-    // where the picture stands now, said in the terms of the big picture: a scale, a place, and the part of it that shows
-    const s0 = Math.max(r.width / tw, r.height / th), ox = r.left + r.width / 2 - tw * s0 / 2, oy = r.top + r.height / 2 - th * s0 / 2, ix = (tw * s0 - r.width) / 2 / s0, iy = (th * s0 - r.height) / 2 / s0;
-    const from = { transform: `translate(${ox}px,${oy}px) scale(${s0})`, clipPath: `inset(${iy}px ${ix}px)` }, to = { transform: `translate(${tx}px,${ty}px) scale(1)`, clipPath: 'inset(0px 0px)' };
+    // where the picture stands now, said in the terms of the big picture: a scale, a place, and the part of it that its frame lets through (the picture moves in its frame with the scroll)
+    const stand = () => { const r = frame.getBoundingClientRect(), q = img.getBoundingClientRect(), s = Math.max(q.width / tw, q.height / th), x = q.left + q.width / 2 - tw * s / 2, y = q.top + q.height / 2 - th * s / 2, c = v => Math.max(0, v / s).toFixed(2) + 'px';
+      return { transform: `translate(${x}px,${y}px) scale(${s})`, clipPath: `inset(${c(r.top - y)} ${c(x + tw * s - r.right)} ${c(y + th * s - r.bottom)} ${c(r.left - x)})` } };
+    const from = stand(), to = { transform: `translate(${tx}px,${ty}px) scale(1)`, clipPath: 'inset(0px 0px 0px 0px)' };
     const box = D.createElement('figure'); box.className = 'lb'; box.innerHTML = `<img alt=""><figcaption><b></b><span></span></figcaption><button class="round" aria-label="Close"><svg class="ico" viewBox="0 0 100 100"><path d="M12.5 12.5L87.5 87.5"/><path d="M87.5 12.5L12.5 87.5"/></svg></button>`;
     const big = box.firstChild; big.src = (innerWidth * (devicePixelRatio || 1) > 1300 && img.getAttribute('src')) || img.currentSrc || img.src;   // on a large screen the full-screen picture is the large file
     big.style.width = tw + 'px'; big.style.height = th + 'px'; big.style.transition = 'none'; Object.assign(big.style, from);
@@ -125,11 +136,9 @@
     const spring = 'transform .7s cubic-bezier(.19,1,.22,1),clip-path .7s cubic-bezier(.19,1,.22,1)';
     requestAnimationFrame(() => requestAnimationFrame(() => { big.style.transition = calm ? 'none' : spring; Object.assign(big.style, to); box.classList.add('on') }));
     // closing: the picture goes back to where its place is NOW (the page or the wheel may have moved), quicker than it came, and its place shows again the moment it lands
-    const back = () => { const q = frame.getBoundingClientRect(), z = Math.max(q.width / tw, q.height / th);
-      return { transform: `translate(${q.left + q.width / 2 - tw * z / 2}px,${q.top + q.height / 2 - th * z / 2}px) scale(${z})`, clipPath: `inset(${(th * z - q.height) / 2 / z}px ${(tw * z - q.width) / 2 / z}px)` } };
     let shut = false; const close = () => { if (shut) return; shut = true; removeEventListener('keydown', key); removeEventListener('scroll', moved); box.classList.remove('on'); body.classList.remove('lb-open');
       const end = () => { img.style.visibility = ''; box.remove() }; if (calm) return end();
-      big.style.transition = 'transform .48s cubic-bezier(.3,.7,.2,1),clip-path .48s cubic-bezier(.3,.7,.2,1)'; Object.assign(big.style, back());
+      big.style.transition = 'transform .48s cubic-bezier(.3,.7,.2,1),clip-path .48s cubic-bezier(.3,.7,.2,1)'; Object.assign(big.style, stand());
       let done = false; const fin = () => { if (done) return; done = true; end() }; big.addEventListener('transitionend', fin, { once: true }); setTimeout(fin, 560) };
     const y0 = scrollY, moved = () => { if (Math.abs(scrollY - y0) > 60) close() };   // a real scroll closes it, not the last drift of a trackpad
     const key = e => { if (e.key === 'Escape') close() }; addEventListener('keydown', key); box.addEventListener('click', close); addEventListener('scroll', moved, { passive: true });

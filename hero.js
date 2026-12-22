@@ -29,7 +29,7 @@
 
   // ---- the circle
   const OUT = 'cubic-bezier(.23,1,.32,1)', INOUT = 'cubic-bezier(.77,0,.175,1)';
-  const dial = () => { const h = hero.getBoundingClientRect(), r = (svg || place).getBoundingClientRect(); return [r.left + r.width / 2 - h.left, r.top + r.height / 2 - h.top] };
+  const pics = hero.querySelector('.hero-pics'), dial = () => { const h = pics.getBoundingClientRect(), r = (svg || place).getBoundingClientRect(); return [r.left + r.width / 2 - h.left, r.top + r.height / 2 - h.top] };
   const reach = (x, y) => Math.hypot(Math.max(x, hero.clientWidth - x), Math.max(y, hero.clientHeight - y)) + 2;   // as far as the farthest corner
   const ring = (r, x, y) => `circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
   // the photograph settles as it is uncovered, then goes on drifting so slowly that it only just moves
@@ -53,7 +53,7 @@
   hero.addEventListener('pointerdown', e => { if (e.button || pull || e.target.closest('a,button,.dial')) return; pull = { id: e.pointerId, x: e.clientX, y: e.clientY, dir: 0, r: 0, trail: [[e.timeStamp, 0]] } });
   const drag = e => { if (!pull || e.pointerId !== pull.id) return; const dx = e.clientX - pull.x, dy = e.clientY - pull.y;
     if (!pull.dir) { if (Math.hypot(dx, dy) < 9) return; if (Math.abs(dx) < Math.abs(dy) * 1.15) { pull = null; return }   // up or down: the page scrolls, the picture holds still
-      const dir = dx < 0 ? 1 : -1, i = ((cur + dir) % n + n) % n, im = pic(i), h = hero.getBoundingClientRect(); loaded(im);
+      const dir = dx < 0 ? 1 : -1, i = ((cur + dir) % n + n) % n, im = pic(i), h = pics.getBoundingClientRect(); loaded(im);
       pull.dir = dir; pull.i = i; pull.cx = e.clientX - h.left; pull.cy = e.clientY - h.top; pull.x = e.clientX; pull.ok = im.complete && im.naturalWidth > 0; clearTimeout(timer); ask++;
       try { hero.setPointerCapture(e.pointerId) } catch (x) {} hero.classList.add('pulled');
       if (pull.ok && !calm) { figs[i].getAnimations().forEach(a => a.cancel()); figs[i].style.clipPath = ring(0, pull.cx, pull.cy); raise(i); settle(i, pull.cx, pull.cy, 1.12) } return }

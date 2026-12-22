@@ -20,11 +20,21 @@
   let C = home(), map = null, data = null, still = true;   // still: the visitor has not moved the map
   const P = l => { if (map) { const p = map.project(l); return [p.x, p.y] } return [(mx(l[0]) - C.ox) * C.ws + C.W / 2, (my(l[1]) - C.oy) * C.ws + C.H / 2] };
 
+  // ---- the names of the towns: the two cities and Wittenberge first. A name stays inside the map; a small one that would run into another or over the edge changes its side, or waits.
+  const cls = (n, k) => n.classList.contains(k), rank = n => cls(n, 'big') || cls(n, 'wi') ? 0 : cls(n, 'hr') ? 1 : 2, order = [...names].sort((a, b) => rank(a) - rank(b)), size = new Map(), meet = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  addEventListener('veritas-lang', () => size.clear()); D.fonts && D.fonts.ready.then(() => { size.clear(); lay() });
+  const label = (v, near) => { const W = C.W, R = phone || innerWidth < 821 ? 33 : 41, taken = [[v[0] - R, v[1] - R, v[0] + R, v[1] + R]];
+    for (const n of order) { const s = n.firstElementChild, p = P(n.dataset.at.split(',').map(Number)); if (!size.has(n)) size.set(n, [s.offsetWidth, s.offsetHeight]); const [w, h] = size.get(n);
+      n.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; const mid = cls(n, 'up') ? -16 - h : cls(n, 'dn') ? 18 : cls(n, 'wi') ? R + 9 : null, at = (x, y) => [p[0] + x, p[1] + y, p[0] + x + w, p[1] + y + h];
+      if (mid !== null) { const dx = Math.max(12 - (p[0] - w / 2), 0) + Math.min(W - 12 - (p[0] + w / 2), 0); s.style.marginLeft = dx.toFixed(1) + 'px'; taken.push(at(-w / 2 + dx, mid)); n.style.opacity = near; continue }
+      if (cls(n, 'hr')) { taken.push(at(-6, -h)); n.style.opacity = near; continue }
+      const spots = [[false, at(10, -h / 2)], [true, at(-10 - w, -h / 2)]].filter(q => q[1][0] > 8 && q[1][2] < W - 8 && !taken.some(k => meet(k, q[1]))), q = spots.find(q => q[0] === n.dataset.lf) || spots[0];
+      if (q) { n.classList.toggle('lf', q[0]); taken.push(q[1]) } n.style.opacity = q ? near : 0 } };
   // ---- the line, the towns, the clock: laid again at each move of the map
   let way = [];
   const lay = () => { const near = map ? Math.min(1, Math.max(0, (10 - map.getZoom()) / 1.2)) : 1;   // close to the town the drawing steps back for the streets
-    svg.style.opacity = near; for (const n of names) { const p = P(n.dataset.at.split(',').map(Number)); n.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`; n.style.opacity = near }
-    const v = P(V); pin.style.transform = `translate(${v[0].toFixed(1)}px,${v[1].toFixed(1)}px)`;
+    svg.style.opacity = near; const v = P(V); if (near) label(v, near); else names.forEach(n => n.style.opacity = 0);
+    pin.style.transform = `translate(${v[0].toFixed(1)}px,${v[1].toFixed(1)}px)`;
     if (!data || !near) return;
     way = [data.ham, data.ber].map(l => { const p = l.map(P); p[p.length - 1] = v; const d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, d, L: d[d.length - 1] } });
     way.forEach((w, k) => { const s = 'M' + w.p.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'); base[k].setAttribute('d', s); run[k].setAttribute('d', s) }); show() };

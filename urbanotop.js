@@ -294,7 +294,7 @@
       const z1 = clamp(view.zoom * Math.exp(-e.deltaY * (pinchy ? .012 : .0024)), ZMIN, 14), u1 = 2 * base / (z1 * W), k = u0 - u1;   // the point under the pointer stays under it
       view.x = clamp(view.x + px * k * Math.cos(a) + py * k / s * Math.sin(a), -R, R); view.z = clamp(view.z - px * k * Math.sin(a) + py * k / s * Math.cos(a), -R, R); view.zoom = z1; fly = null; dirty = true; touched = performance.now() }, { passive: false });
     // reaching this part of the page, the model takes the whole screen: the page settles on it
-    let settle = 0; addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { const r = stage.getBoundingClientRect(); if (!drag && Math.abs(r.top) > 2 && Math.abs(r.top) < innerHeight * .3) scrollTo({ top: scrollY + r.top, behavior: 'smooth' }) }, 170) }, { passive: true });
+    let settle = 0; addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { const r = stage.getBoundingClientRect(); if (!drag && Math.abs(r.top) > 2 && Math.abs(r.top) < innerHeight * .09) scrollTo({ top: scrollY + r.top, behavior: 'smooth' }) }, 170) }, { passive: true });
     canvas.addEventListener('dblclick', e => { const h = under(e); if (h) flyTo({ x: h.point.x, z: h.point.z, zoom: clamp(view.zoom * 2, 1, 14) }, 700) });
     addEventListener('keydown', e => { if (e.key === 'Escape' && chosen) choose(chosen.b ? { zone: chosen.zone } : null); else if (e.key === 'Escape') setFree(false) });
 

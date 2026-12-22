@@ -1620,3 +1620,34 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
 /* the last block of About on a window that is not much wider than tall: the picture reaches under the words, so the dark goes further */
 @media(min-width:821px) and (max-aspect-ratio:8/5){.call2.pane::before{background:linear-gradient(90deg,rgba(5,5,5,.95) 0,rgba(5,5,5,.86) 44%,rgba(5,5,5,.5) 58%,transparent 76%)}}
 @media(min-width:821px) and (max-width:1180px){.footer .col{font-size:12.5px;white-space:nowrap}}
+
+
+/* ================= ROUND 23, the scroll ================= */
+/* Depth: every photograph stands a little behind its frame, like the place behind a window, and moves slower than the page. The opening stays back while the page comes over it, the foot is uncovered by the
+   last block, the wheel of the home page rolls into its place, the tower of the poster comes up with the scroll. Nothing is held, nothing is hijacked: the page scrolls as the visitor's machine scrolls.
+   All of it is tied to the scroll by the browser itself (scroll-driven animations): it needs no script and keeps moving smoothly while the 3D is being built. A browser that does not know them shows the page still. */
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .hero,.top2,.call2,.meets,.footer,.wheel-sec,.comeback,.wall,.mosaic button,.pg.duo>.photo,.qsec figure,.offers .col-pic,.years figure{view-timeline:--f block}
+  /* the window */
+  .mosaic button img,.pg.duo>.photo img,.offers .col-pic img,.years figure img,.qsec figure img,.pair img,.call2:not(.pane)>img{height:113%;animation:window linear both;animation-timeline:--f}
+  .qsec figure img,.pair img,.offers .col-pic img,.call2:not(.pane)>img{inset:0 0 auto}
+  @keyframes window{from{translate:0 -11.5%}to{translate:0 0}}
+  .pair figure:nth-child(2) img{animation-direction:reverse}   /* the two halves of a pair pass each other, like two wheels of a clock */
+  /* the opening stays back */
+  .hero-pics,.top2>img,.top2>.pics{animation:behind linear both;animation-timeline:--f;animation-range:exit 0% exit 100%}
+  @keyframes behind{to{translate:0 30%}}
+  /* the wheel rolls into its place and rolls on when the page leaves it */
+  .wheel .ring{animation:rollin cubic-bezier(.2,.6,.35,1) both,rollout cubic-bezier(.65,0,.8,.4) forwards;animation-timeline:--f,--f;animation-range:entry 0% entry 100%,exit 0% exit 100%}
+  @keyframes rollin{from{rotate:18deg}to{rotate:0deg}}
+  @keyframes rollout{to{rotate:-14deg}}
+  /* the poster of About: the tower comes up behind the long building as the page goes */
+  .comeback.low .uhr,.comeback.up .uhr{transform:none;transition:none;animation:rising cubic-bezier(.3,.5,.3,1) both;animation-timeline:--f;animation-range:entry 35% cover 52%}
+  @keyframes rising{from{transform:translateY(80%)}to{transform:none}}
+  /* the foot is uncovered */
+  .footer{overflow:clip}.footer>.g{animation:uncover linear both;animation-timeline:--f;animation-range:entry 0% entry 100%}
+  @keyframes uncover{from{translate:0 -46svh}to{translate:0 0}}
+}}
+/* a visitor who runs through the page does not wait for it: what comes in at speed comes in shorter, what has already gone past is simply there */
+.quick{--d:0ms!important}.reveal.quick,.soft.in.quick{transition-duration:.4s}.quick .tl>span{transition-duration:.5s;transition-delay:calc(var(--i,0)*30ms)}
+.still,.still *,.still::before{transition:none!important}
+.vm-src{text-shadow:0 0 3px var(--h-pastel),0 0 3px var(--h-pastel),0 0 6px var(--h-pastel),0 0 6px var(--h-pastel)}
