@@ -1,4 +1,4 @@
-/* VERITAS, the wheel of pictures (ticket R02). The book draws its website as pictures fanned on an arc (p37); here the arc is a whole dial:
+/* VERITAS, the wheel of pictures (ticket R02). The book draws its website as pictures fanned on an arc (p36); here the arc is a whole dial:
    twelve pictures stand on a circle like the hours, and only the top of the circle shows.
    You turn it by hand, and it has weight: let go and it keeps turning, slows down, and settles on an hour, never between two.
    The picture at 12 o'clock is the chosen one. Click another and the wheel brings it to 12. Click the chosen one and it opens to the full screen.
@@ -6,33 +6,46 @@
 (() => {
   const wheel = document.querySelector('.wheel'); if (!wheel) return;
   const sec = wheel.closest('section'), ring = wheel.querySelector('.ring'), cards = [...wheel.querySelectorAll('.card')], N = cards.length, STEP = 360 / N;
-  const imgs = cards.map(c => c.querySelector('img')), who = sec.querySelector('.who'), whoName = who.querySelector('b'), whoLine = who.querySelector('span:last-child'), cnt = who.querySelector('.cnt');
+  const imgs = cards.map(c => c.querySelector('img')), who = sec.querySelector('.who'), whoName = who.querySelector('b'), whoLine = who.querySelector('span'), names = cards.map(c => c.querySelector('em'));
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, norm = a => ((a + 180) % 360 + 360) % 360 - 180;
-  // the long ticks of the logo stand between the pictures
-  const marks = cards.map(() => { const m = document.createElement('i'); m.className = 'mark'; ring.append(m); return m });
+  cards.forEach(c => { c.tabIndex = -1 });   // the keyboard has one stop: the wheel itself, turned with the arrow keys
 
   // a picture is asked for only when the wheel comes near the screen and the picture is one of those that show
   let near = false; const fill = i => { const im = imgs[i]; if (!im.dataset.src) return; if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src };
-  let R = 800, cw = 360, ch = 470, rot = calm ? 0 : 42, vel = 0, target = 0, mode = 'spring', active = -1, running = false, visible = false, last = 0;
+  let R = 640, cw = 290, ch = 377, cy = 830, LIM = 100, rot = calm ? 0 : 42, vel = 0, target = 0, mode = 'spring', active = -1, running = false, visible = false, last = 0;
+  const RAD = Math.PI / 180, RATIO = 1.3, SPAN = 2 * Math.sin(Math.PI / N) * .88;   // a picture is 1.3 times as high as wide; twelve of them stand round the circle with a little air
+  const size = a => 1 - .13 * Math.min(1, Math.abs(a) / STEP);   // the chosen picture is the largest
+  const slide = a => 7.2 * Math.tanh(a / STEP * .9);   // depth: the picture slides a little inside its frame. In per cent of its width; it reaches 7.6 beyond the frame on each side, so its edge never shows
+  // the foot keeps room for the longest of the twelve names: nothing moves when the name changes
+  const glue = t => t.replace(/ (a|the|einem) /, ' $1\u00a0'), probe = who.cloneNode(true); probe.classList.add('probe'); probe.setAttribute('aria-hidden', 'true'); who.after(probe);   // an article stays with its word
+  const tall = w => { probe.style.width = w.toFixed(1) + 'px'; let h = 0; for (const c of cards) { probe.children[0].textContent = c.dataset.name; probe.children[1].textContent = glue(c.dataset.line); h = Math.max(h, Math.ceil(parseFloat(getComputedStyle(probe).height))) } return h };
   function measure() {
-    const W = wheel.clientWidth, phone = W < 820, row = parseFloat(getComputedStyle(document.querySelector('body>i')).width) || 100;
-    R = phone ? W * 1.5 : Math.min(1180, Math.max(560, W * .6)); cw = 2 * R * Math.sin(Math.PI / N) * .88; ch = cw * 1.3;
-    const room = wheel.clientHeight || 480; if (ch > room * .9) { ch = room * .9; cw = ch / 1.3; R = cw / (2 * Math.sin(Math.PI / N) * .88) }   // the whole wheel fits in its screen
-    const pad = Math.max(6, (room - ch) * (phone ? .42 : .3)), h = room;
-    wheel.style.setProperty('--cw', cw.toFixed(1) + 'px'); wheel.style.setProperty('--chh', ch.toFixed(1) + 'px'); wheel.style.setProperty('--cy0', (pad + ch / 2 + R).toFixed(1) + 'px'); 
-    for (const m of marks) { m.style.height = (ch * .3).toFixed(1) + 'px'; m.style.marginTop = (-ch * .15).toFixed(1) + 'px' }
+    const W = wheel.clientWidth, phone = matchMedia('(max-width:820px)').matches;
+    // a phone: the size comes from the width, the block takes it. A computer: the chosen picture fills the height it is given; in an upright window the width decides
+    // (picture and words share one height there: more lines of words, a smaller picture, a narrower column; three rounds settle it)
+    const room = wheel.clientHeight + who.offsetHeight; let foot = 0;
+    for (let k = 0; k < 4; k++) { ch = phone ? Math.max(250, Math.min(W * .888, innerHeight * .56, innerHeight - 360)) : Math.max(200, Math.min(room - foot, W * .8, 830)); cw = ch / RATIO; const h = tall(cw); if (h <= foot) break; foot = h }
+    who.style.minHeight = foot + 'px'; R = cw / SPAN; cy = (phone ? 0 : (wheel.clientHeight - ch) / 2) + ch / 2 + R;
+    sec.style.setProperty('--cw', cw.toFixed(1) + 'px'); sec.style.setProperty('--chh', ch.toFixed(1) + 'px'); sec.style.setProperty('--cy0', cy.toFixed(1) + 'px');
+    // from this angle on a picture is out of sight, below the block or past its sides (18 more: the whole wheel leans that much while the block rolls in)
+    const H = sec.clientHeight - wheel.offsetTop, out = a => { const s = size(a), c = Math.cos(a * RAD), n = Math.sin(a * RAD), w = cw / 2 * s, h = ch / 2 * s; return R * n - w * c - h * n > W / 2 || cy - R * c - w * n - h * c > H };
+    LIM = 30; while (LIM < 100 && !out(LIM)) LIM++; LIM += 18;
     draw();
   }
+  const seen = [], order = [];
   function draw() {
     for (let i = 0; i < N; i++) {
-      const a = norm(i * STEP + rot), far = Math.abs(a) > 78, c = cards[i], k = Math.min(1, Math.abs(a) / STEP);
-      c.style.visibility = far ? 'hidden' : 'visible';
-      if (!far) { if (near) fill(i); c.style.transform = `rotate(${a.toFixed(3)}deg) translateY(${(-R).toFixed(1)}px) scale(${(1 - .13 * k).toFixed(4)})`; c.style.setProperty('--dim', (.42 * k).toFixed(3)); c.style.zIndex = 100 - Math.round(Math.abs(a));
-        imgs[i].style.transform = `translateX(${(a / STEP * 5.5).toFixed(2)}%)` }   // the picture slides a little inside its frame: depth
-      const b = norm((i + .5) * STEP + rot), m = marks[i]; m.style.visibility = Math.abs(b) > 78 ? 'hidden' : 'visible'; m.style.transform = `rotate(${b.toFixed(3)}deg) translateY(${(-R).toFixed(1)}px)`;
+      const a = norm(i * STEP + rot), d = Math.abs(a), show = d < LIM, c = cards[i];
+      if (near && d < LIM + 10) fill(i);
+      if (show !== seen[i]) c.style.visibility = (seen[i] = show) ? 'visible' : 'hidden';
+      if (!show) continue;
+      c.style.transform = `rotate(${a.toFixed(3)}deg) translateY(${(-R).toFixed(1)}px) scale(${size(a).toFixed(4)})`;
+      imgs[i].style.transform = `translateX(${slide(a).toFixed(2)}%)`;
+      imgs[i].style.opacity = names[i].style.opacity = (1 - .42 * Math.min(1, d / STEP)).toFixed(3);   // the others step back into the dark
+      const z = 9 - Math.round(d / STEP); if (z !== order[i]) c.style.zIndex = order[i] = z;
     }
     const now = ((Math.round(-rot / STEP) % N) + N) % N;
-    if (now !== active) { active = now; const c = cards[now]; who.classList.add('swap'); cnt.textContent = String(now + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0'); whoName.textContent = c.dataset.name; whoLine.textContent = c.dataset.line;
+    if (now !== active) { active = now; const c = cards[now]; who.classList.add('swap'); whoName.textContent = c.dataset.name; whoLine.textContent = glue(c.dataset.line);
       requestAnimationFrame(() => requestAnimationFrame(() => who.classList.remove('swap'))); cards.forEach((x, i) => x.setAttribute('aria-current', i === now)) }
   }
   // weight: a spring pulls the wheel to the hour it is heading for
@@ -82,6 +95,6 @@
   new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { near = true; io.disconnect(); draw() } }, { rootMargin: '120% 0px' }).observe(wheel);
   new ResizeObserver(measure).observe(wheel);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) run() }, { rootMargin: '0px 0px -12% 0px' }).observe(wheel);
-  addEventListener('veritas-lang', () => { active = -1; draw() });
-  measure();
+  addEventListener('veritas-lang', () => { active = -1; measure() });
+  measure(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();

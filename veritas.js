@@ -24,7 +24,14 @@
 
   // the menu
   const btn = $('.menu-btn'), nav = $('.nav');
-  const menu = on => { root.classList.toggle('nav-open', on); btn.setAttribute('aria-expanded', on); btn.textContent = on ? 'Close' : 'Menu'; nav.toggleAttribute('inert', !on); if (on) tint.content = '#000000'; else scroll() };   // the phone's own bar is dark while the menu is open, whatever the page under it
+  const name = () => { const de = root.lang === 'de'; btn.textContent = root.classList.contains('nav-open') ? (de ? 'Schließen' : 'Close') : (de ? 'Menü' : 'Menu') };   // the word on the button, in the language of the page
+  btn && addEventListener('veritas-lang', name);
+  const behind = $$('main,body>footer');
+  const menu = on => { if (on === root.classList.contains('nav-open')) return; const inside = nav.contains(D.activeElement); root.classList.toggle('nav-open', on); btn.setAttribute('aria-expanded', on); name();
+    nav.toggleAttribute('inert', !on); behind.forEach(x => x.toggleAttribute('inert', on)); if (on) nav.scrollTop = 0; else if (inside) btn.focus({ preventScroll: true }); if (on) tint.content = '#000000'; else scroll() };   // the phone's own bar is dark while the menu is open, whatever the page under it
+  // the panel never stays open where nobody asked for it: the phone is turned and the window has its own bar, or the visitor comes back to this page
+  btn && addEventListener('resize', () => { if (innerWidth > 820) menu(false) }); btn && addEventListener('pageshow', e => { if (e.persisted) menu(false) });
+  nav && nav.addEventListener('click', e => { const a = e.target.closest('a.sign'); if (a && a.pathname === location.pathname) { e.preventDefault(); menu(false); scrollTo({ top: 0, behavior: 'instant' }) } });   // the sign of the page you are on closes the menu
   btn && btn.addEventListener('click', () => menu(!root.classList.contains('nav-open')));
   nav && nav.addEventListener('touchmove', e => { if (nav.scrollHeight <= nav.clientHeight + 1) e.preventDefault() }, { passive: false });   // the page behind an open menu does not scroll
   addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); if ((e.key === 'g' || e.key === 'G') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { body.classList.toggle('grid'); scroll() } });
