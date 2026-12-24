@@ -1,11 +1,11 @@
 /* on the real address (veritas-park.eu) the forms are sent by the server; anywhere else, or if the server does not answer, they open the visitor's e-mail as before */
-(() => { if (!/(^|\.)veritas-park\.eu$/.test(location.hostname)) return; window.veritasSend = true; const born = Date.now();
+(() => { if (!/(^|\.)veritas-park\.eu$/.test(location.hostname)) return; window.veritasSend = true; const born = Date.now(), next = document.querySelector('.nlv-ok .t-body span'); if (next) next.textContent = 'The next newsletter goes to';
   addEventListener('submit', async e => { const f = e.target, a = f.getAttribute('action') || ''; if (!/^mailto:/.test(a) || e.defaultPrevented) return; e.preventDefault(); if (f.dataset.busy) return; f.dataset.busy = 1;
     const say = f.querySelector('.sent'), go = f.querySelector('[type=submit]'), de = document.documentElement.lang === 'de', q = a.slice(7).split('?'), fields = {}; for (const [k, v] of new FormData(f)) if (String(v).trim()) fields[k] = String(v);
     if (go) go.disabled = true; let ok = false;
     try { const r = await fetch('/wp-json/veritas/v1/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: q[0], subject: new URLSearchParams(q[1] || '').get('subject') || document.title, page: location.pathname, lang: de ? 'de' : 'en', wait: Date.now() - born, fields }) }); ok = r.ok && (await r.json()).ok === true } catch (x) {}
     if (say) { if (ok) say.textContent = de ? 'Danke. Ihre Nachricht wurde gesendet.' : 'Thank you. Your message has been sent.'; say.hidden = false }
-    if (!ok) { if (go) go.disabled = false; delete f.dataset.busy; f.submit() } }) })();
+    if (!ok) { if (go) go.disabled = false; delete f.dataset.busy; if (f.isConnected) f.submit(); else location.href = a + (q[1] ? '&' : '?') + 'body=' + encodeURIComponent(Object.entries(fields).map(x => x.join(': ')).join('\n')) } }) })();
 
 /* VERITAS, the script of the website. Small jobs only: the arrival tile, the clock in the logo, the menu,
    the header that follows the ground under it, things arriving once, the arc, the square rows, the floors. */
