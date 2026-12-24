@@ -38,7 +38,7 @@
 
   // square rows (p36): every block ends on a row of the grid
   const probe = D.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--row);height:0'; body.append(probe);
-  let row = 100; const blocks = $$('main>section').filter(s => !s.matches('.top2,.call2,.hero,.wheel-sec,.urb,.meets,.nlb,.comeback,.wall,.region,.e404'));   // the blocks that fill one screen keep the height of the screen
+  let row = 100; const blocks = $$('main>section').filter(s => !s.matches('.top2,.call2,.hero,.wheel-sec,.aud,.urb,.meets,.nlb,.comeback,.wall,.region,.e404'));   // the blocks that fill one screen keep the height of the screen
   const snap = () => { row = probe.getBoundingClientRect().width; const all = $$('main>section,footer'), mark = all.find(s => s.getBoundingClientRect().bottom > 80), t0 = mark ? mark.getBoundingClientRect().top : 0;
     for (const s of blocks) { s.style.minHeight = ''; } for (const s of blocks) { const h = s.getBoundingClientRect().height; s.style.minHeight = Math.ceil((h - 1) / (row / 2)) * (row / 2) + 'px' }   /* half rows since 26 Nov 2026: whole rows left empty bands of up to a row at the foot of a block */
     if (mark) { const d = mark.getBoundingClientRect().top - t0; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }) } };   // the block being read never moves when the rows are set again
@@ -97,7 +97,6 @@
   $$('.meets').forEach(m => openings(m, $$('.pair', m), b => innerWidth > 820 ? [b.width / 2, b.height / 2] : [b.width / 2, b.height / 2]));
   $$('.top2.turn').forEach(m => openings($('.pics', m), $$('.pics img', m), mid('.spin', m)));
   // the poster of About: the tower rises behind the long building once, when half of the block is on the screen
-  if (!calm) $$('.comeback').forEach(c => { const u = $('.uhr', c); c.classList.add('low'); const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); u.decode().catch(() => {}).then(() => c.classList.replace('low', 'up')) }, { threshold: .45 }); io.observe(c) });
   // the clock wall of About: each clock runs on its own time; the hands turn to the pointer or the finger, the near ones first, and go back to their time when it leaves.
   // Two springs without rebound per clock (angle, speed); nothing runs while the wall is off the screen.
   $$('.wall').forEach(w => { const box = $('.clocks', w); if (!box || calm) return; const num = (e, k) => parseFloat(e.style.getPropertyValue(k)) || 0;
@@ -152,14 +151,14 @@
   };
   $$('.mosaic button').forEach(b => b.addEventListener('click', () => window.veritasOpen(b.querySelector('img'), b.dataset.name || '')));
 
-  // "What can we offer you": the large picture follows the row under the pointer or the focus; without a pointer, the row in the middle of the screen
-  $$('.aud-g').forEach(g => { const rows = $$('.aud-r', g), pics = $$('.aud-pic img', g), box = $('.aud-pic', g); let cur = 0, z = 1, hand = false;
-    const go = i => { if (i === cur || i < 0) return; cur = i; rows.forEach((r, k) => r.classList.toggle('on', k === i)); const p = pics[i]; if (!box.offsetWidth) return;
-      p.loading = 'eager'; (p.complete ? Promise.resolve() : p.decode().catch(() => {})).then(() => { if (cur !== i) return; p.style.zIndex = ++z; p.classList.add('on'); const b = box.getBoundingClientRect(), r = rows[i].getBoundingClientRect(), y = Math.min(b.height, Math.max(0, r.top + r.height / 2 - b.top));
+  // "What can we offer you": the row under the pointer or the focus shows its picture, its sentence and its button on the left. A finger on a large screen chooses first, then follows the link.
+  $$('.aud-g').forEach(g => { const rows = $$('.aud-r', g); let cur = 0, z = 1;
+    const go = i => { if (i === cur) return; cur = i; const p = $('img', rows[i]); rows.forEach((r, k) => r.classList.toggle('on', k === i)); if (getComputedStyle(p).position !== 'absolute') { rows.forEach((r, k) => $('img', r).classList.toggle('up', k === i)); return }
+      p.loading = 'eager'; (p.complete ? Promise.resolve() : p.decode().catch(() => {})).then(() => { if (cur !== i) return; p.style.setProperty('--z', ++z); p.classList.add('up'); const b = p.getBoundingClientRect(), r = rows[i].getBoundingClientRect(), y = Math.min(b.height, Math.max(0, r.top + r.height / 2 - b.top));
         const a = p.animate(calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ clipPath: `circle(0px at ${b.width}px ${y}px)` }, { clipPath: `circle(${Math.hypot(b.width, b.height) + 2}px at ${b.width}px ${y}px)` }], { duration: calm ? 200 : 800, easing: 'cubic-bezier(.23,1,.32,1)' });
-        a.finished.then(() => { if (cur === i) pics.forEach(o => o !== p && o.classList.remove('on')) }).catch(() => {}) }) };
-    rows.forEach((r, i) => { r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hand = true; go(i) } }); r.addEventListener('focus', () => go(i)) }); g.addEventListener('pointerleave', () => hand = false);
-    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !hand) go(rows.indexOf(e.target)) }), { rootMargin: '-46% 0px -52% 0px' }); rows.forEach(r => eye.observe(r)) });
+        a.finished.then(() => { if (cur !== i) return; z = 1; rows.forEach((o, k) => { const q = $('img', o); q.style.setProperty('--z', k === i ? 1 : 0); if (k !== i) q.classList.remove('up') }) }).catch(() => {}) }) };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(i) }); r.addEventListener('focus', () => { if (r.matches(':focus-visible')) go(i) });
+      r.addEventListener('click', e => { if (i !== cur && innerWidth > 820 && matchMedia('(hover:none)').matches) { e.preventDefault(); go(i) } }) }) });
 
   // a window over the page (the pictures of the town): opens from its button, closes with its cross, with Escape or with a click beside the pictures
   $$('[data-open]').forEach(b => { const d = D.getElementById(b.dataset.open); if (!d || !d.showModal) return; b.addEventListener('click', () => { d.showModal(); d.scrollTop = 0; body.classList.add('lb-open'); D.documentElement.style.overflow = 'hidden' });

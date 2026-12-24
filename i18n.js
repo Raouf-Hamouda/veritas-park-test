@@ -49,6 +49,9 @@
     'Sven Bardua wrote a historical review of the innovative civil engineering methods used in the construction of the Singer Sewing Machine Factory. His research offers new insights into the history of the Singer Company, Wittenberge, and early architecture of the 20th century.': 'Sven Bardua hat einen historischen Überblick über die innovativen Bauweisen verfasst, mit denen die Singer-Nähmaschinenfabrik errichtet wurde. Seine Recherchen geben neue Einblicke in die Geschichte des Singer-Konzerns, Wittenberges und der Architektur des frühen 20. Jahrhunderts.', 'Details of the originals.': 'Ausschnitte der Originale.', 'On the way to work, August 1986.': 'Auf dem Weg zur Arbeit, August 1986.' });
   // round 28 (24 Dec 2026), the client's list of edits: my German, to be read by the client
   const NEW = {
+    'The first VERITAS Kultursommer opens in the halls of the factory, with exhibitions, music, dance and theatre.': 'Der erste VERITAS Kultursommer öffnet in den Hallen der Fabrik, mit Ausstellungen, Musik, Tanz und Theater.',
+    'Exhibitions, music, dance and theatre come together in the VERITAS Kultursommer 2027.': 'Ausstellungen, Musik, Tanz und Theater kommen im VERITAS Kultursommer 2027 zusammen.',
+    'In May 2027 the halls open for art and culture.': 'Im Mai 2027 öffnen die Hallen für Kunst und Kultur.',
     'Today': 'Heute',
     'Rendering': 'Visualisierung',
     'Lobby, Building 13': 'Lobby, Gebäude 13',

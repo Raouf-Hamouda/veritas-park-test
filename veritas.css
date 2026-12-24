@@ -850,18 +850,16 @@ fieldset.q>legend{float:left;width:100%}fieldset.q>legend+*{clear:both}
 .cp-cards article{grid-column:span 3;min-width:0}
 .cp-cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}.cp-cards.three article{grid-column:auto}
 .cp-cards a{overflow-wrap:anywhere}
-.cp-pic{display:block;aspect-ratio:1;background:color-mix(in srgb,var(--h-dark) 9%,transparent);overflow:hidden}   /* the place of a portrait, empty until it comes */
-.cp-pic img{width:100%;height:100%;object-fit:cover;display:block}
-/* the names 3 px smaller (26 Nov, his word), and the three cards share their rows: squares on one line, names on one line, lines of text on one line */
-.cp-cards h3{margin-top:1em;font:400 clamp(16px,1.36vw,23px)/1.12 var(--head);text-transform:uppercase;letter-spacing:.02em;word-spacing:.04em}
-.cp-cards{grid-template-rows:auto auto auto}.cp-cards article{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+/* the names 3 px smaller (26 Nov, his word), and the three cards share their rows: names on one line, lines of text on one line */
+.cp-cards h3{margin-top:0;font:400 clamp(16px,1.36vw,23px)/1.12 var(--head);text-transform:uppercase;letter-spacing:.02em;word-spacing:.04em}
+.cp-cards{grid-template-rows:auto auto}.cp-cards article{display:grid;grid-row:span 2;border-top:1px solid currentColor;padding-top:calc(var(--l)*.7);grid-template-rows:subgrid;row-gap:0}
 .cp-cards p{margin-top:.4em;font:400 clamp(15px,1.12vw,18px)/1.42 var(--text)}.cp-cards a{color:inherit;text-underline-offset:.18em}
 .cp-txt{grid-column:9/13;min-width:0;align-self:start}
 .cp-txt .t-body{font-size:clamp(17px,1.35vw,21px);max-width:24em}
 .cp-mail{margin-top:calc(var(--row)*.28);font:400 clamp(20px,1.75vw,30px)/1.2 var(--head)}.cp-mail a{color:inherit;text-decoration:none;box-shadow:inset 0 -1px 0 currentColor;transition:box-shadow var(--fast)}.cp-mail a:hover{box-shadow:inset 0 -2px 0 currentColor}
 .cp-adr{margin-top:.9em;font:400 15px/1.45 var(--text);opacity:.8}
 .cp-txt .sbtns{margin-top:calc(var(--row)*.32)}.cp-txt .sbtns .sbtn.s span{text-transform:uppercase;letter-spacing:.09em}
-@media(max-width:820px){.cpeople{display:block;padding:calc(var(--row)*.8) var(--m) calc(var(--row)*.9)}.cpeople>.t-label{font-size:19px;margin-bottom:calc(var(--row)*.4)}.cp-cards,.cp-cards.three{grid-template-columns:1fr 1fr;column-gap:12px;row-gap:calc(var(--row)*.4);margin-bottom:calc(var(--row)*.6)}.cp-cards article{grid-column:auto}}
+@media(max-width:820px){.cpeople{display:block;padding:calc(var(--row)*.8) var(--m) calc(var(--row)*.9)}.cpeople>.t-label{font-size:19px;margin-bottom:calc(var(--row)*.4)}.cp-cards,.cp-cards.three{grid-template-columns:1fr;grid-template-rows:none;row-gap:26px;margin-bottom:calc(var(--row)*.6)}.cp-cards article{grid-column:auto}}
 
 /* News, the newsletter (fourth version, 26 Nov 2026): a page of the site like the others (.pg), the form in its narrow right column.
    The word E-Mail stands on the line and steps up when one writes. */
@@ -931,15 +929,11 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
   .top2 .t-brush{font-size:clamp(40px,11.5vw,54px)}
 }
 
-/* ---- About, "Veritas is coming back!": the lithograph of the works from the 1900s, the clock tower of today standing in it, under the orange of the poster.
-   Everything is placed on one sheet as wide as the lithograph, so tower, roof line and buildings keep together at every size.
-   .front is the lithograph once more, cut along the roof of the long building: it stands before the foot of the tower. */
+/* ---- About, "Veritas is coming back!": the lithograph of the works from the 1900s under the orange of the poster. */
 .comeback{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;color:#000;background:radial-gradient(62% 74% at var(--tx) 66%,#FFE3D2 0,#FFB48F 38%,#FF7F4E 74%,#FF6633 100%);--lw:max(100vw,min(116vw,186svh));--tx:62%}
 .comeback .sheet{position:absolute;width:var(--lw);aspect-ratio:5092/1822;left:clamp(calc(100% - var(--lw)),calc(var(--tx) - var(--lw)*.578),0px);bottom:calc(var(--lw)*-.05)}
 .comeback .litho{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 .comeback .litho.far{-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 31%);mask-image:linear-gradient(180deg,transparent 2%,#000 31%)}
-.comeback .litho.front{clip-path:polygon(48.1% 46.9%,51.4% 46.4%,52.3% 46.2%,57.45% 45.4%,57.5% 44.5%,57.9% 44.35%,58.57% 44.45%,58.58% 45.3%,60.7% 44.95%,63.7% 44.4%,63.95% 44.4%,65.4% 44.75%,69.1% 45.9%,69.1% 100%,48.1% 100%)}
-.comeback .uhr{position:absolute;left:49.2%;width:17.2%;max-width:none;height:auto;bottom:calc(var(--lw)*.3578*.555 - var(--lw)*.172*.86);transform-origin:50% 100%}
 .comeback .bt{position:absolute;left:var(--m);top:calc(68px + var(--row)*.5);width:calc(6*var(--row) - var(--g))}
 .comeback .t-lead{margin-top:calc(var(--row)*.24);max-width:15em}
 @media(max-width:820px){
@@ -1183,8 +1177,6 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
 @media(max-width:820px){.top2.turn h1{text-wrap:wrap}}
 
 /* ================= ROUND 22, About: two moments ================= */
-/* the poster: the tower rises behind the long building when the block arrives (veritas.js adds .low, then .up) */
-.comeback.low .uhr{transform:translateY(74%)}.comeback.up .uhr{transform:none;transition:transform 2.3s cubic-bezier(.16,1,.3,1) .2s}
 /* icons and words stand on one edge: --l is where the drawing begins in its box */
 @media(min-width:821px){.tile2 .ico{margin-left:calc(var(--l,0)*-1em)}}
 .ph figcaption a{white-space:nowrap}
@@ -1212,9 +1204,6 @@ section.white+section.pg.white::before,section.white+section.white>.pg:first-chi
   .wheel .ring{animation:rollin cubic-bezier(.2,.6,.35,1) both,rollout cubic-bezier(.65,0,.8,.4) forwards;animation-timeline:--f,--f;animation-range:entry 0% entry 100%,exit 0% exit 100%}
   @keyframes rollin{from{rotate:18deg}to{rotate:0deg}}
   @keyframes rollout{to{rotate:-14deg}}
-  /* the poster of About: the tower comes up behind the long building as the page goes */
-  .comeback.low .uhr,.comeback.up .uhr{transform:none;transition:none;animation:rising cubic-bezier(.3,.5,.3,1) both;animation-timeline:--f;animation-range:entry 35% cover 52%}
-  @keyframes rising{from{transform:translateY(80%)}to{transform:none}}
   /* the foot is uncovered */
   .footer{overflow:clip}.footer>.g{animation:uncover linear both;animation-timeline:--f;animation-range:entry 0% entry 100%}
   @keyframes uncover{from{translate:0 -46svh}to{translate:0 0}}
@@ -1432,24 +1421,29 @@ body.v{--s-big:clamp(58px,7.2vw,138px);--s-title:clamp(34px,5vw,96px);--s-line:c
 
 /* ============================================================ ROUND 28 (24 Dec 2026): the client's list of edits (working document "Veritas Park website feedback").
    New blocks: what we offer (.aud), Latest (.lt), the Kultursommer band (.ev-ks), the gallery with its colours (.gal), today and renderings (.cur), Chaussee36 (.c36),
-   the quarter of an hour (.q15), the picture from the air (.fly), the global goals (.goals), the dates (.dates), the pictures of the town (.town). Type: only the sizes of "THE TEXT OF THE SITE". */
+   the picture from the air (.fly), the global goals (.goals), the dates (.dates), the pictures of the town (.town). Type: only the sizes of "THE TEXT OF THE SITE". */
 
-/* what can we offer you: the picture stays, the rows pass */
-.aud .pg.wide{padding-bottom:calc(var(--row)*.4)}
-.aud-g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);padding:0 var(--m) calc(var(--row)*.95)}
-.aud-pic{grid-column:1/7;position:sticky;top:calc(66px + var(--g));height:calc(100vh - 66px - 2*var(--g));height:calc(100svh - 66px - 2*var(--g));min-height:400px;overflow:hidden;background:var(--h-pastel);align-self:start;isolation:isolate}
-.aud-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}.aud-pic img.on{visibility:visible}
-.aud-g ul{grid-column:7/13;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.aud-r{display:block;position:relative;padding:calc(var(--row)*.27) 0 calc(var(--row)*.25) calc(var(--row)*.27);color:inherit;text-decoration:none;border-top:1px solid var(--line)}
-.aud-r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--ramp);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s var(--out)}.aud-r.on::before{transform:none}
-.aud-r img{display:none}
+/* what can we offer you: one screen. The picture fills the left half, the seven names stand on the right; the sentence and the button of the chosen name lie on its picture */
+.aud-g{isolation:isolate}.aud-r{color:inherit;text-decoration:none}.aud+section.pg.white::before,.aud+section.white>.pg:first-child::before{content:none}
 .aud-r h3{font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase;text-wrap:balance}
 .aud-r p{font:400 var(--s-text)/1.5 var(--text);max-width:33em;margin-top:.45em;text-wrap:pretty}
-.aud-r .sbtn{margin-top:calc(var(--l)*.62)}
+.aud-g ul{list-style:none;margin:0;padding:0}
 @media(hover:hover) and (pointer:fine){.aud-r:hover .sbtn::before,.lt-t:hover .sbtn::before{transform:none;transition:transform .42s var(--out)}.aud-r:hover .sbtn .curve .go{stroke-dashoffset:0;transition:stroke-dashoffset .28s var(--out) .22s}}
+@media(min-width:821px){
+  .aud-g{--pane:calc(50% - var(--row)*.5);position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:var(--g);padding:0 var(--m);min-height:max(580px,calc(100vh - 66px));min-height:max(580px,calc(100svh - 66px))}
+  .aud-g>h2{grid-column:7/13;padding-top:calc(var(--row)*.42)}.aud-g ul{grid-column:7/13;display:grid;grid-auto-rows:1fr;margin:calc(var(--row)*.2) 0 calc(var(--row)*.4)}
+  .aud-g::before{content:"";position:absolute;z-index:900;left:0;top:0;bottom:0;width:var(--pane);pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.5) 56%,rgba(0,0,0,.84) 100%)}
+  /* one stroke, like the signs of the menu: the line runs to the right and turns up into the curve; the chosen row draws it again in its colour */
+  .aud-r{display:flex;height:100%;align-items:flex-end;justify-content:space-between;gap:12px;background:linear-gradient(var(--h-bright),var(--h-bright)) 0 100%/0 4px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:background-size .5s var(--out)}.aud-r.on{background-size:100% 4px,100% 1.5px}
+  .aud-r h3{font-size:calc(var(--s-lead)*.92);white-space:nowrap;padding:calc(var(--row)*.13) 0 calc(var(--row)*.1)}
+  .aud-r .to{flex:none;display:block;width:26px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-width:5.8}.aud-r .to .go{stroke:var(--h-bright);stroke-width:15.4;stroke-dasharray:1 2;stroke-dashoffset:1.01;transition:stroke-dashoffset .12s linear}.aud-r.on .to .go{stroke-dashoffset:0;transition:stroke-dashoffset .3s var(--out) .3s}
+  .aud-r img{position:absolute;left:0;top:0;width:var(--pane);height:100%;object-fit:cover;visibility:hidden;z-index:var(--z,0)}.aud-r img.up{visibility:visible}
+  .aud-r p,.aud-r .sbtn{position:absolute;z-index:901;left:var(--m);margin:0;color:#fff;opacity:0;visibility:hidden}.aud-r.on p,.aud-r.on .sbtn{opacity:1;visibility:visible;transition:opacity .45s ease .22s}
+  .aud-r p{bottom:calc(var(--row)*.4 + var(--l)*2.6);width:calc(var(--pane) - 2*var(--m));max-width:21em;font-size:var(--s-lead);line-height:1.3;letter-spacing:-.01em}.aud-r .sbtn{bottom:calc(var(--row)*.4)}
+}
 @media(max-width:820px){
-  .aud-g{display:block}.aud-pic{display:none}
-  .aud-r{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;padding:20px 0 18px}.aud-r::before{display:none}
+  .aud-g{padding:calc(var(--row)*.8) var(--m) calc(var(--row)*.95)}.aud-g>h2{margin-bottom:calc(var(--row)*.4)}.aud-r .to{display:none}
+  .aud-r{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;padding:20px 0 18px;border-top:1px solid var(--line)}.aud-g ul{border-bottom:1px solid var(--line)}
   .aud-r img{display:block;grid-row:1/4;width:92px;height:116px;object-fit:cover}.aud-r .sbtn{justify-self:start;max-width:100%;margin-top:12px}
 }
 
@@ -1460,21 +1454,23 @@ body.v{--s-big:clamp(58px,7.2vw,138px);--s-title:clamp(34px,5vw,96px);--s-line:c
 
 /* Latest: four tiles without a gap, from edge to edge */
 .latest .pg{align-items:end}.latest .pg>.sbtns{margin:0;display:flex;justify-content:flex-end}
-.lt{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.12fr);min-height:max(600px,calc(100vh - 66px));min-height:max(600px,calc(100svh - 66px))}
+.lt{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:minmax(0,1fr) auto;min-height:max(600px,calc(100vh - 66px));min-height:max(600px,calc(100svh - 66px))}
 .lt-ks{grid-row:1/3;container-type:inline-size;display:flex;flex-direction:column;padding:calc(var(--row)*.36) var(--m) calc(var(--row)*.4);--sun:26cqw}
-.lt-ks>.lt-sun{right:12cqw;bottom:calc(var(--row)*.4 + var(--l) + 15cqw)}
+.lt-ks>.lt-sun{right:9cqw;bottom:calc(var(--row)*.4 + 47cqw)}
+/* the factory on the horizon, in front of the rising sun; its foot goes into the orange, where the name stands */
+.lt-sky{position:absolute;z-index:-1;left:50%;translate:-50% 0;bottom:calc(var(--row)*.4 + 1cqw);width:122cqw;max-width:none;height:auto;pointer-events:none;-webkit-mask:linear-gradient(#000 52%,transparent 88%);mask:linear-gradient(#000 52%,transparent 88%)}
 .lt-when{text-transform:uppercase;font:400 var(--s-title)/1 var(--head);letter-spacing:.004em;word-spacing:.05em}.lt-top .t-body{margin-top:.8em;max-width:27em}
 .lt-ks h3{font:400 12cqw/.9 var(--head);letter-spacing:0;text-transform:uppercase;white-space:nowrap;margin-top:auto;margin-left:-.03em}.lt-ks .sbtns{margin-top:calc(var(--l)*1.1)}
 .lt-t{position:relative;overflow:hidden;isolation:isolate;background:var(--h-bright);color:#000;padding:calc(var(--row)*.3);display:flex;flex-direction:column;align-items:flex-start}
 .lt-t.wide{grid-column:2/4}
-.lt-t h3{font:400 var(--s-lead)/1.06 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase}.lt-t.wide h3{font-size:var(--s-line)}
-.lt-t p{font:400 var(--s-text)/1.42 var(--text);margin-top:.6em;max-width:23em;text-wrap:pretty}.lt-t .sbtn{margin-top:auto;padding-top:1em}
-.lt-t .mk{position:absolute;z-index:-1;width:108%;right:-46%;bottom:-38%;color:color-mix(in srgb,var(--h-bright) 80%,#fff);animation:lt-turn 90s linear infinite}.lt-t.wide .mk{width:64%;right:-14%;bottom:-58%}
-.lt-t[data-hue=ocher] .mk{color:color-mix(in srgb,var(--h-bright) 84%,var(--h-dark))}
+.lt-t h3{font:400 var(--s-lead)/1.06 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase}
+.lt-t p{font:400 var(--s-text)/1.42 var(--text);margin-top:.6em;max-width:23em;text-wrap:pretty}.lt-t .sbtn{margin-top:auto;padding-top:1em}.lt-t .sbtn::before{background:currentColor}.lt-t .sbtn .curve .go{stroke:currentColor}
+.lt-t figure{align-self:stretch;margin:calc(var(--row)*-.3) calc(var(--row)*-.3) calc(var(--row)*.26);aspect-ratio:16/10;overflow:hidden;flex:none}.lt-t img{display:block;width:100%;height:100%;object-fit:cover}
+.lt-t.wide{padding-right:calc(50% + var(--row)*.2)}.lt-t.wide figure{position:absolute;right:0;top:0;bottom:0;width:50%;margin:0;aspect-ratio:auto}
 @keyframes lt-turn{to{transform:rotate(360deg)}}
 @media(max-width:820px){
-  .lt{display:grid;grid-template-columns:1fr;grid-template-rows:none;min-height:0}.lt-ks{grid-row:auto;min-height:min(150vw,620px);padding:28px var(--m) 30px;--sun:34cqw}.lt-ks>.lt-sun{bottom:calc(150px + 11cqw);right:10cqw}
-  .lt-ks h3{font-size:11.7cqw}.lt-t,.lt-t.wide{grid-column:auto;min-height:236px;padding:24px var(--m) 26px}.lt-t .mk{width:74%;right:-22%;bottom:-46%}
+  .lt{display:grid;grid-template-columns:1fr;grid-template-rows:none;min-height:0}.lt-ks{grid-row:auto;min-height:min(150vw,620px);padding:28px var(--m) 30px;--sun:34cqw}.lt-ks>.lt-sun{bottom:calc(30px + 50cqw);right:9cqw}.lt-sky{bottom:calc(30px + 1cqw)}
+  .lt-ks h3{font-size:11.7cqw}.lt-t,.lt-t.wide{grid-column:auto;padding:0 var(--m) 28px}.lt-t figure,.lt-t.wide figure{position:static;width:auto;margin:0 calc(var(--m)*-1) 22px;aspect-ratio:3/2}.lt-t .sbtn{margin-top:14px}
   .latest .pg{display:flex;align-items:flex-start}.latest .pg>.sbtns{justify-content:flex-start}
 }
 
@@ -1512,7 +1508,7 @@ a.gc{transition:background .35s var(--out),color .35s var(--out)}@media(hover:ho
 .town img{display:block;width:100%;height:min(58svh,calc(4.3*var(--row)));object-fit:cover;background:var(--h-pastel)}.town figure:nth-child(n+5) img{height:min(40svh,calc(3*var(--row)))}
 .town figcaption{margin-top:.7em}.town figcaption b{display:block;font:600 var(--s-text)/1.35 var(--text)}.town figcaption span{font:400 var(--s-small)/1.5 var(--text);color:var(--soft)}.town figcaption a{color:inherit}
 @media(max-width:820px){.town{padding-top:22px}.town-g{display:block}.town figure+figure{margin-top:26px}.town img,.town figure:nth-child(n+5) img{height:auto;aspect-ratio:3/2}}
-@media(prefers-reduced-motion:reduce){.town[open]{animation:none}.lt-t .mk,.gc>.mk{animation:none}}
+@media(prefers-reduced-motion:reduce){.town[open]{animation:none}.gc>.mk{animation:none}}
 
 /* Rent, Events: today and as it is planned, side by side. The line under each picture says which one it is */
 .cur{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--row)*.34) var(--g);padding:0 var(--m) calc(var(--row)*.9)}
@@ -1537,13 +1533,6 @@ a.gc{transition:background .35s var(--out),color .35s var(--out)}@media(hover:ho
 
 /* a quarter of an hour on the dial */
 @property --q{syntax:'<number>';inherits:true;initial-value:90}
-.q15{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:center;padding:calc(var(--row)*.8) var(--m);min-height:min(88svh,calc(6.6*var(--row)))}
-.q15-t{grid-column:1/7}.q15 .t-lead{color:#fff;margin-top:var(--l)}.q15 .t-body{color:var(--on-dark);margin-top:var(--l)}
-.q15-d{grid-column:7/13;position:relative;width:min(64%,60svh);aspect-ratio:1;justify-self:start;margin-left:2%}
-.q15-d .mk{position:absolute;inset:13%;width:auto;color:#fff}.q15-d .arc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--h-bright) calc(var(--q)*1deg),rgba(255,255,255,.1) 0);-webkit-mask:radial-gradient(closest-side,transparent 91%,#000 91.4%);mask:radial-gradient(closest-side,transparent 91%,#000 91.4%)}
-.q15-d ul{list-style:none;margin:0;padding:0}.q15-d li{position:absolute;left:50%;top:50%;white-space:nowrap;font:400 var(--s-name)/1 var(--head);letter-spacing:.022em;text-transform:uppercase;color:#fff;--r:calc(min(60svh,(50vw - var(--m))*.64)*.55);transform:translate(calc(sin(var(--a))*var(--r)),calc(cos(var(--a))*var(--r)*-1 - 50%))}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.q15-d{view-timeline:--q15 block}.q15-d .arc{animation:q15 linear both;animation-timeline:--q15;animation-range:entry 60% cover 52%}@keyframes q15{from{--q:0}to{--q:90}}}}
-@media(max-width:820px){.q15{display:block;padding-block:calc(var(--row)*.9)}.q15-d{width:62vw;margin:calc(var(--row)*.9) 0 0}.q15-d li{--r:34.5vw;font-size:15px}}
 
 /* the site from the air: the picture comes closer with the scroll, until the film of the drone takes its place */
 .fly{position:relative;height:100svh;background:#000}.fly-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.fly img,.fly video{display:block;width:100%;height:100%;object-fit:cover}
@@ -1559,11 +1548,11 @@ a.gc{transition:background .35s var(--out),color .35s var(--out)}@media(hover:ho
 
 /* the dates */
 .dates{list-style:none;margin:0 var(--m);padding:0 0 calc(var(--row)*.9)}
-.dates a{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:calc(var(--row)*.26) 0 calc(var(--row)*.28);border-top:1px solid #000;color:inherit;text-decoration:none;background:linear-gradient(var(--h-bright),var(--h-bright)) 0 100%/0 5px no-repeat;transition:background-size .42s var(--out)}
-.dates li:last-child a{border-bottom:1px solid #000}.dates b{grid-column:1/5;font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase}
+.dates a,.dates div{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:calc(var(--row)*.26) 0 calc(var(--row)*.28);border-top:1px solid #000;color:inherit;text-decoration:none;background:linear-gradient(var(--h-bright),var(--h-bright)) 0 100%/0 5px no-repeat;transition:background-size .42s var(--out)}
+.dates li:last-child>*{border-bottom:1px solid #000}.dates b{grid-column:1/5;font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase}
 .dates h3{grid-column:5/9;font:600 var(--s-name)/1.3 var(--text);letter-spacing:-.008em}.dates p{grid-column:9/12;font:400 var(--s-text)/1.45 var(--text)}.dates .curve{grid-column:12/13;justify-self:end;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:7;align-self:center}
 @media(hover:hover){.dates a:hover{background-size:100% 5px}}
-@media(max-width:820px){.dates a{display:block;position:relative;padding:20px 40px 22px 0}.dates h3{margin-top:.5em}.dates p{margin-top:.2em}.dates .curve{position:absolute;right:2px;top:24px}}
+@media(max-width:820px){.dates a,.dates div{display:block;position:relative;padding:20px 40px 22px 0}.dates h3{margin-top:.5em}.dates p{margin-top:.2em}.dates .curve{position:absolute;right:2px;top:24px}}
 
 .sbtn span{text-align:left}
 /* the name of the river on the model */
@@ -1571,5 +1560,9 @@ a.gc{transition:background .35s var(--out),color .35s var(--out)}@media(hover:ho
 /* the text over the region map lets the map be dragged, its buttons stay clickable */
 .region .rg-txt button{pointer-events:auto}
 /* a link to a section: its title stands clear of the bar */
-main>section[id]:not(.region){scroll-margin-top:calc(var(--row)*.45)}
-@media(max-width:820px){main>section.region[id]{scroll-margin-top:34px}}
+main>section[id]:not(.region,.aud){scroll-margin-top:calc(var(--row)*.45)}.aud{scroll-margin-top:64px}
+@media(max-width:820px){main>section.region[id]{scroll-margin-top:34px}.aud{scroll-margin-top:20px}}
+/* the Mission: its picture under the title, and the fifteen minutes as its second part */
+.mis h3{margin-top:calc(var(--row)*.42);padding-top:calc(var(--row)*.3);border-top:1px solid currentColor;font:400 var(--s-line)/1 var(--head);text-transform:uppercase;letter-spacing:.004em;word-spacing:.05em}.mis h3+.t-lead{margin-top:var(--l)}
+@media(min-width:821px){.mis{grid-template-rows:auto 1fr}.mis>h2{grid-column:1/7;grid-row:1}.mis>.tx{grid-row:1/3}.mis>.photo{grid-column:1/6;grid-row:2;margin:calc(var(--row)*.5) 0 0;overflow:hidden;align-self:stretch;min-height:320px}.mis>.photo img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.mis>.photo{position:relative}}
+@media(max-width:820px){.mis>.photo{margin:calc(var(--row)*.4) 0 0}.mis>.photo img{display:block;width:100%;height:auto}}
