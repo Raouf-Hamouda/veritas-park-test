@@ -12,7 +12,7 @@
 (() => {
   const stages = document.querySelectorAll('[data-urbanotop]'); if (!stages.length) return;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, step = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v) };
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, DIR = 'model/', VER = '?v=2';
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, DIR = 'model/', VER = '?v=3';
   const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4 }), blend = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
   const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c };
 
@@ -33,7 +33,7 @@
   const FLOORS = [['Rooftop Bar', 0, 'R'], ['Fifth Floor: Hotel Restaurant with Panoramic View', 1, '5'], ['Fourth Floor: Hotel', 2, '4'], ['Third Floor: Hotel', 3, '3'], ['Second Floor: Office Hotel', 4, '2'], ['First Floor: Office and Co-working Space', 5, '1'], ['Ground Floor: Lobby Bar and Conference Centre', 7, '0'], ['Basement', 8, '-1']];   // name, its plan on the Rent page, its mark
 
   /* ---------- the colours of the model: a pale model; the quarters carry the bright shades of the brand book on their ground */
-  const PAL = ['#CE9A84', '#E3BFAD', '#EBDCB9', '#F4EBD5', '#F4EDDE', '#B7675A', '#DAD9D5', '#F3F1EB', '#F1F0EC', '#E8E3DB', '#4C5255', '#8C8F91', '#FFFAEC', '#FF6633', '#D9D4C8', '#B4B8BA', '#B98270', '#EFE9DB', '#F2ECDD', '#A9594E', '#F8F4EB', '#8A7460'].map(lin);
+  const PAL = ['#C48A73', '#E2BBA6', '#E9D9B5', '#F3E8CE', '#F4EDDE', '#AF564D', '#DAD9D5', '#F3F1EB', '#F1F0EC', '#E8E3DB', '#4C5255', '#8C8F91', '#FFFAEC', '#FF6633', '#D9D4C8', '#B4B8BA', '#A8705E', '#EFE9DB', '#F2ECDD', '#A9594E', '#F8F4EB', '#8A7460', '#E3C795', '#AEB0B2', '#C9A292', '#A3BC7C'].map(lin);
   const PAPER = lin('#F6F4EF'), GROUND = ['#F6F4EF', '#D5E4C8', '#FFFFFF', '#EDEBE5', '#CFCECA', '#F3EDDF', '#FFFFFF', '#CFC9BE', '#77787A', '#EFE5CF', '#A2978A', '#D9D7D3', '#1B1A17'].map(lin), HIGH = [0, .05, .12, .24, .3, .27, .34, .27, .42, .22, .32, .06, .08];
 
   /* ---------- the words of the card (shaders) */
@@ -64,12 +64,12 @@ vec3 last(vec3 c,vec3 p,float pale){ float l=dot(c,vec3(.3,.55,.15)); vec3 w=uPa
   c=mix(c,w,pale*.86); if(uSpotA.z>0.) c=mix(c,mix(c,w,.72),(1.-box(p.xy,uSpot,uSpotA,2.))*uSpotA.z); c=mix(c,uPaper,smoothstep(430.,600.,length(p.xy))); return mix(12.92*c,1.055*pow(max(c,vec3(.0031)),vec3(1./2.4))-.055,step(vec3(.0031),c)); }
 float line(float x,float p,float w,float f){ float d=abs(fract(x/p+.5)-.5)*p; return mix(clamp((w*.5-d)/f+.5,0.,1.)*min(1.,w/f),w/p,smoothstep(.35,.9,f/p)); }
 `;
-  const VS = PLACE + `uniform vec3 uPal[22]; uniform vec3 uTint[8]; out vec3 vP,vN,vA; out vec2 vO; out vec2 vU; flat out vec4 vW;
+  const VS = PLACE + `uniform vec3 uPal[26]; uniform vec3 uTint[8]; out vec3 vP,vN,vA; out vec2 vO; out vec2 vU; flat out vec4 vW;
 void main(){ vec3 p=rest(); vP=p; vN=N; int m=uKind==5?int(aP.w)&255:int(uKind==2&&aN.x!=0.&&iS.w==0.?iM.z:iM.x); vA=uPal[m]; vO=vec2(1.,uZ[zone].y); vU=vec2(0.); vW=vec4(0.);
   if(uKind==0) vO.x=mix(iM.z,iM.w,aP.z)/255.; else if(uKind==1){ vO.x=mix(mix(iO.x,iO.y,aP.x),mix(iO.z,iO.w,aP.x),aP.z)/255.; vU=vec2(aP.x,aP.z)*iS.xy*.01; vW=vec4(iS.xy*.01,iM.z,iM.w/255.); vA*=.93+.1*vW.w; } else if(uKind==3) vO.x=mix(.8,1.,aP.z); int fl=((uKind==5?int(aP.w)>>8:int(iM.y))>>3)&7; if(uKind!=1&&fl>0) vU.x=uOpen;
   if(zone<7&&m!=13&&m!=12&&m!=19) vA=mix(vA,vA*uTint[zone],.5); vW.w=uKind==1?vW.w:float(m); gl_Position=uVP*vec4(now(p),1.); }`;
   const FS = 'in vec3 vP,vN,vA; in vec2 vO; in vec2 vU; flat in vec4 vW; out vec4 o;\n' + LIGHT + `uniform sampler2D uLight; uniform vec4 uArea; uniform vec2 uGrid;
-void main(){ vec3 n=normalize(vN),a=vA; float ao=vO.x; if(n.z>.9){ vec2 l=vec2((vP.x-uArea.x)/uArea.z,(uArea.y-vP.y)/uArea.w); if(all(greaterThan(l,vec2(.002)))&&all(lessThan(l,vec2(.998)))) ao*=texture(uLight,l).r; if(vW.w==6.||vW.w==8.){ vec2 q=vec2(vP.x*uGrid.x+vP.y*uGrid.y,vP.y*uGrid.x-vP.x*uGrid.y),f=fwidth(q); a*=1.-.055*max(line(q.x,7.6,.14,f.x),line(q.y,7.6,.14,f.y)); } }
+void main(){ vec3 n=normalize(vN),a=vA; float ao=vO.x; if(n.z>.9){ vec2 l=vec2((vP.x-uArea.x)/uArea.z,(uArea.y-vP.y)/uArea.w); if(all(greaterThan(l,vec2(.002)))&&all(lessThan(l,vec2(.998)))) ao*=texture(uLight,l).r; if(vW.w==6.||vW.w==8.||vW.w==23.){ vec2 q=vec2(vP.x*uGrid.x+vP.y*uGrid.y,vP.y*uGrid.x-vP.x*uGrid.y),f=fwidth(q); a*=1.-.055*max(line(q.x,7.6,.14,f.x),line(q.y,7.6,.14,f.y)); } }
   if(vW.w==13.){ o=vec4(last(a*(.62+.45*max(dot(n,uSun),0.))+a*uEve*.35,vP,vO.y),1.); return; }
   if(vW.w==20.) ao=.96; o=vec4(last(shade(a,n,ao,mix(shadow(vP,n),1.,vU.x)),vP,vO.y),1.); }`;
   // the walls: brick in its courses, and eight kinds of window, drawn by the card itself so that they stay sharp at any distance
