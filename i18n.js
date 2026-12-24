@@ -319,12 +319,11 @@
     try { localStorage.setItem('v-lang', lang) } catch (e) {}
     dispatchEvent(new Event('veritas-lang')); dispatchEvent(new Event('resize'));
   }
-  // the change: the words step back, change, and come back. The block you are reading stays where it is on the screen.
-  const swap = lang => { const root = document.documentElement; if (root.lang === lang || root.classList.contains('lang-swap')) return;
-    const mark = [...document.querySelectorAll('main > section, footer')].find(x => x.getBoundingClientRect().bottom > 100), top = mark ? mark.getBoundingClientRect().top : 0;
-    root.classList.add('lang-swap');
-    setTimeout(() => { set(lang); requestAnimationFrame(() => { if (mark) scrollTo({ top: scrollY + mark.getBoundingClientRect().top - top, behavior: 'instant' });
-      root.classList.remove('lang-swap'); root.classList.add('lang-in'); setTimeout(() => root.classList.remove('lang-in'), 700) }) }, 250) };
+  // the change is at once (24 Dec 2026, his word: "instant, and we don't refresh the page"): no wait, no fade, and what one is reading stays where it is on the screen
+  const swap = lang => { if (document.documentElement.lang === lang) return; const y = scrollY;
+    const held = y > 40 && [...document.querySelectorAll('main h1,main h2,main h3,main p,main li,main figure,footer p')].find(e => { const r = e.getBoundingClientRect(); return r.height && r.top >= 70 && r.top < innerHeight * .8 }), top = held && held.getBoundingClientRect().top;
+    const keep = () => { if (held) { const d = held.getBoundingClientRect().top - top; if (Math.abs(d) > .5) scrollBy({ top: d, behavior: 'instant' }) } };
+    set(lang); keep(); requestAnimationFrame(keep) };
   document.addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if (b) { e.preventDefault(); swap(b.dataset.lang) } });
   // the first visit opens in the language of the visitor's browser (German for a browser set to German); after that, the choice made with the switch is kept
   let saved = (/[?&]lang=(de|en)\b/.exec(location.search) || [])[1] || null; if (!saved) try { saved = localStorage.getItem('v-lang') } catch (e) {} // first visit: German in Germany only, English everywhere else (his rule of 26 Nov 2026). The page has no server, so "in Germany" is read

@@ -86,8 +86,10 @@
   const pace = (e, r) => { if (r.bottom < 0) e.classList.add('still'); else if (run > 2.2 && performance.now() - rt < 140) e.classList.add('quick') };
   const LINES = '.t-title,.t-lead,.t-line';
   const show = (e, r) => { if (r) pace(e, r); if (!calm && !e.classList.contains('still') && e.matches(LINES) && !e.classList.contains('in') && cut(e)) { requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('in'))) } else e.classList.add('in') };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); show(e.target, e.boundingClientRect) } }), { rootMargin: '200000px 0px -8% 0px', threshold: .08 });   // (what the page has jumped over counts as seen)
-  $$('.reveal,.draw').forEach(e => io.observe(e));
+  const came = (es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); show(e.target, e.boundingClientRect) } });
+  const io = new IntersectionObserver(came, { rootMargin: '200000px 0px -8% 0px', threshold: .08 });   // (what the page has jumped over counts as seen)
+  const ioTop = new IntersectionObserver(came, { rootMargin: '200000px 0px 0px 0px' });   // the opening of a page shows whole (24 Dec 2026: its button, low on a phone, stayed hidden until one scrolled)
+  $$('.reveal,.draw').forEach(e => (e.closest('.top2') ? ioTop : io).observe(e));
   // photographs fade in with a slight lift once they are there; those of one row follow each other from the left. Thin lines draw themselves.
   if (!calm) { const bare = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const f = e.target, im = $('img', f); bare.unobserve(f); pace(f, e.boundingClientRect);
       const go = () => { f.style.setProperty('--d', Math.round(f.getBoundingClientRect().left / innerWidth * 260) + 'ms'); f.classList.add('in'); setTimeout(() => { f.classList.remove('soft', 'in', 'quick', 'still'); f.style.removeProperty('--d') }, 2300) };
@@ -196,12 +198,12 @@
       if (!t || e.textContent.trim().split(/\s+/).length < 6) return; const v = t.nodeValue.replace(/(\S+) (\S+)(\s*)$/, (m, a, b, z) => a.length + b.length < 22 ? a + '\u00a0' + b + z : m); if (v !== t.nodeValue) t.nodeValue = v }) };
   // a title keeps the one size of the site; only a word longer than its column (German has a few on a phone) makes it as much smaller as it needs
   const fit1 = e => { if (e.classList.contains('cut')) return; e.style.fontSize = ''; const w = e.clientWidth; if (w && e.scrollWidth > w + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * w / e.scrollWidth * 10) / 10 + 'px' };
-  const fit = () => { joined(); $$('.t-title,.top2 h1,.top2 .t-brush').forEach(fit1) };
+  // the round sign of an opening, on a phone: where the words come up to it, it takes the room that is left above them, and leaves when that is too little (24 Dec 2026: it ran into the name on short phones)
+  const sit = () => $$('.top2 .spin').forEach(m => { m.style.width = m.style.top = m.style.display = ''; const t = m.parentElement.querySelector('.t-brush'); if (innerWidth > 820 || !t) return;
+    const low = t.offsetParent.offsetTop + t.offsetTop - 16, full = m.offsetWidth; if (m.offsetTop + full / 2 <= low) return; const w = Math.min(full, low - 84); if (w < 96) m.style.display = 'none'; else { m.style.width = w + 'px'; m.style.top = low - w / 2 + 'px' } });
+  const fit = () => { joined(); $$('.t-title,.top2 h1,.top2 .t-brush').forEach(fit1); sit() };
   fit(); snap(); addEventListener('veritas-lang', () => { fit(); snap(); scroll() }); (D.fonts ? D.fonts.ready : Promise.resolve()).then(fit); let fw = innerWidth; addEventListener('resize', () => { if (innerWidth !== fw) { fw = innerWidth; fit() } });
 
-  // going to another page: this one fades out, the next one fades in
-  D.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return; const href = a.getAttribute('href');
-    if (!/^[\w-]+\.html(#.*)?$/.test(href) || href.split('#')[0] === (location.pathname.split('/').pop() || 'index.html')) return; });
   // the next page opens as a circle out of the word that was pressed: its place is handed on (read by the small script in the head of each page, used by @view-transition in the style file)
   addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || !e.isTrusted) return; const r = a.getBoundingClientRect(), k = e.clientX || e.clientY; try { sessionStorage.setItem('v-from', [k ? e.clientX : r.left + r.width / 2, k ? e.clientY : r.top + r.height / 2].map(Math.round).join()) } catch (x) {} }, true);
   addEventListener('pageshow', () => body.classList.remove('leaving'));
@@ -221,7 +223,7 @@
 
   addEventListener('pageshow', e => { if (e.persisted) held = false; scroll() }); D.addEventListener('visibilitychange', scroll);   // the ink of the menu bar is set again whenever the page is shown
   // the next page is fetched as soon as the pointer comes near its link, so that it is there at once; and its first picture is fetched ahead
-  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) { const sp = D.createElement('script'); sp.type = 'speculationrules'; sp.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: '.bar a, .nav a.sign, a.sbtn[href$=".html"]' }, eagerness: 'moderate' }] }); D.head.append(sp) }
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) { const sp = D.createElement('script'); sp.type = 'speculationrules'; sp.textContent = JSON.stringify({ prefetch: [{ where: { selector_matches: '.bar a, .nav a.sign, a.sbtn:not([href*=":"]):not([href^="#"])' }, eagerness: 'moderate' }] }); D.head.append(sp) }
   const small = innerWidth * (devicePixelRatio || 1) <= 1300, slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));   // a phone takes the phone-size copies (img/place/m); a visitor who saves data takes none in advance
   if (!slow) addEventListener('load', () => setTimeout(() => ['b7_140', 'aerial_0', 'b4roof_038', 'b13_132', 'epp_9195'].forEach(n => { new Image().src = `img/place/${small ? 'm/' : ''}${n}.jpg` }), 2500));
 })();
@@ -238,7 +240,7 @@
     <fieldset class="nl-pick"><legend>I am interested in</legend>${box('News from VERITAS')}${box('Events and Club')}${box('Spaces to rent')}${['Offices and Co-working', 'Work Spaces', 'Conference Hall', 'Light Industry'].map(v => box(v, 1)).join('')}${box('Invest')}</fieldset>
     <div class="nl-send"><label class="nl-mail"><span>E-Mail *</span><input type="email" name="E-Mail" required autocomplete="email"></label>
       <button class="sbtn nl-go" type="submit"><span>Sign up</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></button>
-      <p>You can withdraw your consent at any time with the unsubscribe link in each newsletter</p><a href="privacy.html">Privacy Policy</a></div></div></form>`;
+      <p>You can withdraw your consent at any time with the unsubscribe link in each newsletter</p><a href="privacy">Privacy Policy</a></div></div></form>`;
   D.body.append(el);
   const all = [...el.querySelectorAll('input[type=checkbox]')], parent = all[2], kids = all.slice(3, 7);
   parent.addEventListener('change', () => kids.forEach(k => k.checked = parent.checked)); kids.forEach(k => k.addEventListener('change', () => parent.checked = kids.some(x => x.checked)));

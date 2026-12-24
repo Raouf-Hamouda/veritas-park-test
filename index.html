@@ -8,7 +8,7 @@
 <title>VERITAS, a place where ideas take action</title>
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" href="fonts/VHead.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/VBrush.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="veritas.css?v=134">
+<link rel="stylesheet" href="veritas.css?v=138">
 <script>try{var s=sessionStorage,r=document.documentElement,f=(s.getItem('v-from')||'').split(',').map(Number);s.removeItem('v-from');if(s.getItem('v-bar')==='b')r.classList.add('scrolled');if(f.length>1){var y=r.style;y.setProperty('--vx',f[0]+'px');y.setProperty('--vy',f[1]+'px');y.setProperty('--vr',Math.ceil(Math.hypot(Math.max(f[0],innerWidth-f[0]),Math.max(f[1],innerHeight-f[1])))+'px')}}catch(e){}</script>
 </head>
 <!-- VERITAS, the home page. Written by hand, 22 Nov 2026 (round 3). No build script makes this file.
@@ -20,7 +20,7 @@
 <div class="gate" aria-hidden="true"><svg data-symbol viewBox="-40 -40 80 80"></svg></div>
 
 <header class="head">
-  <a class="logo" href="index.html" aria-label="VERITAS, home">
+  <a class="logo" href="./" aria-label="VERITAS, home">
     <i class="mk"></i>
     <svg class="clock" viewBox="0 0 296 296.01" aria-hidden="true">
       <line class="hand" x1="148" y1="148.005" x2="148" y2="104.08" stroke="currentColor" stroke-width="5.04"/>
@@ -28,12 +28,12 @@
     </svg>
   </a>
   <nav class="bar" aria-label="Pages">
-    <a href="rent.html">Rent</a>
-    <a href="events.html">Events</a>
-    <a href="invest.html">Invest</a>
-    <a href="about.html">About</a>
-    <a href="news.html">News</a>
-    <a href="contact.html">Contact</a>
+    <a href="rent">Rent</a>
+    <a href="events">Events</a>
+    <a href="invest">Invest</a>
+    <a href="about">About</a>
+    <a href="news">News</a>
+    <a href="contact">Contact</a>
   <span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span>
   </nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -42,12 +42,12 @@
 <!-- the menu of a phone: wall signs -->
 <nav class="nav dark" id="nav" aria-label="Menu" inert>
   <ul>
-    <li><a class="sign one" href="rent.html" style="--i:0"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22.3 97.7V42.3a20 20 0 1 1 .1 0"/><path pathLength="1" d="M22.3 65H42"/><path pathLength="1" d="M22.3 81H42"/><path pathLength="1" d="M15.3 22.3H29.3"/></svg><span>Rent</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="events.html" style="--i:1"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V14H97.7V97.7Z"/><path pathLength="1" d="M2.3 40H97.7"/><path pathLength="1" d="M27 2.3V25"/><path pathLength="1" d="M73 2.3V25"/></svg><span>Events</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="invest.html" style="--i:2"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V69"/><path pathLength="1" d="M27 97.7V48"/><path pathLength="1" d="M51.7 97.7V26"/><path pathLength="1" d="M76.4 97.7V4"/></svg><span>Invest</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="about.html" style="--i:3"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V73.9H26V50H49.8V26.1H73.7V2.3H97.7"/></svg><span>About</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="news.html" style="--i:4"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V2.3H72V97.7"/><path pathLength="1" d="M17 40V18H57.4V40Z"/><path pathLength="1" d="M17 56H57.4"/><path pathLength="1" d="M17 72H42"/></svg><span>News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="contact.html" style="--i:5"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V34H97.7V97.7"/><path pathLength="1" d="M2.3 34L50 66L97.7 34"/></svg><span>Contact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="rent" style="--i:0"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22.3 97.7V42.3a20 20 0 1 1 .1 0"/><path pathLength="1" d="M22.3 65H42"/><path pathLength="1" d="M22.3 81H42"/><path pathLength="1" d="M15.3 22.3H29.3"/></svg><span>Rent</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="events" style="--i:1"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V14H97.7V97.7Z"/><path pathLength="1" d="M2.3 40H97.7"/><path pathLength="1" d="M27 2.3V25"/><path pathLength="1" d="M73 2.3V25"/></svg><span>Events</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="invest" style="--i:2"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V69"/><path pathLength="1" d="M27 97.7V48"/><path pathLength="1" d="M51.7 97.7V26"/><path pathLength="1" d="M76.4 97.7V4"/></svg><span>Invest</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="about" style="--i:3"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V73.9H26V50H49.8V26.1H73.7V2.3H97.7"/></svg><span>About</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="news" style="--i:4"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V2.3H72V97.7"/><path pathLength="1" d="M17 40V18H57.4V40Z"/><path pathLength="1" d="M17 56H57.4"/><path pathLength="1" d="M17 72H42"/></svg><span>News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="contact" style="--i:5"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V34H97.7V97.7"/><path pathLength="1" d="M2.3 34L50 66L97.7 34"/></svg><span>Contact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
   </ul>
   <div class="foot"><a href="https://www.instagram.com/veritas.park/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/veritaspark/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:contact@veritas-park.eu">contact@veritas-park.eu</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></div>
 </nav>
@@ -77,8 +77,8 @@
     <div class="c" style="--s:7;--sp:6">
       <h1>A place where ideas<br><span class="pill">take action</span></h1>
       <div class="sbtns">
-        <a class="sbtn" href="rent.html#spaces"><span>See Spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a>
-        <a class="sbtn" href="contact.html"><span>Get in touch</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a>
+        <a class="sbtn" href="rent#spaces"><span>See Spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a>
+        <a class="sbtn" href="contact"><span>Get in touch</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a>
       </div>
     </div>
     <div class="c" style="--s:5;--sp:6">
@@ -125,12 +125,12 @@
   <div class="aud-g">
     <h2 class="t-title reveal">What can we offer you?</h2>
     <ul>
-      <li data-hue="brown"><a class="aud-r on" href="rent.html#spaces"><img class="up" src="img/place/m/b7_140.jpg" srcset="img/place/m/b7_140.jpg 1280w, img/place/b7_140.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Companies and makers</h3><p>Halls from 500 m² and offices from 100 m². Some are available now, the renovated ones follow from 2027.</p><span class="sbtn s"><span>See Spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
-      <li data-hue="red"><a class="aud-r" href="events.html#host"><img src="img/place/m/b14_01.jpg" srcset="img/place/m/b14_01.jpg 1280w, img/place/b14_01.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Event organisers</h3><p>Places indoors and outdoors for conferences, concerts and performances.</p><span class="sbtn s"><span>Plan Your Event</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
-      <li data-hue="violet"><a class="aud-r" href="contact.html#form"><img src="img/place/m/epp_9020.jpg" srcset="img/place/m/epp_9020.jpg 1280w, img/place/epp_9020.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Artists</h3><p>A hall, a wall or the courtyard for your work at the VERITAS Kultursommer 2027.</p><span class="sbtn s"><span>Take Part</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
-      <li data-hue="purple"><a class="aud-r" href="invest.html#deck"><img src="img/place/m/aerial_0.jpg" srcset="img/place/m/aerial_0.jpg 1280w, img/place/aerial_0.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Investors</h3><p>Listed buildings on 16 hectares, between Berlin and Hamburg.</p><span class="sbtn s"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
+      <li data-hue="brown"><a class="aud-r on" href="rent#spaces"><img class="up" src="img/place/m/b7_140.jpg" srcset="img/place/m/b7_140.jpg 1280w, img/place/b7_140.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Companies and makers</h3><p>Halls from 500 m² and offices from 100 m². Some are available now, the renovated ones follow from 2027.</p><span class="sbtn s"><span>See Spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
+      <li data-hue="red"><a class="aud-r" href="events#host"><img src="img/place/m/b14_01.jpg" srcset="img/place/m/b14_01.jpg 1280w, img/place/b14_01.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Event organisers</h3><p>Places indoors and outdoors for conferences, concerts and performances.</p><span class="sbtn s"><span>Plan Your Event</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
+      <li data-hue="violet"><a class="aud-r" href="contact#form"><img src="img/place/m/epp_9020.jpg" srcset="img/place/m/epp_9020.jpg 1280w, img/place/epp_9020.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Artists</h3><p>A hall, a wall or the courtyard for your work at the VERITAS Kultursommer 2027.</p><span class="sbtn s"><span>Take Part</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
+      <li data-hue="purple"><a class="aud-r" href="invest#deck"><img src="img/place/m/aerial_0.jpg" srcset="img/place/m/aerial_0.jpg 1280w, img/place/aerial_0.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Investors</h3><p>Listed buildings on 16 hectares, between Berlin and Hamburg.</p><span class="sbtn s"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
       <li data-hue="blue"><a class="aud-r" href="mailto:contact@veritas-park.eu?subject=Partnership%20with%20Veritas%20Park"><img src="img/place/m/b13_132.jpg" srcset="img/place/m/b13_132.jpg 1280w, img/place/b13_132.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Sponsors and partners</h3><p>Support the Kultursommer or a project on the site. Tell us what you have in mind.</p><span class="sbtn s"><span>Become a Partner</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
-      <li data-hue="turquoise"><a class="aud-r" href="news.html"><img src="img/place/m/b7_213.jpg" srcset="img/place/m/b7_213.jpg 1280w, img/place/b7_213.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Press and media partners</h3><p>Read what has been reported so far, or write to our spokesperson, Florian Uthoff.</p><span class="sbtn s"><span>Read the News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
+      <li data-hue="turquoise"><a class="aud-r" href="news"><img src="img/place/m/b7_213.jpg" srcset="img/place/m/b7_213.jpg 1280w, img/place/b7_213.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Press and media partners</h3><p>Read what has been reported so far, or write to our spokesperson, Florian Uthoff.</p><span class="sbtn s"><span>Read the News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
       <li data-hue="green"><a class="aud-r" href="#region"><img src="img/place/m/b4roof_019.jpg" srcset="img/place/m/b4roof_019.jpg 1280w, img/place/b4roof_019.jpg 2000w" sizes="(max-width:820px) 175px, 78vw" alt="" loading="lazy"><h3>Visitors</h3><p>About an hour by train from Berlin and from Hamburg, then a walk along the river.</p><span class="sbtn s"><span>Plan Your Visit</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></span><svg class="to" viewBox="0 0 100 100" aria-hidden="true"><path d="M100 97.1A96.4 97.1 0 0 1 3.6 0"/><path class="go" pathLength="1" d="M100 92.3A91.6 92.3 0 0 1 8.4 0"/></svg></a></li>
     </ul>
   </div>
@@ -139,10 +139,10 @@
 <!-- ============ LATEST: the Kultursommer and three dates, in the bright colours of the brand book (client's list of edits: "a funky, colourful layout", link to the Kultursommer website: later, when it has its own address).
      To change a tile: its date, its sentence and its link are written here. The gradient and the sun are those of the Kultursommer identity. ============ -->
 <section class="latest white" data-ground="light" id="latest">
-  <div class="pg"><h2 class="t-title reveal">Latest</h2><div class="tx sbtns reveal"><a class="sbtn" href="news.html"><span>All news</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div></div>
+  <div class="pg"><h2 class="t-title reveal">Latest</h2><div class="tx sbtns reveal"><a class="sbtn" href="news"><span>All news</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div></div>
   <div class="lt">
     <article class="lt-ks"><i class="lt-sun" aria-hidden="true"></i><img class="lt-sky" src="img/skyline-1000.webp" srcset="img/skyline-1000.webp 1000w, img/skyline.webp 1800w" sizes="(max-width:820px) 150vw, 70vw" width="1800" height="980" alt="" loading="lazy"><div class="lt-top"><p class="lt-when">May 2027</p><p class="t-body">The first VERITAS Kultursommer opens in the halls of the factory, with exhibitions, music, dance and theatre.</p></div><h3>Kultursommer</h3></article>
-    <article class="lt-t wide" data-hue="softgreen"><figure><img src="img/place/epp_9121.jpg" srcset="img/place/m/epp_9121.jpg 1280w, img/place/epp_9121.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"></figure><h3>21 April 2027</h3><p>The State Garden Show opens in Wittenberge, and VERITAS is part of it.</p><a class="sbtn s" href="events.html"><span>See Events</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></article>
+    <article class="lt-t wide" data-hue="softgreen"><figure><img src="img/place/epp_9121.jpg" srcset="img/place/m/epp_9121.jpg 1280w, img/place/epp_9121.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"></figure><h3>21 April 2027</h3><p>The State Garden Show opens in Wittenberge, and VERITAS is part of it.</p><a class="sbtn s" href="events"><span>See Events</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></article>
     <article class="lt-t" data-hue="violet"><figure><img src="img/place/aerial_0.jpg" srcset="img/place/m/aerial_0.jpg 1280w, img/place/aerial_0.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"></figure><h3>1 Sept 2026</h3><p>Nordkurier reports how Veritas Park and the other large projects in town continue.</p><a class="sbtn s" href="https://www.nordkurier.de/regional/prignitz/veritas-park-laga-und-nedwighafen-so-geht-es-mit-den-grossprojekten-weiter-4823064" target="_blank" rel="noopener"><span>Read the Article</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></article>
     <article class="lt-t" data-hue="ocher"><figure><img src="img/place/b14_01.jpg" srcset="img/place/m/b14_01.jpg 1280w, img/place/b14_01.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"></figure><h3>28 July 2026</h3><p>The Brandenburgische Sommerkonzerte choose the old canteen for a concert.</p><a class="sbtn s" href="https://www.nordkurier.de/regional/prignitz/brandenburgische-sommerkonzerte-zu-gast-im-veritas-park-4749413" target="_blank" rel="noopener"><span>Read the Article</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></article>
   </div>
@@ -197,7 +197,7 @@
   <div class="tx">
     <p class="t-lead reveal" style="--d:60ms">Let’s co-create a place that changes how we live and work, for the better.</p>
     <p class="t-body reveal" style="--d:120ms">At VERITAS we host artists, scientists, engineers and entrepreneurs in the former Singer sewing machine factory of Wittenberge. They work side by side here, and what they try out becomes part of the place.</p>
-    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="about.html"><span>About VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="about"><span>About VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
@@ -207,7 +207,7 @@
   <div class="tx">
     <p class="t-lead reveal" style="--d:60ms">VERITAS is a testbed for the future, inspired by the past.</p>
     <p class="t-body reveal" style="--d:120ms">Inspired by the town’s legacy of innovation, the team behind VERITAS aims to make things that last. We invite communities worldwide to adopt, contribute and evolve further.</p>
-    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="invest.html"><span>Invest in VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="invest"><span>Invest in VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
@@ -217,7 +217,7 @@
   <div class="pg wide"><h2 class="t-title reveal">Gallery</h2></div>
   <div class="mosaic gal">
     <button type="button" class="w" aria-label="Open the picture"><img src="img/place/epp_0945.jpg" srcset="img/place/m/epp_0945.jpg 1280w, img/place/epp_0945.jpg 2000w" sizes="(max-width:820px) 100vw, 34vw" alt="A visitor at a window of the factory" loading="lazy"></button>
-    <a class="gc" data-hue="brown" href="contact.html"><b>The space for big ideas</b><em>Join us!</em></a>
+    <a class="gc" data-hue="brown" href="contact"><b>The space for big ideas</b><em>Join us!</em></a>
     <button type="button" aria-label="Open the picture"><img src="img/place/b13_132.jpg" srcset="img/place/m/b13_132.jpg 1280w, img/place/b13_132.jpg 2000w" sizes="(max-width:820px) 50vw, 17vw" alt="The roof letters from close by" loading="lazy"></button>
     <button type="button" class="w" aria-label="Open the picture"><img src="img/place/b7f4_016.jpg" srcset="img/place/m/b7f4_016.jpg 1280w, img/place/b7f4_016.jpg 2000w" sizes="(max-width:820px) 100vw, 34vw" alt="Sunlight on the floor of building 7" loading="lazy"></button>
     <i class="gc" data-hue="blue" aria-hidden="true"><i class="mk"></i></i>
@@ -254,7 +254,7 @@
     <h2 class="t-title reveal">Wittenberge, on the Elbe</h2>
     <p class="t-lead reveal" style="--d:60ms">One hour by train from Berlin, one hour from Hamburg.</p>
     <p class="t-body reveal" style="--d:120ms">ICE trains stop in Wittenberge, and the Elbe Cycle Route passes through the town. The factory stands beside the Stepenitz, shortly before it flows into the Elbe, with 16 hectares of land around it. In 2027 the town hosts the State Garden Show.</p>
-    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="contact.html"><span>Contact us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bad+Wilsnacker+Str.+48,+19322+Wittenberge" target="_blank" rel="noopener"><span>Directions</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bad+Wilsnacker+Str.+48,+19322+Wittenberge" target="_blank" rel="noopener"><span>Google Maps</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><button class="sbtn" type="button" data-open="town"><span>Photos of the Town</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></button></div>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="contact"><span>Contact us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bad+Wilsnacker+Str.+48,+19322+Wittenberge" target="_blank" rel="noopener"><span>Directions</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><a class="sbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Bad+Wilsnacker+Str.+48,+19322+Wittenberge" target="_blank" rel="noopener"><span>Google Maps</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a><button class="sbtn" type="button" data-open="town"><span>Photos of the Town</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></button></div>
   </div>
 </section>
 
@@ -281,14 +281,14 @@
     <div class="c logo" style="--s:5;--sp:6"><i class="mk"></i></div>
     <div class="c col" style="--s:2;--sp:3;--at:7"><b>VERITAS Park</b><p>Bad Wilsnacker Str. 48<br>19322 Wittenberge</p><p><a href="mailto:contact@veritas-park.eu">contact@veritas-park.eu</a></p></div>
     <div class="c col" style="--s:2;--sp:3"><b>BKLV Management GmbH</b><p>Chausseestraße 36<br>10115 Berlin</p></div>
-    <div class="c col" style="--s:2;--sp:6"><a href="https://www.instagram.com/veritas.park/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/veritaspark/" target="_blank" rel="noopener">LinkedIn</a><p><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy Policy</a></p><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></div>
+    <div class="c col" style="--s:2;--sp:6"><a href="https://www.instagram.com/veritas.park/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/veritaspark/" target="_blank" rel="noopener">LinkedIn</a><p><a href="imprint">Imprint</a><a href="privacy">Privacy Policy</a></p><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></div>
   </div>
 </footer>
 
-<script src="veritas.js?v=84"></script>
+<script src="veritas.js?v=86"></script>
 <script src="symbol.js?v=43"></script>
 <script src="de.js?v=31"></script>
-<script src="i18n.js?v=66" defer></script>
+<script src="i18n.js?v=68" defer></script>
 <script src="hero.js?v=40" defer></script>
 <script src="wheel.js?v=38" defer></script>
 <script src="map.js?v=6" defer></script>

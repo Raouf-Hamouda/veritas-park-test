@@ -12,13 +12,13 @@
 (() => {
   const stages = document.querySelectorAll('[data-urbanotop]'); if (!stages.length) return;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, step = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v) };
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, DIR = 'model/', VER = '?v=1';
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, DIR = 'model/', VER = '?v=2';
   const lin = h => [1, 3, 5].map(i => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4 }), blend = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
   const inside = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c };
 
   /* ---------- what is said of the place (names, uses and lists: the live site and its plan) */
   const ZONES = [
-    { id: 'factory', hue: 'turquoise', bright: '#5FD1E1', name: 'Future Factory', text: 'Offices, Restaurants, Co-working spaces, Conference Center, Hotel', at: [[50, -14, 21], [-20, -76, 21], [-160, -30, 9]] },
+    { id: 'factory', hue: 'turquoise', bright: '#5FD1E1', name: 'Future Factory', text: 'Offices, Restaurants, Co-working spaces, Conference Center, Hotel', at: [[50, -14, 17], [-20, -76, 21], [-160, -30, 9]] },
     { id: 'culture', hue: 'ocher', bright: '#FFFF80', name: 'Art & Culture Hub', text: 'Museum, Artist Studios, Sports, Events, Music, Restaurant, Cafés', at: [[32, -178, 14], [66, -140], [-60, -170], [-88, -158]] },
     { id: 'creative', hue: 'brown', bright: '#FF6633', name: 'Creative Quarter', text: 'Serviced Apartments, Laboratories, Workshops', at: [[-66, 66], [-110, 40], [30, 82]] },
     { id: 'park', hue: 'green', bright: '#58B560', name: 'Sustainable Park', text: 'Serviced Apartments, Green space', at: [[-232, -88], [-196, -120], [-206, -60], [-178, -150]] },
@@ -198,7 +198,7 @@ void main(){ vec4 c=texture(uPic,vU*uUse); if(c.a>.995){ o=vec4(c.rgb,1.); retur
     const tag = (cls, words, at, go) => { const el = document.createElement('button'); el.type = 'button'; el.className = 'urb-tag ' + cls; el.tabIndex = -1; const s = document.createElement('span'); s.textContent = words; el.append(s); el.addEventListener('click', go); tags.append(el); return { el, s, at, w: 0, h: 0, L: 0, l: 0, side: 1, on: false } };
     const zoneTags = plan ? [] : ZONES.filter(z => !z.off).map(z => { const t = tag('q', z.name, z.at[0], () => choose({ zone: z.id })); t.spots = z.at; t.off = 0; t.el.dataset.hue = z.hue; t.el.addEventListener('pointerenter', () => hover({ zone: z.id })); t.el.addEventListener('pointerleave', () => hover(null)); return t });
     const numTags = plan ? NUMBERS.map(([n, x, y]) => { const b = n === '101-113' ? '110' : n; return { ...tag('n', n, [x, y, 0], () => SAID[b] && choose({ b })), b } }) : [];
-    const floorTags = FLOORS.slice(0, 7).map(([, sheet, mark], i) => ({ ...tag('f', mark, null, () => { location.href = 'contact.html#form' }), f: 6 - i }));   // the same marks as in the card
+    const floorTags = FLOORS.slice(0, 7).map(([, sheet, mark], i) => ({ ...tag('f', mark, null, () => { location.href = 'contact#form' }), f: 6 - i }));   // the same marks as in the card
 
     const riverTag = tag('w', 'Stepenitz', [0, -216, 0], () => {}); riverTag.el.disabled = true; const RIVER = [[0, -221], [60, -219], [-60, -225], [120, -217], [190, -208], [-120, -230]];   // the river beside the factory (OpenStreetMap, read on 24 Dec 2026); the Elbe is a short way downstream, outside the model
 
@@ -213,8 +213,8 @@ void main(){ vec4 c=texture(uPic,vU*uUse); if(c.a>.995){ o=vec4(c.rgb,1.); retur
     const frame = (pts, az, el, pad) => { const [r, u, b] = basis(az, el), m = [0, 1, 2].map(i => pts.reduce((q, p) => q + p[i], 0) / pts.length), fw = (W - area.l - area.r) * pad, fh = (H - area.t - area.b) * pad; let s = 1;
       for (let n = 0; n < 7; n++) { const D0 = H / s / 2 / FOV; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of pts) { const q = p.map((c, i) => c - m[i]), k = s * D0 / Math.max(D0 * .2, D0 - (q[0] * b[0] + q[1] * b[1] + q[2] * b[2])), X = (q[0] * r[0] + q[1] * r[1]) * k, Y = (q[0] * u[0] + q[1] * u[1] + q[2] * u[2]) * k; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y) }
         const cx = (x0 + x1) / 2 / s, cy = (y0 + y1) / 2 / s; for (let i = 0; i < 3; i++) m[i] += r[i] * cx + u[i] * cy; s = clamp(s * Math.min(fw / (x1 - x0), fh / (y1 - y0)), .3, 16) } return { az, el, lz: Math.log(s), x: m[0], y: m[1], z: m[2] } };
-    const WHOLE = [[-214, -50, 0], [-186, -128, 0], [-60, -200, 0], [250, -150, 0], [318, -64, 0], [215, 128, 0], [-150, 60, 0], [0, 0, 57]], HEART = [[-140, -20, 0], [-118, -140, 0], [80, -178, 0], [128, -20, 0], [0, 0, 57], [60, 60, 0]], ALL = () => D.zones.flat().map(p => [...p, 0]);
-    const homeView = () => plan ? frame(ALL(), 0, 1.33, .96) : narrow() ? frame(HEART, -.62, .66, 1.04) : frame(WHOLE, -.8, .54, 1);
+    const WHOLE = [[-214, -50, 0], [-186, -128, 0], [-60, -200, 0], [250, -150, 0], [318, -64, 0], [215, 128, 0], [-150, 60, 0], [0, 0, 57]], HEART = [[-131, -12, 34], [-140, -20, 0], [-118, -140, 0], [80, -178, 0], [128, -20, 0], [0, 0, 57], [60, 60, 0]], ALL = () => D.zones.flat().map(p => [...p, 0]);
+    const homeView = () => plan ? frame(ALL(), 0, 1.33, .96) : narrow() ? frame(HEART, -.98, .62, 1) : frame(WHOLE, -1.02, .52, 1);
     const box3 = (p, h) => p.flatMap(([x, y]) => [[x, y, 0], [x, y, h]]), named = n => D.picks.find(b => b.n === n);
     const around = p => { const c = D.sign ? Math.cos(D.sign.a) : 1, s = D.sign ? Math.sin(D.sign.a) : 0, q = p.map(([x, y]) => [x * c + y * s, y * c - x * s]), X = q.map(a => a[0]), Y = q.map(a => a[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), mx = (x0 + x1) / 2, my = (y0 + y1) / 2; return [[mx * c - my * s, mx * s + my * c, (x1 - x0) / 2 + 1.4, (y1 - y0) / 2 + 1.4], c, s] };
 
@@ -225,7 +225,7 @@ void main(){ vec4 c=texture(uPic,vU*uUse); if(c.a>.995){ o=vec4(c.rgb,1.); retur
       card.dataset.hue = z.hue; card.querySelector('h3').textContent = said ? say(said[0]) : z.name; const text = said ? said[1] : z.text; $('.urb-text').textContent = text ? say(text) : ''; $('.urb-text').hidden = !text; $('.urb-back').hidden = !said; $('.urb-back span').textContent = z.name;
       const p = PIC[said ? chosen.b : z.id], im = pic.firstChild, src = p && `img/place/m/${p[0]}.jpg`; pic.hidden = !p; if (p && im.getAttribute('src') !== src) { im.classList.remove('in'); im.src = src; im.style.objectPosition = p[1] || ''; const mine = src; im.decode().catch(() => 0).then(() => { if (im.getAttribute('src') === mine) im.classList.add('in') }) }
       const sub = $('.urb-sub'); sub.innerHTML = ''; const row = (mark, words, href, go) => { const li = document.createElement('li'), a = document.createElement(href ? 'a' : 'button'); if (href) a.href = href; else { a.type = 'button'; a.addEventListener('click', go) } const i = document.createElement('i'); i.textContent = mark; a.append(i, words); li.append(a); sub.append(li); return a };
-      if (said && chosen.b === '13') FLOORS.forEach(([name, sheet, mark], k) => { const a = row(mark, say(name), 'contact.html#form'), t = floorTags[k]; if (t) for (const [e, on] of [['pointerenter', true], ['pointerleave', false]]) a.addEventListener(e, () => t.el.classList.toggle('hot', on)) }); else if (!said) Object.keys(SAID).filter(n => ZONES[D ? D.picks.find(b => b.n === n)?.zone : -1] === z).forEach(n => row(/^\d+$/.test(n) && n !== '110' ? n : '', say(SAID[n][0]), '', () => choose({ b: n })));
+      if (said && chosen.b === '13') FLOORS.forEach(([name, sheet, mark], k) => { const a = row(mark, say(name), 'contact#form'), t = floorTags[k]; if (t) for (const [e, on] of [['pointerenter', true], ['pointerleave', false]]) a.addEventListener(e, () => t.el.classList.toggle('hot', on)) }); else if (!said) Object.keys(SAID).filter(n => ZONES[D ? D.picks.find(b => b.n === n)?.zone : -1] === z).forEach(n => row(/^\d+$/.test(n) && n !== '110' ? n : '', say(SAID[n][0]), '', () => choose({ b: n })));
       sub.hidden = !sub.children.length; card.scrollTop = 0; look() }
     function choose(c) {   // nothing: the whole site. A quarter. A building in its quarter
       if (c && c.b && D) c = { zone: ZONES[named(c.b).zone].id, b: c.b }; chosen = c; hot = null; fade.hotTo = 0; into = !!c; show(); zoneK.forEach((k, i) => { k.paleTo = c && ZONES[i].id !== c.zone ? 1 : 0; k.glowTo = c && ZONES[i].id === c.zone ? (c.b ? .55 : 1) : 0 }); fade.openTo = c && c.b === '13' ? 1 : 0; fade.spotTo = c && c.b ? 1 : 0;
