@@ -1429,3 +1429,147 @@ body.v{--s-big:clamp(58px,7.2vw,138px);--s-title:clamp(34px,5vw,96px);--s-line:c
 .t-small,.ph figcaption,.years .src,.nw-src,.nlv-s,.footer .col,.nl-send p,.nl-send a,.lb figcaption,.lang,.footer .lang,.vm-src{font:400 var(--s-small)/1.5 var(--text);letter-spacing:0}
 .nw-src,.nlv label span{font-weight:600}.nlv label span{font:600 var(--s-text)/1 var(--text)}.lang,.footer .lang{font-weight:500;line-height:1}
 .sbtn.s,.scrolled .bar a,.vm-names span{font-size:var(--s-small)}
+
+/* ============================================================ ROUND 28 (24 Dec 2026): the client's list of edits (working document "Veritas Park website feedback").
+   New blocks: what we offer (.aud), Latest (.lt), the Kultursommer band (.ev-ks), the gallery with its colours (.gal), today and renderings (.cur), Chaussee36 (.c36),
+   the quarter of an hour (.q15), the picture from the air (.fly), the global goals (.goals), the dates (.dates), the pictures of the town (.town). Type: only the sizes of "THE TEXT OF THE SITE". */
+
+/* what can we offer you: the picture stays, the rows pass */
+.aud .pg.wide{padding-bottom:calc(var(--row)*.4)}
+.aud-g{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);padding:0 var(--m) calc(var(--row)*.95)}
+.aud-pic{grid-column:1/7;position:sticky;top:calc(66px + var(--g));height:calc(100vh - 66px - 2*var(--g));height:calc(100svh - 66px - 2*var(--g));min-height:400px;overflow:hidden;background:var(--h-pastel);align-self:start;isolation:isolate}
+.aud-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}.aud-pic img.on{visibility:visible}
+.aud-g ul{grid-column:7/13;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.aud-r{display:block;position:relative;padding:calc(var(--row)*.27) 0 calc(var(--row)*.25) calc(var(--row)*.27);color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.aud-r::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--ramp);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s var(--out)}.aud-r.on::before{transform:none}
+.aud-r img{display:none}
+.aud-r h3{font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase;text-wrap:balance}
+.aud-r p{font:400 var(--s-text)/1.5 var(--text);max-width:33em;margin-top:.45em;text-wrap:pretty}
+.aud-r .sbtn{margin-top:calc(var(--l)*.62)}
+@media(hover:hover) and (pointer:fine){.aud-r:hover .sbtn::before,.lt-t:hover .sbtn::before{transform:none;transition:transform .42s var(--out)}.aud-r:hover .sbtn .curve .go{stroke-dashoffset:0;transition:stroke-dashoffset .28s var(--out) .22s}}
+@media(max-width:820px){
+  .aud-g{display:block}.aud-pic{display:none}
+  .aud-r{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;padding:20px 0 18px}.aud-r::before{display:none}
+  .aud-r img{display:block;grid-row:1/4;width:92px;height:116px;object-fit:cover}.aud-r .sbtn{justify-self:start;max-width:100%;margin-top:12px}
+}
+
+/* the light of the Kultursommer: its gradient and its sun, from the identity of the festival */
+.lt-ks,.ev-ks{position:relative;overflow:hidden;isolation:isolate;color:#000;background:linear-gradient(180deg,#8E7FFD 0,#8E7FFD 14%,#C9C3FA 32%,#EFE9F4 46%,#FFE3D8 58%,#FF9B78 72%,#FF6633 86%,#FF6633 100%)}
+.lt-ks::after,.ev-ks::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/grain.png);opacity:.5;mix-blend-mode:soft-light;pointer-events:none}
+.lt-sun{position:absolute;z-index:-1;width:var(--sun,170px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#FF6633 0,#FF6633 16%,#FFE3D8 44%,#D9D4FA 60%,#8E7FFD 84%)}
+
+/* Latest: four tiles without a gap, from edge to edge */
+.latest .pg{align-items:end}.latest .pg>.sbtns{margin:0;display:flex;justify-content:flex-end}
+.lt{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.12fr);min-height:max(600px,calc(100vh - 66px));min-height:max(600px,calc(100svh - 66px))}
+.lt-ks{grid-row:1/3;container-type:inline-size;display:flex;flex-direction:column;padding:calc(var(--row)*.36) var(--m) calc(var(--row)*.4);--sun:26cqw}
+.lt-ks>.lt-sun{right:12cqw;bottom:calc(var(--row)*.4 + var(--l) + 15cqw)}
+.lt-when{text-transform:uppercase;font:400 var(--s-title)/1 var(--head);letter-spacing:.004em;word-spacing:.05em}.lt-top .t-body{margin-top:.8em;max-width:27em}
+.lt-ks h3{font:400 12cqw/.9 var(--head);letter-spacing:0;text-transform:uppercase;white-space:nowrap;margin-top:auto;margin-left:-.03em}.lt-ks .sbtns{margin-top:calc(var(--l)*1.1)}
+.lt-t{position:relative;overflow:hidden;isolation:isolate;background:var(--h-bright);color:#000;padding:calc(var(--row)*.3);display:flex;flex-direction:column;align-items:flex-start}
+.lt-t.wide{grid-column:2/4}
+.lt-t h3{font:400 var(--s-lead)/1.06 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase}.lt-t.wide h3{font-size:var(--s-line)}
+.lt-t p{font:400 var(--s-text)/1.42 var(--text);margin-top:.6em;max-width:23em;text-wrap:pretty}.lt-t .sbtn{margin-top:auto;padding-top:1em}
+.lt-t .mk{position:absolute;z-index:-1;width:108%;right:-46%;bottom:-38%;color:color-mix(in srgb,var(--h-bright) 80%,#fff);animation:lt-turn 90s linear infinite}.lt-t.wide .mk{width:64%;right:-14%;bottom:-58%}
+.lt-t[data-hue=ocher] .mk{color:color-mix(in srgb,var(--h-bright) 84%,var(--h-dark))}
+@keyframes lt-turn{to{transform:rotate(360deg)}}
+@media(max-width:820px){
+  .lt{display:grid;grid-template-columns:1fr;grid-template-rows:none;min-height:0}.lt-ks{grid-row:auto;min-height:min(150vw,620px);padding:28px var(--m) 30px;--sun:34cqw}.lt-ks>.lt-sun{bottom:calc(150px + 11cqw);right:10cqw}
+  .lt-ks h3{font-size:11.7cqw}.lt-t,.lt-t.wide{grid-column:auto;min-height:236px;padding:24px var(--m) 26px}.lt-t .mk{width:74%;right:-22%;bottom:-46%}
+  .latest .pg{display:flex;align-items:flex-start}.latest .pg>.sbtns{justify-content:flex-start}
+}
+
+/* the band that leads to the Kultursommer (Events, News) */
+.ev-ks{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:end;min-height:min(86svh,calc(6.4*var(--row)));padding:calc(var(--row)*.7) var(--m) calc(var(--row)*.62);--sun:clamp(170px,23vw,420px)}
+.ev-ks>div{grid-column:1/9}.ev-ks>.lt-sun{right:calc(var(--m) + 3vw);top:50%;translate:0 -50%}.ev-ks .t-lead{margin-top:calc(var(--l)*.7);max-width:21em}.ev-ks .sbtns{margin-top:calc(var(--l)*1.1)}
+@media(max-width:820px){.ev-ks{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:560px;padding:44px var(--m) 40px;--sun:44vw}.ev-ks>.lt-sun{top:52px;right:var(--m);translate:none}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lt-ks,.ev-ks{view-timeline:--sun block}.lt-sun{animation:sunrise linear both;animation-timeline:--sun;animation-range:entry 20% cover 62%}@keyframes sunrise{from{transform:translateY(74%)}}}}
+
+/* the gallery: rows of six squares, a wide picture takes two; between them the colours of the brand book, with its words and its dial */
+.mosaic.gal{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:0;grid-auto-flow:dense}
+.mosaic.gal>*{grid-column:auto;aspect-ratio:4/5;min-width:0}.mosaic.gal>.w{grid-column:span 2;aspect-ratio:8/5}
+.gc{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--h-bright);color:#000;text-decoration:none;font-style:normal;padding:0 8%}
+.gc b{font:400 var(--s-name)/1.24 var(--head);letter-spacing:.05em;word-spacing:.05em;text-transform:uppercase;max-width:9em;text-wrap:balance}
+.gc em{position:absolute;left:0;right:0;bottom:9%;font:400 var(--s-name)/1 var(--brush);text-transform:uppercase}
+.gc[data-hue=purple]{background:var(--h-dark);color:var(--h-bright)}.gc[data-hue=blue]{color:var(--h-pastel)}.gc[data-hue=softgreen]{color:var(--h-dark)}
+.gc>.mk{width:76%;animation:lt-turn 60s linear infinite}
+a.gc{transition:background .35s var(--out),color .35s var(--out)}@media(hover:hover){a.gc:hover{background:#000;color:var(--h-bright)}}
+@media(max-width:820px){.mosaic.gal{grid-template-columns:1fr 1fr}.mosaic.gal>*{aspect-ratio:1}.mosaic.gal>.w{aspect-ratio:3/2}}
+
+/* the region: Berlin and Hamburg carry the map */
+.vm-names .big.city::before{left:-10px;top:-10px;width:20px;height:20px}
+.vm-names .city span{font-size:clamp(30px,3.5vw,66px);letter-spacing:.02em}.vm-names .city.up span{bottom:22px}.vm-names .city.dn span{top:24px}
+.region .rg-txt .t-title{font-size:calc(var(--s-title)*.88)}.vm-names .city.up span{translate:-14px 0}.region .rg-txt .sbtn span{white-space:nowrap;text-align:left}
+.fld p+p{margin-top:.85em}
+.region .rg-txt .sbtns{display:grid;grid-template-columns:auto auto;justify-content:start;gap:calc(var(--l)*.7) calc(var(--g)*1.6)}
+@media(max-width:820px){.vm-names .big.city::before{left:-7px;top:-7px;width:14px;height:14px}.vm-names .city span{font-size:27px}.region .rg-txt .sbtns{grid-template-columns:1fr}}
+
+/* the pictures of the town */
+.town{box-sizing:border-box;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border:0;padding:calc(var(--row)*.5) var(--m) calc(var(--row)*.7);background:#fff;color:#000;overflow:hidden auto;overscroll-behavior:contain}
+.town::backdrop{background:#000}.town[open]{animation:town-in .42s var(--out)}@keyframes town-in{from{opacity:0;transform:translateY(28px)}}
+.town>.round{position:fixed;z-index:2;right:var(--m);top:18px;background:#fff;color:#000}@media(hover:hover){.town>.round:hover{background:#000;color:#fff}}
+.town-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--row)*.34) var(--g);margin-top:calc(var(--row)*.36)}
+.town figure{margin:0;grid-column:span 4;min-width:0}.town figure:nth-child(1){grid-column:span 8}.town figure:nth-child(3),.town figure:nth-child(4){grid-column:span 6}
+.town img{display:block;width:100%;height:min(58svh,calc(4.3*var(--row)));object-fit:cover;background:var(--h-pastel)}.town figure:nth-child(n+5) img{height:min(40svh,calc(3*var(--row)))}
+.town figcaption{margin-top:.7em}.town figcaption b{display:block;font:600 var(--s-text)/1.35 var(--text)}.town figcaption span{font:400 var(--s-small)/1.5 var(--text);color:var(--soft)}.town figcaption a{color:inherit}
+@media(max-width:820px){.town{padding-top:22px}.town-g{display:block}.town figure+figure{margin-top:26px}.town img,.town figure:nth-child(n+5) img{height:auto;aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){.town[open]{animation:none}.lt-t .mk,.gc>.mk{animation:none}}
+
+/* Rent, Events: today and as it is planned, side by side. The line under each picture says which one it is */
+.cur{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:calc(var(--row)*.34) var(--g);padding:0 var(--m) calc(var(--row)*.9)}
+.cur figure{margin:0;min-width:0}.cur .w4{grid-column:span 4}.cur .w6{grid-column:span 6}.cur .w8{grid-column:span 8}
+.cur img{display:block;width:100%;height:min(56svh,calc(4*var(--row)));object-fit:cover;background:var(--h-pastel)}
+.cur figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1em;margin-top:.7em;font:400 var(--s-small)/1.4 var(--text)}.cur figcaption b{font:600 var(--s-text)/1.4 var(--text)}
+.cur .now span,.cur .rend span{flex:none;display:inline-flex;align-items:center;gap:.5em}.cur .now span::before,.cur .rend span::before{content:"";width:11px;height:11px;box-shadow:inset 0 0 0 1.5px #000}.cur .rend span::before{background:var(--h-bright);box-shadow:none}
+.cur.ev figcaption{display:block}.cur.ev figcaption b,.cur.ev figcaption span{display:block}
+.offers p.sbtns{margin-top:var(--l)}
+.offers article{grid-row:span 5}
+.amen>.pg.lead{padding-bottom:calc(var(--row)*.36)}
+@media(max-width:820px){.cur{display:block}.cur figure+figure{margin-top:26px}.cur img{height:auto;aspect-ratio:3/2}}
+
+/* Chaussee36: ten pictures in rows of one height, none cut */
+.mosaic.c36{display:block}.jr{display:flex;gap:var(--g)}.jr+.jr{margin-top:var(--g)}.mosaic .jr button{flex:var(--a) 1 0;aspect-ratio:var(--a);min-width:0}
+@media(max-width:820px){.mosaic.c36{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);grid-auto-flow:dense}.jr{display:contents}.mosaic .jr button{grid-column:auto;aspect-ratio:4/5}.mosaic .jr .p-table,.mosaic .jr .p-dinner,.mosaic .jr .p-band,.mosaic .jr .p-frames{grid-column:span 2;aspect-ratio:3/2}}
+
+/* Forever evolving and the cycle, on the same wall */
+.wall>.cyc{grid-column:1/-1!important;display:grid;grid-template-columns:subgrid;align-items:center;margin-top:calc(var(--row)*.9)}
+.wall .t-title+.t-body{margin-top:var(--l)}.cyc>.tx{grid-column:1/6}.cyc>.ring8{grid-column:7/13;width:min(100%,84svh)}.cyc .mk{color:#fff}.cyc .t-lead{color:#fff}.cyc .t-body{color:var(--on-dark);margin-top:var(--l)}
+@media(max-width:820px){.wall>.cyc{display:block}.cyc>.ring8{margin-top:calc(var(--row)*.6)}}
+
+/* a quarter of an hour on the dial */
+@property --q{syntax:'<number>';inherits:true;initial-value:90}
+.q15{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:center;padding:calc(var(--row)*.8) var(--m);min-height:min(88svh,calc(6.6*var(--row)))}
+.q15-t{grid-column:1/7}.q15 .t-lead{color:#fff;margin-top:var(--l)}.q15 .t-body{color:var(--on-dark);margin-top:var(--l)}
+.q15-d{grid-column:7/13;position:relative;width:min(64%,60svh);aspect-ratio:1;justify-self:start;margin-left:2%}
+.q15-d .mk{position:absolute;inset:13%;width:auto;color:#fff}.q15-d .arc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--h-bright) calc(var(--q)*1deg),rgba(255,255,255,.1) 0);-webkit-mask:radial-gradient(closest-side,transparent 91%,#000 91.4%);mask:radial-gradient(closest-side,transparent 91%,#000 91.4%)}
+.q15-d ul{list-style:none;margin:0;padding:0}.q15-d li{position:absolute;left:50%;top:50%;white-space:nowrap;font:400 var(--s-name)/1 var(--head);letter-spacing:.022em;text-transform:uppercase;color:#fff;--r:calc(min(60svh,(50vw - var(--m))*.64)*.55);transform:translate(calc(sin(var(--a))*var(--r)),calc(cos(var(--a))*var(--r)*-1 - 50%))}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.q15-d{view-timeline:--q15 block}.q15-d .arc{animation:q15 linear both;animation-timeline:--q15;animation-range:entry 60% cover 52%}@keyframes q15{from{--q:0}to{--q:90}}}}
+@media(max-width:820px){.q15{display:block;padding-block:calc(var(--row)*.9)}.q15-d{width:62vw;margin:calc(var(--row)*.9) 0 0}.q15-d li{--r:34.5vw;font-size:15px}}
+
+/* the site from the air: the picture comes closer with the scroll, until the film of the drone takes its place */
+.fly{position:relative;height:100svh;background:#000}.fly-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.fly img,.fly video{display:block;width:100%;height:100%;object-fit:cover}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.fly{height:190svh;view-timeline:--fly block}.fly img{transform-origin:64% 34%;animation:fly linear both;animation-timeline:--fly;animation-range:cover 8% cover 92%}@keyframes fly{from{transform:scale(1)}to{transform:scale(1.62)}}}}
+
+/* the global goals: five tiles in five colours */
+.goals ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.goals li{background:var(--h-bright);color:#000;padding:calc(var(--row)*.26) calc(var(--row)*.24) calc(var(--row)*.36)}
+.goals b{display:block;font:400 var(--s-big)/.9 var(--head)}.goals h3{font:600 var(--s-text)/1.3 var(--text);margin-top:1.1em;text-wrap:balance}.goals li p{font:400 var(--s-text)/1.42 var(--text);margin-top:.5em;text-wrap:pretty}
+.goals ol{grid-template-rows:auto auto auto}.goals li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+@media(max-width:820px){.goals ol{display:block}.goals li{display:grid;grid-template:auto auto/76px 1fr;column-gap:12px;padding:20px var(--m) 24px}.goals b{grid-row:1/3;font-size:var(--s-big)}.goals h3{margin-top:.2em}}
+@media(min-width:821px) and (max-width:1100px){.goals li{padding-inline:14px}.goals h3,.goals li p{font-size:var(--s-small);overflow-wrap:anywhere;hyphens:auto}}
+
+/* the dates */
+.dates{list-style:none;margin:0 var(--m);padding:0 0 calc(var(--row)*.9)}
+.dates a{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--g);align-items:baseline;padding:calc(var(--row)*.26) 0 calc(var(--row)*.28);border-top:1px solid #000;color:inherit;text-decoration:none;background:linear-gradient(var(--h-bright),var(--h-bright)) 0 100%/0 5px no-repeat;transition:background-size .42s var(--out)}
+.dates li:last-child a{border-bottom:1px solid #000}.dates b{grid-column:1/5;font:400 var(--s-lead)/1.1 var(--head);letter-spacing:.012em;word-spacing:.05em;text-transform:uppercase}
+.dates h3{grid-column:5/9;font:600 var(--s-name)/1.3 var(--text);letter-spacing:-.008em}.dates p{grid-column:9/12;font:400 var(--s-text)/1.45 var(--text)}.dates .curve{grid-column:12/13;justify-self:end;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:7;align-self:center}
+@media(hover:hover){.dates a:hover{background-size:100% 5px}}
+@media(max-width:820px){.dates a{display:block;position:relative;padding:20px 40px 22px 0}.dates h3{margin-top:.5em}.dates p{margin-top:.2em}.dates .curve{position:absolute;right:2px;top:24px}}
+
+.sbtn span{text-align:left}
+/* the name of the river on the model */
+.urb-tag.w{cursor:default;pointer-events:none}.urb-tag.w span{transform:translate(-50%,-50%);background:none;box-shadow:none;font:italic 500 15px/1 var(--text);letter-spacing:.06em;color:#1F5B77;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff}
+/* the text over the region map lets the map be dragged, its buttons stay clickable */
+.region .rg-txt button{pointer-events:auto}
+/* a link to a section: its title stands clear of the bar */
+main>section[id]:not(.region){scroll-margin-top:calc(var(--row)*.45)}
+@media(max-width:820px){main>section.region[id]{scroll-margin-top:34px}}

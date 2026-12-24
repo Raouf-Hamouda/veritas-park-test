@@ -8,7 +8,7 @@
 <title>Rent, VERITAS</title>
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" href="fonts/VHead.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/VBrush.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="veritas.css?v=128">
+<link rel="stylesheet" href="veritas.css?v=129">
 <script>try{var s=sessionStorage,r=document.documentElement,f=(s.getItem('v-from')||'').split(',').map(Number);s.removeItem('v-from');if(s.getItem('v-bar')==='b')r.classList.add('scrolled');if(f.length>1){var y=r.style;y.setProperty('--vx',f[0]+'px');y.setProperty('--vy',f[1]+'px');y.setProperty('--vr',Math.ceil(Math.hypot(Math.max(f[0],innerWidth-f[0]),Math.max(f[1],innerHeight-f[1])))+'px')}}catch(e){}</script>
 </head>
 <!-- VERITAS, the Rent page. Written by hand, 22 Nov 2026 (round 3). Words and pictures: veritas-park.eu/rent. Look: the brand book. -->
@@ -19,16 +19,17 @@
 <header class="head">
   <a class="logo" href="index.html" aria-label="VERITAS, home"><i class="mk"></i>
     <svg class="clock" viewBox="0 0 296 296.01" aria-hidden="true"><line class="hand" x1="148" y1="148.005" x2="148" y2="104.08" stroke="currentColor" stroke-width="5.04"/><line class="hand" x1="148" y1="148.005" x2="148" y2="71.61" stroke="currentColor" stroke-width="5.04"/></svg></a>
-  <nav class="bar" aria-label="Pages"><a href="rent.html" aria-current="page">Rent</a><a href="invest.html">Invest</a><a href="about.html">About</a><a href="news.html">News</a><a href="contact.html">Contact</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></nav>
+  <nav class="bar" aria-label="Pages"><a href="rent.html" aria-current="page">Rent</a><a href="events.html">Events</a><a href="invest.html">Invest</a><a href="about.html">About</a><a href="news.html">News</a><a href="contact.html">Contact</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <nav class="nav dark" id="nav" aria-label="Menu" inert>
   <ul>
     <li><a class="sign one" href="rent.html" style="--i:0" aria-current="page"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22.3 97.7V42.3a20 20 0 1 1 .1 0"/><path pathLength="1" d="M22.3 65H42"/><path pathLength="1" d="M22.3 81H42"/><path pathLength="1" d="M15.3 22.3H29.3"/></svg><span>Rent</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="invest.html" style="--i:1"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V69"/><path pathLength="1" d="M27 97.7V48"/><path pathLength="1" d="M51.7 97.7V26"/><path pathLength="1" d="M76.4 97.7V4"/></svg><span>Invest</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="about.html" style="--i:2"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V73.9H26V50H49.8V26.1H73.7V2.3H97.7"/></svg><span>About</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="news.html" style="--i:3"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V2.3H72V97.7"/><path pathLength="1" d="M17 40V18H57.4V40Z"/><path pathLength="1" d="M17 56H57.4"/><path pathLength="1" d="M17 72H42"/></svg><span>News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="contact.html" style="--i:4"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V34H97.7V97.7"/><path pathLength="1" d="M2.3 34L50 66L97.7 34"/></svg><span>Contact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="events.html" style="--i:1"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V14H97.7V97.7Z"/><path pathLength="1" d="M2.3 40H97.7"/><path pathLength="1" d="M27 2.3V25"/><path pathLength="1" d="M73 2.3V25"/></svg><span>Events</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="invest.html" style="--i:2"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V69"/><path pathLength="1" d="M27 97.7V48"/><path pathLength="1" d="M51.7 97.7V26"/><path pathLength="1" d="M76.4 97.7V4"/></svg><span>Invest</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="about.html" style="--i:3"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V73.9H26V50H49.8V26.1H73.7V2.3H97.7"/></svg><span>About</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="news.html" style="--i:4"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V2.3H72V97.7"/><path pathLength="1" d="M17 40V18H57.4V40Z"/><path pathLength="1" d="M17 56H57.4"/><path pathLength="1" d="M17 72H42"/></svg><span>News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="contact.html" style="--i:5"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V34H97.7V97.7"/><path pathLength="1" d="M2.3 34L50 66L97.7 34"/></svg><span>Contact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
   </ul>
   <div class="foot"><a href="https://www.instagram.com/veritas.park/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/veritaspark/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:contact@veritas-park.eu">contact@veritas-park.eu</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></div>
 </nav>
@@ -36,46 +37,31 @@
 <main>
 
 <!-- the opening: a hall of building 7, the name of the page, the line of the live page -->
-<section class="top2" data-ground="dark">
-  <img src="img/place/b7_140.jpg" srcset="img/place/m/b7_140.jpg 1280w, img/place/b7_140.jpg 2000w" alt="A white hall of building 7" fetchpriority="high">
+<section class="top2 turn" data-ground="dark">
+  <div class="pics"><img src="img/place/b7_140.jpg" srcset="img/place/m/b7_140.jpg 1280w, img/place/b7_140.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="A white hall of building 7" fetchpriority="high"><img src="img/place/b110_14.jpg" srcset="img/place/m/b110_14.jpg 1280w, img/place/b110_14.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="The shed of building 110" loading="lazy"><img src="img/place/epp_9020.jpg" srcset="img/place/m/epp_9020.jpg 1280w, img/place/epp_9020.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="A hall with ivy in front of its windows" loading="lazy"><img src="img/place/b14_01.jpg" srcset="img/place/m/b14_01.jpg 1280w, img/place/b14_01.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="The old canteen, building 14" loading="lazy"><img src="img/place/b13_219.jpg" srcset="img/place/m/b13_219.jpg 1280w, img/place/b13_219.jpg 2000w" sizes="(max-width:820px) 180vw, 100vw" alt="A hall of building 13" loading="lazy"></div>
+  <i class="mk spin" aria-hidden="true"></i>
   <div>
     <span class="t-brush reveal">Rent</span>
-    <h1 class="t-line reveal" style="--d:90ms">Big Ideas need Space!<br><span class="pill">Find yours</span> at VERITAS.</h1>
-    <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="#spaces"><span>See the spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+    <h1 class="t-line reveal" style="--d:90ms">Big Ideas need Space!<br><a class="pill" href="#spaces">Find yours</a> at VERITAS.</h1>
+    <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="#spaces"><span>See Spaces</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
-<!-- Intro: the five figures of the live page, one to a line -->
+<!-- Come Curious, Leave Inspired (client's list of edits, 24 Dec 2026): it takes the place of Intro and of the separate renderings. Tiles that are not links: the spaces as they are today
+     and the renderings side by side, each with its word, so that nobody takes a rendering for a photograph. -->
 <section class="white" data-ground="light">
-  <div class="pg wide"><h2 class="t-title reveal">Intro</h2></div>
-  <div class="frow reveal"><b>90,000 m²</b><p>Space to rent in total.</p></div>
-  <div class="frow reveal"><b>16 ha</b><p>Green area right next to the river.</p></div>
-  <div class="frow reveal"><b>1 h</b><p>By train, from Berlin / Hamburg.</p></div>
-  <div class="frow reveal"><b>1904</b><p>Singer laid the foundation for the green factory.</p></div>
-  <div class="frow reveal"><b>2027</b><p>VERITAS is part of the State Garden Show in Wittenberge, which opens on 21&nbsp;April&nbsp;2027. The whole site is due by 2030.</p></div>
-</section>
-
-<!-- The Vision block stood here; removed 26 Nov 2026 at the client's remark 8 ("too much text and information about renting. We can remove this"). Its words are still on the home page. -->
-
-<!-- the place in 3D, where the live page shows its map -->
-<section class="urb white" data-ground="light">
-  <div class="stage" data-urbanotop><canvas aria-label="The VERITAS site in three dimensions, in six quarters"></canvas></div>
-</section>
-
-<!-- Future Amenities: eight tiles -->
-<section class="white amen" data-ground="light">
-  <div class="pg wide"><h2 class="t-title reveal">Future Amenities</h2></div>
-  <div class="tiles">
-    <article class="tile2 reveal"><i class="ic ico" style="--u:url(img/icons/sport.svg);--l:0.1"></i><h3>Sports Facilities</h3><p>Stay active with access to sports and wellness areas.</p></article>
-    <article class="tile2 reveal" style="--d:60ms"><i class="ic ico" style="--u:url(img/icons/tower.svg);--l:0.25"></i><h3>Museum</h3><p>Explore the rich history that shaped Veritas Park.</p></article>
-    <article class="tile2 reveal" style="--d:120ms"><i class="ic ico" style="--u:url(img/icons/event_hall.svg);--l:0"></i><h3>Immersive Experiences and Events</h3><p>Take part in unique events that bring creativity and innovation to life.</p></article>
-    <article class="tile2 reveal" style="--d:180ms"><i class="ic ico" style="--u:url(img/icons/hotel.svg);--l:0"></i><h3>Serviced Apartments / Hotels</h3><p>Accommodate your team and partners during their stays.</p></article>
-    <article class="tile2 reveal"><i class="ic ico" style="--u:url(img/icons/gallery.svg);--l:0"></i><h3>Exhibition Spaces</h3><p>Immerse yourself in creativity with our rotating exhibitions.</p></article>
-    <article class="tile2 reveal" style="--d:60ms"><i class="ic ico" style="--u:url(img/icons/art_space.svg);--l:0.15"></i><h3>Creative Studios</h3><p>Places for artists, technicians and studios to develop their ideas.</p></article>
-    <article class="tile2 reveal" style="--d:120ms"><i class="ic ico" style="--u:url(img/icons/restaurant.svg);--l:0.067"></i><h3>Restaurants</h3><p>Experience diverse culinary offerings, perfect for breaks or meetings.</p></article>
-    <article class="tile2 reveal" style="--d:180ms"><i class="ic ico" style="--u:url(img/icons/cafe.svg);--l:0.175"></i><h3>Cafés</h3><p>Relax and enjoy a cup of coffee in inspiring surroundings.</p></article>
+  <div class="pg wide"><h2 class="t-title reveal">Come curious, leave inspired</h2></div>
+  <div class="cur">
+    <figure class="w8 rend"><img src="img/render_lobby.jpg?v=4" srcset="img/m/render_lobby.jpg?v=4 1280w, img/render_lobby.jpg?v=4 3200w" sizes="(max-width:820px) 100vw, 60vw" alt="" loading="lazy"><figcaption><b>Lobby, Building 13</b><span>Rendering</span></figcaption></figure>
+    <figure class="w4 now"><img src="img/place/b13_219.jpg" srcset="img/place/m/b13_219.jpg 1280w, img/place/b13_219.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"><figcaption><b>Ground floor, Building 13</b><span>Today</span></figcaption></figure>
+    <figure class="w4 now"><img src="img/place/b13f2_38.jpg" srcset="img/place/m/b13f2_38.jpg 1280w, img/place/b13f2_38.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"><figcaption><b>Second floor, Building 13</b><span>Today</span></figcaption></figure>
+    <figure class="w8 rend"><img src="img/render_office_1.jpg?v=4" srcset="img/m/render_office_1.jpg?v=4 1280w, img/render_office_1.jpg?v=4 3200w" sizes="(max-width:820px) 100vw, 60vw" alt="" loading="lazy"><figcaption><b>Office, Building 13</b><span>Rendering</span></figcaption></figure>
+    <figure class="w6 rend"><img src="img/render_office_2.jpg?v=4" srcset="img/m/render_office_2.jpg?v=4 1280w, img/render_office_2.jpg?v=4 3200w" sizes="(max-width:820px) 100vw, 60vw" alt="" loading="lazy"><figcaption><b>Office, Building 13</b><span>Rendering</span></figcaption></figure>
+    <figure class="w6 now"><img src="img/place/b7_119.jpg" srcset="img/place/m/b7_119.jpg 1280w, img/place/b7_119.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"><figcaption><b>Hall, Building 7</b><span>Today</span></figcaption></figure>
+    <figure class="w4 now"><img src="img/place/b110_14.jpg" srcset="img/place/m/b110_14.jpg 1280w, img/place/b110_14.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"><figcaption><b>Shed, Building 110</b><span>Today</span></figcaption></figure>
+    <figure class="w4 now"><img src="img/place/b2_101.jpg" srcset="img/place/m/b2_101.jpg 1280w, img/place/b2_101.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"><figcaption><b>Power house, Building 2</b><span>Today</span></figcaption></figure>
+    <figure class="w4 now"><img src="img/place/b14_01.jpg" srcset="img/place/m/b14_01.jpg 1280w, img/place/b14_01.jpg 2000w" sizes="(max-width:820px) 100vw, 40vw" alt="" loading="lazy"><figcaption><b>Canteen, Building 14</b><span>Today</span></figcaption></figure>
   </div>
-  <div class="after"><a class="sbtn" href="about.html"><span>About VERITAS</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
 </section>
 
 <!-- Spaces: the text of the live page, then its two offers as columns of the page with a word on the picture (book p10) -->
@@ -92,52 +78,46 @@
     <p class="t-run">Commercial Spaces: Ready for Your Business</p>
     <p class="t-body">From workshops to showrooms, VERITAS has flexible commercial spaces designed to grow with you. With a flexible layout, your business can expand and evolve. Or if you want to host an event or conference, VERITAS has indoor and outdoor options ready for your ideas.</p>
     <p class="t-run">Rental Area: From 500 m²</p>
+    <p class="sbtns"><a class="sbtn s" href="contact.html#form"><span>Send a Rental Enquiry</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></p>
   </article>
   <article>
     <div class="col-pic"><img src="img/place/b13f2_23.jpg" srcset="img/place/m/b13f2_23.jpg 1280w, img/place/b13f2_23.jpg 2000w" alt="The second floor of building 13" loading="lazy"><h3>Office</h3></div>
     <p class="t-run">Office Spaces: Tailored to Your Needs</p>
     <p class="t-body">Whether you’re looking for a private office or a vibrant open-plan space, VERITAS has you covered. Want a personalized setup with all the details just right? Or would you prefer a raw office where you can start immediately? The choice is yours.</p>
     <p class="t-run">Rental Area: From 100–5,000 m²</p>
+    <p class="sbtns"><a class="sbtn s" href="contact.html#form"><span>Send a Rental Enquiry</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></p>
   </article>
 </section>
 
-<!-- Floor plans: the nine plans of the live page, stacked as the floors of building 13. Turn the stack; choose a floor and it comes forward. -->
-<section class="white" data-ground="light" id="plans">
-  <div class="pg wide"><h2 class="t-title reveal">Floor plans</h2></div>
-  <div class="stack">
-    <ol class="floors">
-      <li><button type="button" aria-pressed="false"><i>R</i><span>Rooftop Bar</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>5</i><span>Fifth Floor: Hotel Restaurant with Panoramic View</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>4</i><span>Fourth Floor: Hotel</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>3</i><span>Third Floor: Hotel</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>2</i><span>Second Floor: Office Hotel</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>1</i><span>First Floor: Office and Co-working Space</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>0</i><span>Ground Floor: Conference Centre</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>0</i><span>Ground Floor: Lobby Bar</span></button></li>
-      <li><button type="button" aria-pressed="false"><i>-1</i><span>Basement</span></button></li>
-    </ol>
-    <div class="view" data-floors="img/plans/floor_0.svg,img/plans/floor_1.svg,img/plans/floor_2.svg,img/plans/floor_3.svg,img/plans/floor_4.svg,img/plans/floor_5.svg,img/plans/floor_6.svg,img/plans/floor_7.svg,img/plans/floor_8.svg"><canvas aria-label="The floor plans of building 13, stacked"></canvas></div>
+<!-- the former section "Future Amenities", now a part of Spaces -->
+<section class="white amen" data-ground="light">
+  <div class="pg wide lead"><p class="t-lead reveal">Planned around your space</p></div>
+  <div class="tiles">
+    <article class="tile2 reveal"><i class="ic ico" style="--u:url(img/icons/sport.svg);--l:0.1"></i><h3>Sports Facilities</h3><p>Stay active with access to sports and wellness areas.</p></article>
+    <article class="tile2 reveal" style="--d:60ms"><i class="ic ico" style="--u:url(img/icons/tower.svg);--l:0.25"></i><h3>Museum</h3><p>Explore the rich history that shaped Veritas Park.</p></article>
+    <article class="tile2 reveal" style="--d:120ms"><i class="ic ico" style="--u:url(img/icons/event_hall.svg);--l:0"></i><h3>Immersive Experiences and Events</h3><p>Take part in unique events that bring creativity and innovation to life.</p></article>
+    <article class="tile2 reveal" style="--d:180ms"><i class="ic ico" style="--u:url(img/icons/hotel.svg);--l:0"></i><h3>Serviced Apartments / Hotels</h3><p>Accommodate your team and partners during their stays.</p></article>
+    <article class="tile2 reveal"><i class="ic ico" style="--u:url(img/icons/gallery.svg);--l:0"></i><h3>Exhibition Spaces</h3><p>Immerse yourself in creativity with our rotating exhibitions.</p></article>
+    <article class="tile2 reveal" style="--d:60ms"><i class="ic ico" style="--u:url(img/icons/art_space.svg);--l:0.15"></i><h3>Creative Studios</h3><p>Places for artists, technicians and studios to develop their ideas.</p></article>
+    <article class="tile2 reveal" style="--d:120ms"><i class="ic ico" style="--u:url(img/icons/restaurant.svg);--l:0.067"></i><h3>Restaurants</h3><p>Experience diverse culinary offerings, perfect for breaks or meetings.</p></article>
+    <article class="tile2 reveal" style="--d:180ms"><i class="ic ico" style="--u:url(img/icons/cafe.svg);--l:0.175"></i><h3>Cafés</h3><p>Relax and enjoy a cup of coffee in inspiring surroundings.</p></article>
   </div>
+  <div class="after"><a class="sbtn" href="contact.html#form"><span>Send a Rental Enquiry</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
 </section>
 
-<!-- the three renders of the live page -->
-<section class="white" data-ground="light">
-  <!-- the three renderings on one screen (26 Nov, his word: "20% smaller, they take a lot of space, one screen"): the lobby on eight columns, the two offices one above the other beside it -->
-  <div class="mosaic one">
-    <button type="button" style="--s:12;--sp:6;--r:21/9" aria-label="Open the picture"><img src="img/render_lobby.jpg?v=4" srcset="img/m/render_lobby.jpg?v=4 1280w, img/render_lobby.jpg?v=4 3200w" alt="The lobby, as it is planned" loading="lazy"></button>
-    <button type="button" style="--s:6;--sp:6;--r:16/9" aria-label="Open the picture"><img src="img/render_office_1.jpg?v=4" srcset="img/m/render_office_1.jpg?v=4 1280w, img/render_office_1.jpg?v=4 3200w" alt="An office, as it is planned" loading="lazy"></button>
-    <button type="button" style="--s:6;--sp:6;--r:16/9" aria-label="Open the picture"><img src="img/render_office_2.jpg?v=4" srcset="img/m/render_office_2.jpg?v=4 1280w, img/render_office_2.jpg?v=4 3200w" alt="An office, as it is planned" loading="lazy"></button>
-  </div>
+<!-- the place in 3D, where the live page shows its map -->
+<section class="urb white" data-ground="light">
+  <div class="stage" data-urbanotop><canvas aria-label="The VERITAS site in three dimensions, in six quarters"></canvas></div>
 </section>
 
 <!-- the call of the live page, on a picture of the place -->
 <section class="call2" data-ground="dark">
   <!-- client remark 12 ("an attractive rendering in the background or a nicer photo"): a bright hall of building 13 instead of the dark empty one -->
-  <img src="img/place/b13_219.jpg" srcset="img/place/m/b13_219.jpg 1280w, img/place/b13_219.jpg 2000w" alt="A hall of building 13, the future hotel" loading="lazy">
+  <img src="img/place/b7f4_016.jpg" srcset="img/place/m/b7f4_016.jpg 1280w, img/place/b7f4_016.jpg 2000w" alt="Sunlight on the floor of building 7" loading="lazy">
   <div>
     <h2 class="t-title reveal">Feeling Inspired?</h2>
     <p class="t-body reveal" style="--d:90ms">Get in touch for a personal tour, and let’s co-create the future of work, life, and everything in between.</p>
-    <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="contact.html"><span>Contact us</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+    <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="contact.html#form"><span>Send a Rental Enquiry</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
@@ -152,10 +132,10 @@
   </div>
 </footer>
 
-<script src="veritas.js?v=79"></script>
+<script src="veritas.js?v=80"></script>
 <script src="symbol.js?v=43"></script>
 <script src="de.js?v=31"></script>
-<script src="i18n.js?v=62" defer></script>
-<script src="later.js?v=1" data-near="[data-urbanotop],.stack .view" data-load="model.js?v=1,plans.js?v=1"></script>
+<script src="i18n.js?v=63" defer></script>
+<script src="later.js?v=1" data-near="[data-urbanotop]" data-load="model.js?v=2"></script>
 </body>
 </html>

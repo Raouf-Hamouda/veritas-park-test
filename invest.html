@@ -8,7 +8,7 @@
 <title>Invest, VERITAS</title>
 <link rel="icon" href="img/favicon.svg">
 <link rel="preload" href="fonts/VHead.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/VBrush.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="veritas.css?v=128">
+<link rel="stylesheet" href="veritas.css?v=129">
 <script>try{var s=sessionStorage,r=document.documentElement,f=(s.getItem('v-from')||'').split(',').map(Number);s.removeItem('v-from');if(s.getItem('v-bar')==='b')r.classList.add('scrolled');if(f.length>1){var y=r.style;y.setProperty('--vx',f[0]+'px');y.setProperty('--vy',f[1]+'px');y.setProperty('--vr',Math.ceil(Math.hypot(Math.max(f[0],innerWidth-f[0]),Math.max(f[1],innerHeight-f[1])))+'px')}}catch(e){}</script>
 </head>
 <!-- VERITAS, the Invest page. Written by hand, 22 Nov 2026 (round 3). Words: veritas-park.eu/invest. Look: the brand book. -->
@@ -19,16 +19,17 @@
 <header class="head">
   <a class="logo" href="index.html" aria-label="VERITAS, home"><i class="mk"></i>
     <svg class="clock" viewBox="0 0 296 296.01" aria-hidden="true"><line class="hand" x1="148" y1="148.005" x2="148" y2="104.08" stroke="currentColor" stroke-width="5.04"/><line class="hand" x1="148" y1="148.005" x2="148" y2="71.61" stroke="currentColor" stroke-width="5.04"/></svg></a>
-  <nav class="bar" aria-label="Pages"><a href="rent.html">Rent</a><a href="invest.html" aria-current="page">Invest</a><a href="about.html">About</a><a href="news.html">News</a><a href="contact.html">Contact</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></nav>
+  <nav class="bar" aria-label="Pages"><a href="rent.html">Rent</a><a href="events.html">Events</a><a href="invest.html" aria-current="page">Invest</a><a href="about.html">About</a><a href="news.html">News</a><a href="contact.html">Contact</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <nav class="nav dark" id="nav" aria-label="Menu" inert>
   <ul>
     <li><a class="sign one" href="rent.html" style="--i:0"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M22.3 97.7V42.3a20 20 0 1 1 .1 0"/><path pathLength="1" d="M22.3 65H42"/><path pathLength="1" d="M22.3 81H42"/><path pathLength="1" d="M15.3 22.3H29.3"/></svg><span>Rent</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="invest.html" style="--i:1" aria-current="page"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V69"/><path pathLength="1" d="M27 97.7V48"/><path pathLength="1" d="M51.7 97.7V26"/><path pathLength="1" d="M76.4 97.7V4"/></svg><span>Invest</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="about.html" style="--i:2"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V73.9H26V50H49.8V26.1H73.7V2.3H97.7"/></svg><span>About</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="news.html" style="--i:3"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V2.3H72V97.7"/><path pathLength="1" d="M17 40V18H57.4V40Z"/><path pathLength="1" d="M17 56H57.4"/><path pathLength="1" d="M17 72H42"/></svg><span>News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
-    <li><a class="sign one" href="contact.html" style="--i:4"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V34H97.7V97.7"/><path pathLength="1" d="M2.3 34L50 66L97.7 34"/></svg><span>Contact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="events.html" style="--i:1"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V14H97.7V97.7Z"/><path pathLength="1" d="M2.3 40H97.7"/><path pathLength="1" d="M27 2.3V25"/><path pathLength="1" d="M73 2.3V25"/></svg><span>Events</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="invest.html" style="--i:2" aria-current="page"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V69"/><path pathLength="1" d="M27 97.7V48"/><path pathLength="1" d="M51.7 97.7V26"/><path pathLength="1" d="M76.4 97.7V4"/></svg><span>Invest</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="about.html" style="--i:3"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V73.9H26V50H49.8V26.1H73.7V2.3H97.7"/></svg><span>About</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="news.html" style="--i:4"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V2.3H72V97.7"/><path pathLength="1" d="M17 40V18H57.4V40Z"/><path pathLength="1" d="M17 56H57.4"/><path pathLength="1" d="M17 72H42"/></svg><span>News</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
+    <li><a class="sign one" href="contact.html" style="--i:5"><svg class="pic" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M2.3 97.7V34H97.7V97.7"/><path pathLength="1" d="M2.3 34L50 66L97.7 34"/></svg><span>Contact</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></li>
   </ul>
   <div class="foot"><a href="https://www.instagram.com/veritas.park/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/veritaspark/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:contact@veritas-park.eu">contact@veritas-park.eu</a><span class="lang"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></span></div>
 </nav>
@@ -41,27 +42,20 @@
   <div>
     <span class="t-brush reveal">Invest</span>
     <h1 class="t-line reveal" style="--d:90ms">90,000 sqm on 16 hectares of land, by the river, between <span class="pill">Hamburg and Berlin</span></h1>
-    <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="mailto:info@eurinvest.net"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+    <div class="sbtns reveal" style="--d:160ms"><a class="sbtn" href="#deck"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
 </section>
 
-<!-- the lead of the live page -->
-<section class="pg white" data-ground="light">
-  <h2 class="t-title reveal">VERITAS</h2>
-  <div class="tx">
-    <p class="t-lead reveal" style="--d:60ms">Shaping the future together.</p>
-    <div class="t-body reveal" style="--d:120ms"><p>Cities are at the forefront of our planet’s most significant challenges, consuming 75% of global energy and producing 80% of CO2 emissions. The good news? They are also key to the solution. By 2045, German cities aim to be carbon-neutral. VERITAS is a leader in this transition, providing a model of sustainable transformation.</p></div>
-  </div>
-</section>
-
-<!-- Impact -->
+<!-- Impact Investment Opportunity: the former blocks VERITAS and Impact in one, with the circular economy, the Sustainable Development Goals and the ways of the mission, which came from About
+     (client's list of edits, 24 Dec 2026). Which goals are named is a proposal: to be confirmed by the client. -->
 <section class="pg duo pastel" data-ground="light">
-  <h2 class="t-title reveal">Impact</h2>
+  <h2 class="t-title reveal">Impact Investment Opportunity</h2>
   <div class="tx">
     <p class="t-lead reveal" style="--d:60ms">Driving Impact, One Brick at a Time</p>
-    <div class="t-body reveal" style="--d:120ms"><p>VERITAS is where history meets innovation, and where your investment meets impact. The teams behind the project are not just restoring buildings, but creating a circular, low-carbon future. Every step the teams at VERITAS take creates a ripple effect of sustainability and innovation, and you get to be part of it.</p></div>
+    <div class="t-body reveal" style="--d:120ms"><p>Cities use 75% of the energy in the world and cause 80% of its CO2 emissions. German cities aim to be carbon-neutral by 2045. VERITAS shows one way to get there: an existing factory is renovated and used again.</p><p>This is the circular economy at the size of a district. The buildings stay, their materials stay in use, and new companies move into rooms that are already there.</p></div>
+    <div class="sbtns reveal" style="--d:180ms"><a class="sbtn" href="#deck"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
   </div>
-  <figure class="pic2 photo"><img src="img/place/epp_9121.jpg" srcset="img/place/m/epp_9121.jpg 1280w, img/place/epp_9121.jpg 2000w" sizes="(max-width:820px) 100vw, 50vw" width="2000" height="1333" alt="A brick building of the factory under red ivy" loading="lazy"></figure>
+  <figure class="pic2 photo"><img src="img/place/epp_9121.jpg" srcset="img/place/m/epp_9121.jpg 1280w, img/place/epp_9121.jpg 2000w" sizes="(max-width:820px) 100vw, 50vw" alt="A brick building of the factory under red ivy" loading="lazy"></figure>
 </section>
 <section class="white how" data-ground="light">
   <div class="pg wide"><h3 class="t-lead reveal">Here’s how you’ll make an impact:</h3></div>
@@ -69,6 +63,24 @@
     <article class="tile2 reveal"><svg class="ico draw" style="--l:0.123" viewBox="0 0 100 100" aria-hidden="true"><path d="M32.5 97.5V2.5"/><path d="M12.5 22.5H97.5"/><path d="M32.5 2.5L67.1 22.5"/><path d="M17.5 27.5V40"/><path d="M82.5 25V52.5"/><path d="M72.5 57.5H92.5V75H72.5Z"/><path d="M15 97.5H50"/></svg><h3>Prototyping Greener Cities</h3><p>At VERITAS, developers are not simply focused on reducing emissions; they are setting new benchmarks for urban renewal. Through low-carbon renovation practices, they demonstrate what’s possible when cities commit to a sustainable future.</p></article>
     <article class="tile2 reveal" style="--d:90ms"><svg class="ico draw" style="--l:0.219" viewBox="0 0 100 100" aria-hidden="true"><path d="M57.5 2.5L25 55H47.5L40 97.5L75 42.5H52.5Z"/></svg><h3>A Hub for Green Innovation</h3><p>VERITAS is becoming a beacon for climate solutions, addressing urban challenges with green technologies that help cities reach their climate-neutral goals.</p></article>
   </div>
+</section>
+<section class="white how" data-ground="light">
+  <div class="pg wide"><h3 class="t-lead reveal">Here are a few ways we’re making that mission real:</h3></div>
+  <div class="tiles three">
+    <article class="tile2 reveal"><svg class="ico draw" style="--l:0.192" viewBox="0 0 100 100" aria-hidden="true"><path d="M22.5 77.5V20a12.5 12.5 0 0 1 12.5 -12.5H65a12.5 12.5 0 0 1 12.5 12.5V77.5Z"/><path d="M32.5 20H67.5V45H32.5Z"/><path d="M32.5 62.5H42.5"/><path d="M57.5 62.5H67.5"/><path d="M32.5 85L25 98"/><path d="M67.5 85L75 98"/></svg><h3>15-Minute City</h3><p>Imagine living in a place where everything you need is just a 15-minute walk or bike ride away: work, play, and everything in between.</p></article>
+    <article class="tile2 reveal" style="--d:80ms"><svg class="ico draw" style="--l:0.041" viewBox="0 0 100 100" aria-hidden="true"><path d="M2.5 97.5H97.5"/><path d="M15 90V65"/><path d="M37.5 90V47.5"/><path d="M60 90V30"/><path d="M82.5 90V12.5"/></svg><h3>Circular and Shared Economy</h3><p>We’re big on minimizing waste. In the Urbanotop, residents and visitors reuse, repurpose, and share resources and ideas, making sustainability a way of life.</p></article>
+    <article class="tile2 reveal" style="--d:160ms"><svg class="ico draw" style="--l:0.205" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5L74.44 52.39A27.5 27.5 0 1 1 25.56 52.39Z"/><path d="M35 65A15 15 0 0 0 50 80"/></svg><h3>Water and Energy Innovation</h3><p>Renewable energy and smart water systems power the Urbanotop, showing how cities of the future can be resilient and self-sufficient.</p></article>
+  </div>
+</section>
+<section class="white goals" data-ground="light">
+  <div class="pg"><h2 class="t-title reveal">Global goals</h2><div class="tx reveal"><p class="t-lead">Five of the 17 Sustainable Development Goals of the United Nations are part of the work on this site.</p></div></div>
+  <ol>
+    <li class="reveal" data-hue="ocher" style="--d:0ms"><b>7</b><h3>Affordable and Clean Energy</h3><p>Renewable energy for the buildings of the site.</p></li>
+    <li class="reveal" data-hue="brown" style="--d:60ms"><b>9</b><h3>Industry, Innovation and Infrastructure</h3><p>An old industrial site gets new workshops, offices and a living lab.</p></li>
+    <li class="reveal" data-hue="red" style="--d:120ms"><b>11</b><h3>Sustainable Cities and Communities</h3><p>Listed buildings stay in use, with short ways between work, culture and leisure.</p></li>
+    <li class="reveal" data-hue="softgreen" style="--d:180ms"><b>12</b><h3>Responsible Consumption and Production</h3><p>Materials and rooms are repaired, shared and used again.</p></li>
+    <li class="reveal" data-hue="green" style="--d:240ms"><b>13</b><h3>Climate Action</h3><p>Renovation with low carbon emissions in the place of demolition and new building.</p></li>
+  </ol>
 </section>
 
 <!-- Financial returns: the three figures of the live page, one to a line, on the dark ground -->
@@ -82,13 +94,33 @@
   </div>
   <div class="frow reveal"><b>9%</b><p><strong>Tax Depreciation</strong>Up to 90% of the investment can be 100% tax deductible, maximizing your benefits.</p></div>
   <div class="frow reveal"><b>7%</b><p><strong>Return on Capital</strong>Enjoy solid returns with affordable pricing.</p></div>
-  <div class="frow reveal"><b>16-18%</b><p><strong>Total Yield</strong>Combining your return on capital and tax depreciation results in a strong total yield, with minimal risk thanks to tax incentives and rising market values.</p></div>
-  <div class="after"><a class="sbtn" href="mailto:info@eurinvest.net"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+  <div class="frow reveal"><b>16–18%</b><p><strong>Total Yield</strong>Combining your return on capital and tax depreciation results in a strong total yield, with minimal risk thanks to tax incentives and rising market values.</p></div>
+  <div class="after"><a class="sbtn" href="#deck"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
 </section>
 
-<!-- the place in 3D, where the live page shows its map -->
-<section class="urb white" data-ground="light">
-  <div class="stage" data-urbanotop><canvas aria-label="The VERITAS site in three dimensions, in six quarters"></canvas></div>
+<!-- the short form of the investor deck (client's list of edits: "Add a Request Investor Deck button that opens a form"). It opens the visitor's mail with the answers, like the other forms of the site;
+     to wire to the client's form service when the site goes live. The long form for investors stays on contact-invest.html. -->
+<section class="pg white ask" data-ground="light" id="deck">
+  <h2 class="t-title reveal">Investor deck</h2>
+  <aside class="aside side">
+    <p class="t-body">Leave us your details, and we send you the investor deck by e-mail.</p>
+    <p class="cp-mail"><a href="mailto:info@eurinvest.net">info@eurinvest.net</a></p>
+    <div class="sbtns"><a class="sbtn" href="contact-invest.html#form"><span>Send a Detailed Enquiry</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div>
+  </aside>
+  <form class="form" action="mailto:info@eurinvest.net?subject=Investor%20deck" method="post" enctype="text/plain">
+    <label class="q"><span>Full name *</span><input type="text" name="Full name" required autocomplete="name"></label>
+    <label class="q"><span>E-Mail *</span><input type="email" name="E-Mail" required autocomplete="email"></label>
+    <div class="two"><label class="q"><span>Company</span><input type="text" name="Company" autocomplete="organization"></label><label class="q"><span>Telephone</span><input type="text" inputmode="tel" name="Telephone" autocomplete="tel"></label></div>
+    <label class="q"><span>Your message</span><textarea name="Message"></textarea></label>
+    <div><button class="sbtn" type="submit"><span>Request Investor Deck</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></button>
+      <p class="t-body sent" role="status" hidden>Your e-mail programme opens with your answers. If it does not, write to <a href="mailto:info@eurinvest.net">info@eurinvest.net</a></p></div>
+  </form>
+</section>
+
+<!-- Veritas Energie: a short, neutral word until its own website exists and the client confirms its text -->
+<section class="pg pastel" data-ground="light" data-hue="turquoise" id="energie">
+  <h2 class="t-title reveal">Veritas Energie</h2>
+  <div class="tx reveal" style="--d:90ms"><p class="t-lead">Veritas Energie is the energy company of the project. Its own website will follow.</p><div class="sbtns"><a class="sbtn" href="mailto:contact@veritas-park.eu?subject=Veritas%20Energie"><span>Ask about Veritas Energie</span><svg class="curve" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M100 96.4A96.4 96.4 0 0 1 3.6 0"/></svg></a></div></div>
 </section>
 
 <!-- the call of the live page -->
@@ -112,10 +144,9 @@
   </div>
 </footer>
 
-<script src="veritas.js?v=79"></script>
+<script src="veritas.js?v=80"></script>
 <script src="symbol.js?v=43"></script>
 <script src="de.js?v=31"></script>
-<script src="i18n.js?v=62" defer></script>
-<script src="later.js?v=1" data-near="[data-urbanotop],.stack .view" data-load="model.js?v=1"></script>
+<script src="i18n.js?v=63" defer></script>
 </body>
 </html>

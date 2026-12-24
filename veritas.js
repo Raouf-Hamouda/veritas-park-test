@@ -150,7 +150,20 @@
     const y0 = scrollY, moved = () => { if (Math.abs(scrollY - y0) > 60) close() };   // a real scroll closes it, not the last drift of a trackpad
     const key = e => { if (e.key === 'Escape') close() }; addEventListener('keydown', key); box.addEventListener('click', close); addEventListener('scroll', moved, { passive: true });
   };
-  $$('.mosaic button').forEach(b => b.addEventListener('click', () => window.veritasOpen(b.querySelector('img'))));
+  $$('.mosaic button').forEach(b => b.addEventListener('click', () => window.veritasOpen(b.querySelector('img'), b.dataset.name || '')));
+
+  // "What can we offer you": the large picture follows the row under the pointer or the focus; without a pointer, the row in the middle of the screen
+  $$('.aud-g').forEach(g => { const rows = $$('.aud-r', g), pics = $$('.aud-pic img', g), box = $('.aud-pic', g); let cur = 0, z = 1, hand = false;
+    const go = i => { if (i === cur || i < 0) return; cur = i; rows.forEach((r, k) => r.classList.toggle('on', k === i)); const p = pics[i]; if (!box.offsetWidth) return;
+      p.loading = 'eager'; (p.complete ? Promise.resolve() : p.decode().catch(() => {})).then(() => { if (cur !== i) return; p.style.zIndex = ++z; p.classList.add('on'); const b = box.getBoundingClientRect(), r = rows[i].getBoundingClientRect(), y = Math.min(b.height, Math.max(0, r.top + r.height / 2 - b.top));
+        const a = p.animate(calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ clipPath: `circle(0px at ${b.width}px ${y}px)` }, { clipPath: `circle(${Math.hypot(b.width, b.height) + 2}px at ${b.width}px ${y}px)` }], { duration: calm ? 200 : 800, easing: 'cubic-bezier(.23,1,.32,1)' });
+        a.finished.then(() => { if (cur === i) pics.forEach(o => o !== p && o.classList.remove('on')) }).catch(() => {}) }) };
+    rows.forEach((r, i) => { r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hand = true; go(i) } }); r.addEventListener('focus', () => go(i)) }); g.addEventListener('pointerleave', () => hand = false);
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !hand) go(rows.indexOf(e.target)) }), { rootMargin: '-46% 0px -52% 0px' }); rows.forEach(r => eye.observe(r)) });
+
+  // a window over the page (the pictures of the town): opens from its button, closes with its cross, with Escape or with a click beside the pictures
+  $$('[data-open]').forEach(b => { const d = D.getElementById(b.dataset.open); if (!d || !d.showModal) return; b.addEventListener('click', () => { d.showModal(); d.scrollTop = 0; body.classList.add('lb-open'); D.documentElement.style.overflow = 'hidden' });
+    d.addEventListener('close', () => { body.classList.remove('lb-open'); D.documentElement.style.overflow = '' }); d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-shut]')) d.close() }) });
 
   // the line of news is pulled sideways with the mouse, like with a finger; two round buttons move it by one news
   $$('.strip').forEach(st => { let d = null; const one = () => st.querySelector('article').getBoundingClientRect().width + parseFloat(getComputedStyle(st).columnGap || 0);
@@ -264,3 +277,14 @@
     ok.querySelector('b').textContent = mail.value.trim(); form.style.minHeight = Math.max(form.offsetHeight, 300) + 'px'; form.classList.add('done'); mail.blur();
     setTimeout(() => { ok.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => ok.classList.add('go'))) }, 380) }); })();
 
+
+/* a link to a section lands on it: the glide over a long page can be cut halfway by the browser, so the place is checked when the movement ends, unless the visitor has taken over */
+(() => {
+  let to = null, tries = 0, t = 0; const stop = () => { to = null; clearTimeout(t) }; for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, stop, { passive: true });
+  const off = () => to.getBoundingClientRect().top - (parseFloat(getComputedStyle(to).scrollMarginTop) || 0), end = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const look = () => { if (!to) return; if (Math.abs(off()) < 3 || (off() > 0 && end()) || ++tries > 4) return stop(); to.scrollIntoView({ behavior: 'instant', block: 'start' }); t = setTimeout(look, 350) };
+  const go = hash => { const e = hash.length > 1 && !/^#floor-/.test(hash) && document.getElementById(decodeURIComponent(hash.slice(1))); if (!e || e.tagName === 'DIALOG') return; to = e; tries = 0; clearTimeout(t); t = setTimeout(look, 1100) };
+  addEventListener('scroll', () => { if (to) { clearTimeout(t); t = setTimeout(look, 180) } }, { passive: true });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname && a.hash) go(a.hash) });
+  if (location.hash) { const first = () => { go(location.hash); if (to) { to.scrollIntoView({ behavior: 'instant', block: 'start' }) } }; document.readyState === 'complete' ? first() : addEventListener('load', first) }
+})();
