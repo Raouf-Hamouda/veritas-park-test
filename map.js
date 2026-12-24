@@ -53,7 +53,7 @@
   let sec = calm ? INTRO : 0, going = false, seen = false, last = 0;
   const clock = () => (window.veritasTime ? window.veritasTime() : [0, 0]); let start = clock();
   const OFF = 99999, px = x => x.toFixed(2);
-  const minutes = (L, p) => { const u = L / 60; if (p >= 1) return `0 ${px(u)} ${px(u)} 0`; const n = Math.floor(p * 30), rest = p * L - n * 2 * u; return `0 ${px(u)} ${px(u)} 0 `.repeat(n) + (rest > u ? `0 ${px(u)} ${px(rest - u)} 0 ` : '') + `0 ${OFF}` };   // sixty: a dark one, a white one
+  const minutes = (L, p) => { p = Math.max(0, p); const u = L / 60; if (p >= 1) return `0 ${px(u)} ${px(u)} 0`; const n = Math.floor(p * 30), rest = p * L - n * 2 * u; return `0 ${px(u)} ${px(u)} 0 `.repeat(n) + (rest > u ? `0 ${px(u)} ${px(rest - u)} 0 ` : '') + `0 ${OFF}` };   // sixty: a dark one, a white one
   const CAR = phone || innerWidth < 821 ? 7 : 10.5, GAP = 1.4, CARS = 4, LEN = CARS * CAR + (CARS - 1) * GAP;
   const DISC = phone || innerWidth < 821 ? 31 : 39;   // it rolls on until the clock covers the last coach
   const coaches = head => { let end = 0, a = '0 '; for (let i = 0; i < CARS; i++) { const x = head - LEN + i * (CAR + GAP), e = x + CAR, b = Math.max(0, x); if (e <= 0) continue; a += `${px(b - end)} ${px(e - b)} `; end = e } return a + OFF };   // the train is a piece of the line itself, four coaches long: it bends with every curve
